@@ -1,0 +1,44 @@
+# --- Raw data: never committed; re-create with scripts/download_data.py ---
+data/*
+!data/.gitkeep
+!data/README.md
+
+# --- Large / binary derived files ---
+*.h5
+*.hdf5
+*.npz
+*.npy
+*.mat
+*.pkl
+*.pickle
+*.parquet
+*.feather
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.xz
+*.7z
+*.rds
+*.loom
+*.h5ad
+results/**/cache/
+results/**/large/
+results/**/checkpoints/
+results/runs/local/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/

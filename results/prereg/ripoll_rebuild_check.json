@@ -1,0 +1,15 @@
+{
+  "n_couples": 92,
+  "n_neurons": 302,
+  "couple_list_rows": 92,
+  "rank1": 92,
+  "short_exact": 92,
+  "mid_exact": 92,
+  "failures": [],
+  "inconsistent_peptide_genes": [],
+  "inconsistent_receptor_genes": [],
+  "aggregate_SR_equals_sum": true,
+  "aggregate_MR_equals_sum": true,
+  "aggregate_LR_equals_sum": true,
+  "density_short_offdiag": 0.3444038635013531
+}

@@ -1,0 +1,360 @@
+# Research log
+
+Each phase ends with an entry: what was done, results with numbers, exact
+commands (with seeds), open questions, next step.
+
+---
+
+## Phase 0 — Project setup (2026-12-09)
+
+**Done**
+- Created repository layout (`data/`, `scripts/`, `src/{data,network,models,evaluation}`,
+  `notebooks/`, `results/figures/`, `notes/`, `paper/`, `tests/`).
+- Wrote `CLAUDE.md` (goal, research question, rules, layout, how to run).
+- Pinned dependencies in `requirements.txt`; verified they install and import
+  in a fresh Python 3.13 venv. Pins chosen to also support Python 3.11 (Kaggle).
+- Added `scripts/download_data.py` and a source registry
+  (`src/data/celegans/sources.py`) with **no URLs yet**: every source must be
+  verified before a URL is added.
+- `.gitignore` keeps `data/` and large binary files out of git.
+
+**Results**
+- None (no research performed).
+
+**Commands**
+```bash
+pip install -r requirements.txt
+pytest -q                          # 1 passed
+python scripts/download_data.py    # all 9 sources skipped: not yet verified
+```
+
+**Open questions**
+- Kaggle's current Python version and preinstalled package versions: check on
+  first notebook run whether the pins force reinstalls.
+- Which exact Hobert-lab publication(s) define the neurotransmitter atlas to use.
+
+**Next step**
+- Phase 1: verify each data source (paper DOI + data URL), fill in the
+  registry, download, write loaders, check neuron-name consistency.
+
+---
+
+## Phase 1 — Novelty check (2026-12-09)
+
+**Done**
+- Systematic search for (a) dynamical/whole-brain models with neuropeptide and/or
+  monoamine layers, (b) C. elegans "digital twins" / whole-brain simulations since
+  2022, (c) models predicting the Randi 2023 atlas or spontaneous activity,
+  (d) forward citations of Bentley 2016, Ripoll-Sánchez 2023 and Randi 2023 that
+  combine layers, (e) synaptic sign from expression; lab-by-lab check (Leifer,
+  Schafer, Flavell, Zimmer, Hobert, Beets, Samuel, OpenWorm).
+- Sources: OpenAlex, PubMed, arXiv, general web search. **Google Scholar blocked
+  (HTTP 403 from scholar.google.com)**; bioRxiv pages return 403 to scripts (read via
+  PMC copies where available); Europe PMC timed out; Semantic Scholar rate-limited.
+- Wrote `notes/lit_review.md` (≈40 papers, layer-coverage table, verdict).
+
+**Results (numbers from the cited papers, not from our code)**
+- 522 unique works cite Bentley 2016 / Ripoll-Sánchez 2023 / Randi 2023 (OpenAlex,
+  2026-12-09); none found with a dynamical model using all five layers.
+- 42 cited DOIs resolved at doi.org (all registered).
+- Closest prior work: Creamer, Leifer & Pillow (bioRxiv, unreviewed): wired-only
+  connectome-constrained LDS reaches relative correlation 0.92 on held-out atlas
+  animals (0.15 vs reproducibility 0.16); fully connected model not better overall,
+  better only on 56 extrasynaptic pairs (p = 0.011).
+- Verdict: **partly novel** — layers have been combined statically, and wired
+  layers dynamically with functional validation, but no dynamical model with
+  peptide + monoamine layers validated on functional data was found.
+
+**Commands**
+```bash
+python scripts/lit_search/openalex_search.py "<query>" --filter from_publication_date:2016-01-01 --n 20
+python scripts/lit_search/openalex_search.py --filter cites:W2514803758 --n 200 --page 1   # Bentley 2016
+python scripts/lit_search/openalex_search.py --filter cites:W4388424601 --n 200 --page 1   # Ripoll-Sánchez 2023
+python scripts/lit_search/openalex_search.py --filter cites:W7111957106 --n 200 --page 1   # Ripoll-Sánchez preprint
+python scripts/lit_search/openalex_search.py --filter cites:W4388126567 --n 200 --page 1   # Randi 2023
+python scripts/lit_search/pubmed_search.py "<boolean query>" 30
+python scripts/lit_search/arxiv_search.py 'abs:elegans AND abs:neuropeptide'
+python scripts/lit_search/doi_abstract.py <DOI> ...
+```
+(Search results change over time; the citation list used is saved in
+`notes/lit_search/forward_citations_2026-12-09.txt`.)
+
+**Open questions**
+- Full text of Ortega de Farias & Valverde Albacete 2025 (chemical + gap + peptide
+  locomotion model) and Lee 2026 (atlas-fitted c302) not obtained.
+- OpenWorm DD006 (peptide layer for c302) content not read (page 404).
+- Google Scholar not searched (blocked).
+- Choice among the reframed research questions (see verdict) is pending the user's
+  decision.
+
+**Next step**
+- User decides how to adjust the research question; then Phase 2: data acquisition
+  and loaders (incl. Randi WT + *unc-31*, Atanas 2023, Dag 2023 serotonin data).
+
+---
+
+## Phase 1b — Plan revision and preregistration draft (2026-12-09)
+
+**Decision (user):** core paper = (a) nested layer contributions vs matched
+shuffled layers + (b) *unc-31* causal test. Timescale/spontaneous-activity
+extension is out of scope for now.
+
+**Done**
+- CLAUDE.md: research questions rewritten as (a) and (b); approach now builds on
+  Creamer et al.'s connectome-constrained LDS; new Phase 4 = reproduce Creamer et
+  al. on the same data and split, then add layers inside that framework; rule that
+  test animals and *unc-31* data stay locked until all preregistered fits finish.
+- `notes/preregistration.md` v0.1 (DRAFT, awaiting approval): H1 (sign), H2a/H2b
+  (peptide, monoamine), H3 (*unc-31* lesion test); primary metric (held-out STAM
+  correlation, differences between models); subsets ALL / NOWIRE / UNCDIFF;
+  complete list of 7 real models + 7 nulls (+2 released reference models);
+  paired hierarchical bootstrap, Holm over 4 primary tests, BH for secondary;
+  decision rules helps / hurts / no evidence (with equivalence at SESOI); power
+  analysis plan; reproduction criterion; compute feasibility section.
+- Phase 1 follow-ups:
+  - Ortega de Farias 2025: full text read — student programme report, not
+    peer-reviewed, qualitative only.
+  - Lee 2026: full text still blocked (www.biorxiv.org Cloudflare challenge,
+    HTTP 403, also for the JATS XML).
+  - OpenWorm DD006 read: *proposed* (2026-02-14), not implemented; plans a
+    peptides-ON/OFF vs WT−*unc-31* correlation test (target r > 0.3) in c302,
+    without shuffled nulls or held-out animals.
+  - Creamer et al. code: public, MIT, commit bba43302d50a; includes released
+    trained models and exact split logic; ~40 h per fit on a desktop (README).
+  - Randi data on OSF e2syt (WT and *unc-31* exports, checksums recorded);
+    Creamer's preprocessed data on OSF qxhjd.
+  - Crossref metadata of 12 core papers matches lit_review.md.
+
+**Results**
+- No data downloaded, no models fitted (by design).
+
+**Commands**
+```bash
+python scripts/lit_search/crossref_check.py 10.1371/journal.pcbi.1005283 10.1016/j.neuron.2023.09.043 10.1038/s41586-023-06683-4 10.1101/2024.09.22.614271 10.1016/j.celrep.2023.113058 10.7554/elife.95402.3 10.1016/j.cell.2021.06.023 10.1038/s41586-019-1352-7 10.1038/s41586-021-03778-8 10.1016/j.cell.2023.07.035 10.1371/journal.pcbi.1007974 10.1103/6wgv-b9m6
+git clone --depth 1 https://github.com/Nondairy-Creamer/creamer_lds_2024   # read-only inspection, commit bba43302d50a
+git clone --depth 1 https://github.com/openworm/openworm_docs && git -C openworm_docs fetch --depth 1 origin integrate-design-documents
+curl -s https://api.osf.io/v2/nodes/e2syt/files/osfstorage/   # file list + sha256
+curl -s https://api.osf.io/v2/nodes/qxhjd/files/osfstorage/
+```
+
+**Open questions (need user decision; marked [DECIDE] in the preregistration)**
+- NOWIRE definition (no wired path of length ≤ 2) vs literal "no path".
+- Primary peptide range = short.
+- S = 20 shuffles (minimum 10) and warm-start fitting with fixed K EM iterations,
+  because full refits (~40 h each) × ~147 fits are infeasible on Kaggle CPU.
+- SESOI = 10% of subset reproducibility (P1–P3), 0.10 for P4.
+- Whether a simulation-based positive control is allowed (uses simulated data).
+
+**Next step**
+- After approval: freeze preregistration (tag `prereg-v1`), then Phase 2 (data
+  download + loaders) and the power analysis immediately after loading the atlas.
+
+---
+
+## Session summary and handover (2026-12-09, end of session)
+
+**State of the project:** setup, novelty check and preregistration draft are done.
+No research data have been downloaded and no model has been fitted.
+The preregistration is **not frozen**: it waits for the user's decisions.
+
+**What was done this session (commits 7d266a4, cb5a954, e097b20)**
+1. Phase 0: repository layout, CLAUDE.md, pinned requirements (Python ≥ 3.11),
+   `.gitignore`, download-script skeleton with an empty (unverified) source registry.
+2. Phase 1 novelty check: OpenAlex, PubMed, arXiv and web search; Google Scholar
+   blocked (HTTP 403). `notes/lit_review.md` covers about 40 papers with a
+   layer-coverage table.
+3. User decision: the core paper is (a) nested layer contributions tested against
+   matched shuffled layers, plus (b) the *unc-31* causal test. The
+   spontaneous-activity / timescale extension is deferred.
+4. CLAUDE.md rewritten around reproducing Creamer et al.'s connectome-constrained
+   LDS. Added `notes/preregistration.md` v0.1 (draft).
+5. Phase 1 follow-ups: Ortega 2025 read; OpenWorm DD006 read; Creamer code and
+   OSF data located; Crossref metadata check.
+
+**Results with numbers (all from the literature or metadata, none from our models)**
+- Literature search:
+  - 522 unique works cite Bentley 2016, Ripoll-Sánchez 2023 or Randi 2023
+    (OpenAlex, 2026-12-09).
+  - 42 cited DOIs resolve at doi.org.
+  - 12 of 12 core papers match their Crossref metadata.
+- Novelty verdict: partly novel. No dynamical model found that combines the
+  peptide and monoamine layers with the wired layers and is validated on
+  functional data.
+- Closest prior work, Creamer, Leifer & Pillow (bioRxiv, unreviewed): a
+  wired-only connectome-constrained LDS.
+  - On held-out animals: STAM correlation 0.15 vs train–test reproducibility 0.16
+    (relative correlation 0.92).
+  - The fully connected model was no better overall, but was better on 56
+    extrasynaptic pairs (p = 0.011).
+  - Held-out neuron reconstruction: mean r = 0.30.
+- Randi et al. 2023: 23,433 measured pairs. 53 pairs are functionally connected in
+  wild type but not in *unc-31* (conservative lower bound).
+- Creamer code: MIT licence, commit bba43302d50a. Split: 80 training / 30
+  held-out recordings. README estimate: ~40 h per fit on a desktop, ~10 h on 10 CPUs.
+- Data available on OSF:
+
+  | Project | File | Contents | Size |
+  |---|---|---|---|
+  | e2syt | `exported_data.tar.gz` | wild type | 523 MB |
+  | e2syt | `exported_data_unc31.tar.gz` | *unc-31* | 85 MB |
+  | qxhjd | `2025_creamer_lds.zip` | Creamer's preprocessed data | 162 MB |
+
+  SHA-256 checksums are in the preregistration.
+- OpenWorm DD006: status "Proposed", dated 2026-02-14, not implemented. It plans
+  a peptides-ON/OFF vs WT−*unc-31* test (target r > 0.3) without shuffled nulls or
+  held-out animals.
+- Peptide-layer densities (Ripoll-Sánchez): short range 0.3437, mid range 0.4429.
+  These dense layers approach the fully connected regime.
+- Planned workload: 7 real models + 7 null models × S shuffles.
+  - S = 20 → 147 fits; S = 10 → 77 fits.
+  - At ~40 h per fit, full refits are infeasible on CPU.
+
+**Open problems**
+1. **Compute.** The study is infeasible with full refits. Proposed fix: warm-start
+   all augmented models from the fitted M0, run the same K EM iterations for every
+   model, and use S = 20 (minimum 10). This needs approval and a timing benchmark
+   (Phase 4).
+2. **Statistical power is unknown.** The atlas is noisy (reproducibility ≈ 0.16),
+   and the *unc-31* animal count and per-pair event counts are not yet known. The
+   UNCDIFF subset (H3) may be small. The power analysis must run right after the
+   data are loaded.
+3. **Five [DECIDE] items** in `notes/preregistration.md` need the user's answer:
+   - the NOWIRE definition (no wired path of length ≤ 2);
+   - short range as the primary peptide range;
+   - S and the warm-start approach;
+   - SESOI (10% of subset reproducibility for H1/H2, 0.10 for H3);
+   - whether a simulation-based positive control is allowed.
+4. **Competition risk.** OpenWorm DD006 publicly plans a similar *unc-31* test. Our
+   distinguishing features are matched-shuffle nulls, held-out evaluation, a
+   like-for-like comparison with Creamer, and peptide/monoamine separation.
+5. **Gaps in the literature check:**
+   - Lee 2026 full text not obtained (www.biorxiv.org returns a Cloudflare
+     challenge, HTTP 403).
+   - Google Scholar was never searched (HTTP 403).
+6. **Source choices still open:**
+   - Monoamine layer: Ripoll-Sánchez 2023 network vs Bentley 2016.
+   - Receptor gene lists for the sign rule (cation vs anion channels).
+   - Both must be recorded in decisions.md before any fitting.
+7. **Licence.** The OSF projects carry no licence; this needs clarifying before any
+   redistribution.
+
+**Exact next step**
+1. The user answers the five [DECIDE] items in `notes/preregistration.md`.
+2. Update the preregistration to v1 and freeze it:
+   ```bash
+   git tag prereg-v1 && git push origin prereg-v1
+   ```
+3. Start Phase 2:
+   - fill the verified OSF URLs and SHA-256 checksums into
+     `src/data/celegans/sources.py`;
+   - download the Creamer preprocessed data and the *unc-31* export with
+     `python scripts/download_data.py --only randi2023 creamer2025`;
+   - write the loaders.
+4. Run the preregistered power analysis immediately after the data are loaded,
+   before any model fitting.
+
+---
+
+## Phase 1c — Compute infrastructure for remote runs (2026-12-09)
+
+**Done**
+- User decision: all computation runs on Kaggle Notebooks (or the user's machine,
+  a cluster, Colab), not in the Claude Code session; results are pushed to GitHub.
+- `scripts/run_job.py`: runs one script as a recorded job (exact command, seed,
+  git commit, hardware, package versions, timings, log, output SHA-256 in
+  `results/runs/<run_id>/run.json` + `summary.md`); time budget with clean stop;
+  `--mpi N`; `--push` commits and pushes the run folder.
+- `notebooks/kaggle_runner.ipynb`: clone → install → optional download → run
+  `JOBS` → push after each job. Token from the Kaggle/Colab Secret `GITHUB_TOKEN`.
+- `src/compute.py` (cores incl. cgroup quota, BLAS threads, `parallel_map`,
+  `spawn_seeds`, optional GPU, deadline), `src/checkpoint.py` (atomic, resumable),
+  `src/publish.py` (token-safe push with rebase retries), `scripts/check_env.py`.
+- CLAUDE.md engineering rules: "CPU only" replaced by all-cores + optional GPU;
+  resumable long jobs; no redistribution of third-party raw data.
+
+**Results**
+- Unit tests: 14 passed (`pytest -q`), including a push to a local bare remote
+  and a runner timeout test. No research computation.
+- Local smoke test only (Claude Code container, 4 cores; not a project result):
+  `run_job.py -- scripts/check_env.py --seed 0 --n 1000` finished with status ok.
+
+**Commands**
+```bash
+pytest -q
+python scripts/run_job.py -- scripts/check_env.py --seed 0 --n 1000
+```
+
+**Open questions**
+- Persistent checkpoint storage across Kaggle sessions (Phase 4).
+- mpi4py version pin and Open MPI install on Kaggle (Phase 4, with the
+  reproduction).
+
+**Next step**
+- User: add the `GITHUB_TOKEN` secret, import the notebook and run
+  `scripts/check_env.py --seed 0` on Kaggle CPU (and GPU) to record the platform.
+
+---
+
+## Phase 1d — Preregistration draft v0.2 (2026-12-09)
+
+**Done**
+- User decided the five [DECIDE] items and further changes; applied in
+  `notes/preregistration.md` v0.2 (DRAFT, not frozen), reasons in
+  `notes/decisions.md`, new sources in `notes/lit_review.md`.
+- Source checks (metadata and file listings only; no analysis data downloaded):
+  Ripoll-Sánchez per-couple peptide networks (figshare, 92 couples × 3 ranges)
+  and monoamine aggregate network (GitHub, MIT, commit 6689619); Fenyves 2020
+  EleganSign supplementary data list; Creamer mask construction (4 NemaNode
+  files, OR-combined).
+
+**Results**
+- No data analysed, no models fitted.
+- Found: the monoamine network is published only as an aggregate; the aggregate
+  file's off-diagonal density (0.0315, 2,881 non-zero entries) differs from the
+  paper's 0.0236 — to resolve in Phase 2.
+
+**Open questions for the user ([CONFIRM] in the preregistration)**
+- Minimum S = 20 shuffles (target ≥ 50).
+- SESOI reproducibility measured within training animals (not train vs test).
+
+**Next step**
+- User approves the diff → freeze v1, tag `prereg-v1`, push → Phase 2.
+
+---
+
+## Phase 1e — Preregistration frozen (2026-12-09)
+
+**Done**
+- User approved v0.2 with four amendments; applied and frozen as
+  `notes/preregistration.md` v1, git tag `prereg-v1`.
+- Amendment 1 required a feasibility check of rebuilding the published
+  Ripoll-Sánchez peptide layers from expression × range mask. Static network
+  files only (figshare items 24187119 and 24187113, and the authors' GitHub
+  repository at commit 6689619), downloaded to a scratch folder outside the
+  repository, not to `data/`.
+
+**Results**
+- Rebuild check: 92 / 92 couples are binary peptide × receptor outer products;
+  92 / 92 short-range and 92 / 92 mid-range couple matrices equal the long-range
+  matrix times the rebuilt anatomical mask exactly; no gene inconsistencies;
+  short-, mid- and long-range aggregates equal the sums of couple matrices.
+  Short-range off-diagonal density 0.3444 (302 neurons).
+  Output: `results/prereg/ripoll_rebuild_check.json`
+  (sha256 a10c3233c9cc293f53160910d8dd3d0b90691a065edcdb398cf758fbc0accf73).
+- No activity data downloaded or opened; `data/` contains only its README.
+
+**Commands**
+```bash
+python -I scripts/prereg_checks/ripoll_rebuild_check.py --figshare <dir with figshare CSVs> --repo <Neuropeptide-Connectome clone @ 6689619> --out results/prereg/ripoll_rebuild_check.json
+```
+
+**Open questions**
+- Monoamine per-couple rebuild (needs the Pereira et al. 2015 source-neuron
+  table) and the monoamine density discrepancy (0.0315 in the file vs 0.0236 in
+  the paper): Phase 2.
+
+**Next step**
+- Phase 2 (next session): download Creamer's preprocessed data, the Randi
+  exports (*unc-31* checksummed and locked), write loaders, compute SESOI and the
+  analytic power analysis; then Phase 3 layers and the simulated controls,
+  reported to the user before any real fit.

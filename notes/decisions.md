@@ -1,0 +1,254 @@
+# Modelling and engineering decisions
+
+Format: date — decision — reason — alternatives considered.
+
+---
+
+- **2026-12-09 — Species-agnostic core, species-specific loaders.**
+  Loaders live in `src/data/<species>/`; `src/network`, `src/models`,
+  `src/evaluation` operate on neuron lists + arrays only.
+  *Reason:* allow adding Drosophila (or others) later without touching model code.
+
+- **2026-12-09 — Dependency pins target Python >= 3.11.**
+  numpy 2.4.x, scipy 1.17.x and networkx 3.6.x are the newest releases that
+  still support Python 3.11 (numpy 2.5, scipy 1.18, networkx 3.7 require 3.12).
+  *Reason:* Kaggle Notebooks may run Python 3.11; pins must install there.
+
+- **2026-12-09 — pandas 3.x.**
+  *Reason:* new project, no legacy code; copy-on-write semantics avoid silent
+  chained-assignment bugs. *Alternative:* pandas 2.x if Kaggle conflicts arise.
+
+- **2026-12-09 — Data source URLs are added only after verification.**
+  *Reason:* project rule against invented data/citations; the download script
+  skips unverified sources and fails loudly (reporting the host) on errors.
+
+- **2026-12-09 — Literature search without Google Scholar.**
+  Google Scholar returned HTTP 403; OpenAlex (which indexes bioRxiv and arXiv),
+  PubMed, arXiv and general web search were used instead, plus forward-citation
+  lists from OpenAlex. *Reason:* only reachable programmatic sources; limitation
+  recorded in notes/lit_review.md.
+
+- **2026-12-09 — Citation verification standard.**
+  Each DOI is resolved at doi.org and its content read via the most accessible copy
+  (PMC/arXiv full text, else OpenAlex/PubMed abstract). The access level (FT / AB /
+  MD) is recorded per entry. *Reason:* several publishers and bioRxiv block scripted
+  access; recording the level keeps claims traceable.
+
+- **2026-12-09 — Creamer et al. (connectome-constrained LDS) is the baseline to beat.**
+  *Reason:* closest prior work; same data (Randi 2023), held-out animals and
+  shuffled-connectome control. Any multilayer model must report gain over it with
+  the same splits.
+
+- **2026-12-09 — Build on Creamer et al.'s LDS instead of a new model class.**
+  *Reason:* strongest published wired-only baseline on the same data; using their
+  code, split and metric makes the layer comparison like for like.
+  *Alternative:* own nonlinear rate model (kept as possible exploratory work).
+
+- **2026-12-09 — Wireless layers enter as extra mask entries of W; sign as bound
+  constraints in the M-step.**
+  *Reason:* keeps the model class identical, so any gain is due to the layer's
+  structure, not to a different model family.
+
+- **2026-12-09 — Warm-start all augmented models from the fitted M0 with the same
+  number of EM iterations (proposed, awaiting approval).**
+  *Reason:* ~40 h per full fit (Creamer README) × ~147 fits is infeasible on CPU;
+  the same warm-start for real and shuffled layers keeps the comparison fair.
+
+- **2026-12-09 — *unc-31* data used only as test data; H3 uses a lesion of a
+  WT-trained model.**
+  *Reason:* avoids fitting on few mutant animals and keeps *unc-31* fully held out.
+  Because *unc-31* also affects monoamine release, peptide vs monoamine separation
+  comes only from layer-specific lesions (secondary analysis H3s).
+
+- **2026-12-09 — Short-range peptide layer as primary range (proposed).**
+  *Reason:* lowest density among Ripoll-Sánchez ranges (0.34 vs 0.44 mid), so
+  fewest added parameters; mid/long are secondary. Peptide layers are dense, so
+  the all-pairs comparison is expected to be close to Creamer's fully connected
+  model; hence H2 targets NOWIRE pairs.
+
+- **2026-12-09 — All computation runs outside the Claude Code session (user decision).**
+  Analyses, benchmarks and fits run on Kaggle Notebooks (4 CPU cores, optional
+  GPU), or on the user's machine, a cluster or Colab, via `scripts/run_job.py`;
+  `notebooks/kaggle_runner.ipynb` clones the repo, runs the listed jobs and pushes
+  each `results/runs/<run_id>/` folder to GitHub when the job ends (also on failure
+  or timeout). *Reason:* save Claude Code usage; long fits (Creamer et al.: ~40 h
+  per fit on one desktop) cannot run in a cloud session anyway.
+  *Details:* token from a Kaggle/Colab Secret `GITHUB_TOKEN` (fine-grained, this
+  repo only, Contents read/write), passed to git as a one-command HTTP header, never
+  stored in `.git/config` or printed; commits are authored by the repository
+  owner; push retries with rebase (each run writes its own folder, so no
+  conflicts); outputs > 50 MB stay in `large/` (gitignored), per the rule that
+  large derived arrays are not committed. *Alternatives:* Kaggle's own "link to
+  GitHub" only saves the notebook file, it cannot push outputs; Kaggle Datasets
+  for results would be outside the repository.
+
+- **2026-12-09 — Parallelism: BLAS threads or process pool, never both; GPU optional.**
+  Replaces the Phase 0 rule "CPU only". `src/compute.py` detects the usable cores
+  (affinity mask and container cgroup quota; `os.cpu_count()` can report host
+  cores), sizes BLAS to all of them for single-process work, and runs independent
+  tasks with one spawned worker per core and 1 BLAS thread each (avoids
+  oversubscription). Seeds for parallel tasks come from `SeedSequence.spawn`, so
+  results do not depend on the number of workers (tested). Creamer et al.'s code
+  (commit bba43302d50a) is numpy + mpi4py, parallel over animals, no GPU: it is run
+  with `run_job.py --mpi <cores>` (Open MPI root flags set for Kaggle/Colab). A GPU
+  is used only for code we write where a benchmark shows a gain and CPU results
+  match. *Reason:* user asked to use all 4 cores and the GPU when useful; a GPU
+  requirement would break CPU-only runs and the reproduction.
+
+- **2026-12-09 — Resumable long jobs.**
+  Kaggle sessions end after at most 12 h. `run_job.py` sets a deadline
+  (`WORM_DEADLINE_UNIX`); long scripts save atomic checkpoints (`src/checkpoint.py`)
+  and exit with code 75 before it; the runner also stops the job at the budget.
+  *Open (Phase 4):* where checkpoints persist between Kaggle sessions (attached
+  earlier notebook output, a separate git branch for small checkpoints, or the
+  user's own storage), decided once checkpoint sizes are known.
+
+- **2026-12-09 — threadpoolctl 3.8.0 added to requirements.**
+  Resizes BLAS pools in worker processes and records the BLAS library in run
+  manifests. Requires Python >= 3.10, compatible with the Python >= 3.11 rule.
+
+### Preregistration v0.2 decisions (2026-12-09, before any data download or fit)
+
+- **NOWIRE = no wired path of length ≤ 2 (user decision).**
+  Defined on Creamer's own connectome (four NemaNode files, `comb_style='or'`,
+  read from their `load_anatomical_data`), chemical synapses directed, gap
+  junctions undirected and counted as wired. *Reason:* the literal "no path at
+  all" subset is expected to be almost empty; length ≤ 2 removes direct and
+  one-relay wired explanations while keeping enough pairs. Lengths 1 (NODIRECT)
+  and 3 are exploratory sensitivity analyses only (NODIRECT was a secondary
+  subset in v0.1).
+
+- **Wireless layers: one gain per couple, binary couple matrices (user decision on
+  the gain; binary chosen by us).**
+  `A = W + Σ_c g_c M_c`, one gain per peptide–receptor couple (92 in
+  Ripoll-Sánchez 2023) and per monoamine–receptor couple (14). *Reason (user):* a
+  free weight per wireless edge adds thousands of parameters for dense peptide
+  layers (short range density 0.34), which makes overfitting likely and makes the
+  model nearly fully connected. *Binary vs expression-scaled — binary, because:*
+  (1) the Ripoll-Sánchez networks are binary per couple at a fixed CeNGEN
+  threshold, so the summed layer is exactly the published network; (2) CeNGEN
+  expression values are not comparable across genes (gene-specific detection,
+  values spanning orders of magnitude), so scaling would let a few highly detected
+  genes dominate; (3) mRNA level is a weak proxy for peptide release or receptor
+  protein; (4) the per-couple gain already absorbs each couple's overall strength.
+  Expression scaling is exploratory. *Restriction to pairs outside the wired mask:*
+  on wired pairs the free `W` entry absorbs the wireless term, so `g_c` would not be
+  identifiable.
+
+- **Shuffled wireless layers by neuron-label permutation of expression matrices.**
+  Peptide-expression and receptor-expression matrices (neurons × genes) are
+  permuted independently over neurons; couple matrices are rebuilt with the real
+  range restriction and wired-pair exclusion; draws are accepted within ±5% of the
+  real layer's density. *Reason:* the user asked that shuffles use exactly the same
+  parameterization and keep counts and degrees as far as possible; permuting whole
+  neuron rows keeps each gene's count and each neuron's co-expression, which a
+  gene-by-gene permutation would destroy. Exact degree preservation is impossible
+  in this parameterization (degrees follow from expression and anatomy), so
+  density is matched and the degree correlation is reported.
+
+- **Does the gain parameterization reduce fit time? Mostly no.**
+  EM time per iteration is dominated by the E-step (Kalman smoothing over all
+  time points and animals, cubic in the number of neurons), which does not depend
+  on how many parameters are free. The joint M-step with gains is a small extra
+  cost (Schur complement or bounded least squares). Possible indirect saving:
+  fewer parameters may need fewer EM iterations, but K is fixed for all models,
+  so this is not used. Measured in the Phase 4 benchmark.
+
+- **Primary test = paired hierarchical bootstrap of E = real − mean(shuffles)
+  (user decision).**
+  *Reason:* a rank-based permutation test over S shuffles cannot go below
+  p = 1/(S+1) (S = 10 → 0.091; S = 20 → 0.048), so it cannot reach Holm-adjusted
+  significance. The bootstrap over held-out animals and shuffle draws captures both
+  animal sampling noise and shuffle-draw variance. The z-score and the permutation
+  p-value are reported descriptively. S is fixed after the Phase 4 benchmark,
+  before any test evaluation, target ≥ 50; we propose a minimum of 20 (with fewer,
+  the mean of shuffles is too noisy) — to be confirmed by the user.
+
+- **Warm-start from M0 with identical initialization and fixed K (user decision).**
+  All augmented models start from the same fitted M0 (gains 0); real and shuffled
+  wireless models with the same sign constraints start from identical parameters.
+  K is fixed from the compute budget, not tuned on data. *Reason:* removes any
+  advantage from initialization or iteration count; avoiding data-driven K
+  removes a model-selection step that would otherwise need an inner split.
+
+- **SESOI fixed, measured within training animals; TOST with three outcomes.**
+  SESOI = 10% of reproducibility (P1–P3), 0.10 for P4 (user decision), never
+  changed after seeing data. We measure reproducibility within the 80 training
+  animals (50 vs 30 animal splits) rather than train vs test, so that no test
+  response is read before unlock — to be confirmed by the user. Outcomes: helps /
+  does not help by more than the SESOI (TOST) / inconclusive, applied in that
+  order; "hurts" and "equivalent within ±SESOI" are sub-labels of outcome 2.
+
+- **Simulated positive and negative controls (user decision), labelled "pipeline
+  validation, not a result".**
+  Simulator = Creamer's released connectome-constrained model (trained on the same
+  80 training animals); planted short-range peptide layer of SESOI size (positive)
+  or none (negative); same pipeline, statistics and decision rules. The positive
+  recovery rate is the empirical power. *Shortcut (stated):* the simulated M0 is
+  warm-started from the simulator's wired parameters rather than fully refitted,
+  because a full 200-step fit per replicate (~10–40 h) is not affordable.
+
+- **Monoamine layer: Ripoll-Sánchez 2023 primary, Wang 2024 + CeNGEN secondary
+  (user decision).**
+  The Ripoll-Sánchez monoamine network is published, but only as an aggregate
+  matrix (GitHub `LidiaRipollSanchez/Neuropeptide-Connectome`, commit
+  6689619236ba1b4681a9a77b3d918d513416336c, MIT licence; not in the figshare
+  collection). Per-couple matrices are rebuilt from the couple list and the CeNGEN
+  threshold-4 receptor expression in the same repository and accepted only if they
+  sum exactly to the aggregate. Their monoamine source neurons come from Pereira et
+  al. 2015, not from Wang et al. 2024, so the Wang-based secondary layer (synthesis
+  or uptake, same couples, same receptor expression) tests the updated atlas.
+  *To check in Phase 2:* the aggregate file has 2,881 non-zero entries of
+  302 × 302 (off-diagonal density 0.0315), while the paper reports a monoamine
+  density of 0.0236; the definition behind the paper's number must be found
+  before use.
+
+- **Synaptic sign from Fenyves et al. 2020 (EleganSign), not our own rule (user
+  decision).**
+  S1 Data (NT+R predictions, WormWiring connectome), S5 Data for alternative
+  reconstructions. Sign is applied per (pre, post) neuron pair to Creamer's
+  chemical edges; pairs with a gap junction, "complex", "unpredicted" or missing
+  predictions stay unconstrained. *Reason:* a published, peer-reviewed rule;
+  building our own receptor list would add researcher degrees of freedom. This
+  replaces the v0.1 rule (Wang 2024 + CeNGEN, own gene lists).
+
+- **unc-31 responses and UNCDIFF locked until all fits finish.**
+  Phase 2 downloads and checksums the *unc-31* archive and reads only metadata;
+  UNCDIFF is computed at unlock by the frozen script. Loaders enforce this with an
+  unlock file. *Reason:* the user asked that *unc-31* data stay locked; v0.1 would
+  have read *unc-31* responses to define UNCDIFF before fitting.
+
+- **No redistribution of OSF / figshare / supplementary raw data (user decision).**
+  Only download scripts with checksums and derived results are published.
+  Ripoll-Sánchez's figshare items carry no licence field; the GitHub repository is
+  MIT; OSF projects have no licence.
+
+### Preregistration v1 amendments (2026-12-09, user-approved; frozen as `prereg-v1`)
+
+- **Shuffle order of operations: permute labels → range mask → remove wired pairs
+  → density check (user amendment).** *Reason:* the density that must match is
+  the density of what actually enters the model; checking before the range mask
+  or the wired-pair removal would match the wrong quantity. *Feasibility
+  (checked before freezing, static layers only):* all 92 published
+  Ripoll-Sánchez couple networks are binary peptide × receptor outer products,
+  and the short- and mid-range versions equal them times the anatomical mask
+  rebuilt from the authors' table and MATLAB code, exactly; aggregates equal the
+  sums (`results/prereg/ripoll_rebuild_check.json`). The published short-range
+  aggregate has off-diagonal density 0.3444 (0.3451 with the diagonal), close to
+  but not exactly the paper's 0.3437; the paper's exact definition is unknown and
+  irrelevant to the model, which uses the matrices.
+- **UNCDIFF: ≥ 3 events from ≥ 2 animals per strain; event-level permutation; left
+  and right neurons separate.** *Reason:* ≥ 2 animals keeps one animal from
+  defining a pair's difference; an animal-level permutation would have too few
+  relabelings (e.g. 6 for 2 + 2 animals, minimum p = 1/3) to select any pair.
+  The event-level test is liberal, which is acceptable because it only selects
+  target pairs; the confirmatory test is the animal bootstrap. Left/right are kept
+  separate because the atlas and Creamer's model identify them separately.
+- **H3 nested gain G = c(M3).** *Reason:* the parent without wireless layers
+  predicts zero change, so its correlation with the observed change is defined as
+  0; this lets H3 use exactly the H1 decision rules as requested.
+- **ALLBOTH as a secondary H3 target (user amendment: "UNCDIFF and all pairs").**
+  Kept secondary (BH family) so the primary Holm family stays at four tests.
+- **Simulation shortcut optimism:** 3–5 full-refit replicates per control if
+  affordable; otherwise power is reported as an upper bound (user amendment).
+- **Minimum S = 20; stop and report if infeasible** (user amendment).

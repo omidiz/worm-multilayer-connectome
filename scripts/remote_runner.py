@@ -17,6 +17,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import shlex
 import shutil
@@ -47,18 +48,40 @@ def load_config(path: Path = CONFIG) -> dict:
     return cfg
 
 
-def sh(*cmd: str, dry: bool = False, cwd: Path = REPO_ROOT) -> int:
+# Variables that make any Python, including the venv's, import modules from the
+# platform. Kaggle (2026-12-09): every venv command printed "Error in
+# sitecustomize ... No module named 'wrapt'", i.e. a platform sitecustomize.py
+# was imported inside the venv.
+LEAKY_VARS = ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP")
+
+
+def clean_env() -> dict:
+    """Environment for commands run with the venv Python: no platform import paths."""
+    return {k: v for k, v in os.environ.items() if k not in LEAKY_VARS}
+
+
+def report_platform_paths() -> None:
+    """Print where the platform's import-path variables and sitecustomize come from."""
+    for var in LEAKY_VARS:
+        if os.environ.get(var):
+            print(f"[runner] platform {var}={os.environ[var]} (removed for the venv)", flush=True)
+    spec = importlib.util.find_spec("sitecustomize")
+    if spec and spec.origin:
+        print(f"[runner] platform sitecustomize: {spec.origin}", flush=True)
+
+
+def sh(*cmd: str, dry: bool = False, cwd: Path = REPO_ROOT, env: dict | None = None) -> int:
     print("$", shlex.join(cmd), flush=True)
     if dry:
         return 0
-    return subprocess.run(cmd, cwd=cwd).returncode
+    return subprocess.run(cmd, cwd=cwd, env=env).returncode
 
 
 def _venv_has_pip(py: str, dry: bool) -> bool:
     if dry:
         return True
     return subprocess.run([py, "-m", "pip", "--version"], cwd=REPO_ROOT,
-                          capture_output=True).returncode == 0
+                          capture_output=True, env=clean_env()).returncode == 0
 
 
 def make_venv(dry: bool) -> bool:
@@ -86,31 +109,33 @@ def make_venv(dry: bool) -> bool:
     return _venv_has_pip(py, dry)
 
 
-def setup_python(cfg: dict, dry: bool) -> str:
+def setup_python(cfg: dict, dry: bool) -> tuple[str, dict | None]:
     """Python with exactly the pinned requirements, in a clean venv.
 
     If no venv can be made the runner stops, unless jobs.toml sets
     ``allow_platform_python = true``; run.json records which Python ran
-    (``python_env``) either way.
+    (``python_env``) either way. Returns the Python and the environment for its
+    commands (venv: without the platform's PYTHONPATH etc.; platform: unchanged).
     """
     if make_venv(dry):
         py = str(VENV / "bin" / "python")
-        sh(py, "-m", "pip", "install", "-q", "--upgrade", "pip", dry=dry)  # best effort
+        env = clean_env()
+        sh(py, "-m", "pip", "install", "-q", "--upgrade", "pip", dry=dry, env=env)  # best effort
     elif cfg["allow_platform_python"]:
         print("[runner] WARNING: no clean venv; allow_platform_python = true, so the jobs use "
               "the platform Python (unpinned packages visible, pins may conflict)", flush=True)
-        py = sys.executable
+        py, env = sys.executable, None
     else:
         raise SystemExit(
             "[runner] could not create a clean venv (see the errors above); no job run. "
             "Set allow_platform_python = true in kaggle/jobs.toml to run in the platform Python."
         )
-    if sh(py, "-m", "pip", "install", "-q", "-r", "requirements.txt", dry=dry) != 0:
+    if sh(py, "-m", "pip", "install", "-q", "-r", "requirements.txt", dry=dry, env=env) != 0:
         raise SystemExit("[runner] pip install -r requirements.txt failed")
     if cfg["mpi_ranks"]:
         sh("bash", "-c", "command -v mpiexec || (apt-get -qq update && apt-get -qq install -y openmpi-bin libopenmpi-dev)", dry=dry)
-        sh(py, "-m", "pip", "install", "-q", "mpi4py", dry=dry)  # version pinned in Phase 4
-    return py
+        sh(py, "-m", "pip", "install", "-q", "mpi4py", dry=dry, env=env)  # version pinned in Phase 4
+    return py, env
 
 
 def main() -> int:
@@ -132,9 +157,10 @@ def main() -> int:
         sh("git", "config", "user.name", git_cfg["name"], dry=args.dry_run)
         sh("git", "config", "user.email", git_cfg["email"], dry=args.dry_run)
 
-    py = setup_python(cfg, args.dry_run)
+    report_platform_paths()
+    py, env = setup_python(cfg, args.dry_run)
     if cfg["download"]:
-        if sh(py, "scripts/download_data.py", "--only", *cfg["download"], dry=args.dry_run) != 0:
+        if sh(py, "scripts/download_data.py", "--only", *cfg["download"], dry=args.dry_run, env=env) != 0:
             raise SystemExit("[runner] download failed (see the host named above); no job run")
 
     results = []
@@ -151,7 +177,7 @@ def main() -> int:
         if cfg["mpi_ranks"]:
             cmd += ["--mpi", str(cfg["mpi_ranks"])]
         cmd += ["--", *shlex.split(job)]
-        results.append((job, sh(*cmd, dry=args.dry_run)))
+        results.append((job, sh(*cmd, dry=args.dry_run, env=env)))
 
     print("\n[runner] summary (exit codes: 0 ok, 75 stopped at time limit / resumable):", flush=True)
     for job, rc in results:

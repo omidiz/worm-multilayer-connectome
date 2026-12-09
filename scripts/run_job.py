@@ -84,12 +84,22 @@ def package_versions() -> dict:
 
 def python_env() -> dict:
     """Which Python ran the job: a clean venv or the platform's own Python."""
+    import importlib.util
+
+    try:
+        spec = importlib.util.find_spec("sitecustomize")
+        sitecustomize = spec.origin if spec else None
+    except (ImportError, ValueError):
+        sitecustomize = "unknown"
     return {
         "executable": sys.executable,
         "prefix": sys.prefix,
         "base_prefix": sys.base_prefix,
         "in_venv": sys.prefix != sys.base_prefix,
         "version": sys.version.split()[0],
+        # platform import paths leaking into the job (should be null in a venv)
+        "sitecustomize": sitecustomize,  # file Python imports at start-up (platform code), if any
+        "import_path_env": {k: os.environ.get(k) for k in ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP")},
     }
 
 

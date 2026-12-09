@@ -546,3 +546,47 @@ pytest -q
   absent from `packages`.
 - Then Phase 2: source URLs and checksums, loaders with the test-set lock,
   downloads via `kaggle/jobs.toml`, SESOI and analytic power.
+
+---
+
+## Phase 1i — Clean venv confirmed on Kaggle; platform sitecustomize (2026-12-09)
+
+**Done**
+- PR https://github.com/omidiz/worm-multilayer-connectome/pull/4 merged; user
+  reran the notebook (run pushed as a246e18,
+  `results/runs/20261209T185957Z_check_env_seed0_1d7e72a/`).
+- The no-ensurepip route worked on Kaggle: `python -m venv` failed again, the
+  runner created the venv `--without-pip` and bootstrapped pip.
+- New finding in the notebook output: every command run with the venv Python
+  printed `Error in sitecustomize; ... ModuleNotFoundError: No module named
+  'wrapt'`, i.e. Kaggle's own `sitecustomize.py` was found and started inside
+  our venv (it needs `wrapt`, which is not in our pins, so it stopped at that
+  import). Change: the runner now removes `PYTHONPATH`, `PYTHONHOME` and
+  `PYTHONSTARTUP` for every venv command, prints where the platform's
+  `sitecustomize` and these variables point, and `run.json` records
+  `python_env.sitecustomize` (the file the job's Python would import at
+  start-up) and `python_env.import_path_env`.
+
+**Results (engineering, from the run's run.json; not research results)**
+- Status ok; `python_env.in_venv = true` (`/tmp/worm-venv/bin/python`, base
+  `/usr`, Python 3.13.18); all 13 pinned packages at the pinned versions;
+  `torch` and `mpi4py` absent — the job ran with exactly the pinned set.
+- `parallel_map` serial vs 4 workers: identical results, max relative
+  difference 0.0. Matmul 2000 × 2000: 0.560 s (1 thread), 0.286 s (4 threads),
+  speedup 1.96.
+- The `wrapt` message did not change any result (status ok, identical results),
+  but it means platform code runs at start-up of every job.
+- Unit tests: 19 passed.
+
+**Open questions**
+- Where Kaggle's `sitecustomize.py` lives is not known yet. If it is reached
+  through `PYTHONPATH`, the change above removes it; if it sits in the base
+  Python's own library folder (as in the Claude Code container:
+  `/usr/local/lib/python3.13/sitecustomize.py`), a venv still finds it and the
+  message will remain. The next run's runner output and `run.json` will show
+  which; only then decide whether more is needed.
+
+**Next step**
+- User merges and reruns the notebook (same `check_env` job). Check
+  `python_env.sitecustomize` and the runner's `platform sitecustomize` line.
+- Then Phase 2.

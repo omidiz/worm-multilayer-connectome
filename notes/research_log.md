@@ -471,10 +471,10 @@ downloaded, no model fitted, nothing in `data/` opened.** Phase 2 not started.
 - Unit tests: 17 passed.
 
 **Open problems**
-1. **Tag `prereg-v1` is not on GitHub.** The session's git proxy refused the
-   tag push (HTTP 403). The tag must point to commit
-   76a2364e7053e1356417f1ce89875eab8732dac9; the user creates and pushes it
-   locally.
+1. Tag `prereg-v1`: this session's git proxy refused the tag push (HTTP 403),
+   but the tag is now on GitHub, pointing to the frozen commit
+   76a2364e7053e1356417f1ce89875eab8732dac9 (checked with `git ls-remote`).
+   Resolved.
 2. The fix (0e130a3) is not yet confirmed on Kaggle: it needs PR #2 merged and a
    Kaggle run of `scripts/check_env.py --seed 0`.
 3. Kaggle shows 1.9× BLAS speedup on 4 vCPUs, which suggests 2 physical cores.
@@ -489,10 +489,7 @@ downloaded, no model fitted, nothing in `data/` opened.** Phase 2 not started.
    redistribute them.
 
 **Exact next step**
-1. User merges PR #2 and pushes the tag:
-   ```bash
-   git fetch origin && git tag -a prereg-v1 76a2364e7053e1356417f1ce89875eab8732dac9 -m "Preregistration v1 (frozen 2026-12-09)" && git push origin prereg-v1
-   ```
+1. User merges PR #2.
 2. User imports `notebooks/kaggle_runner.ipynb` into Kaggle once, attaches the
    `GITHUB_TOKEN` secret and presses *Run All*. Expected:
    `results/runs/<id>_check_env_seed0_*` with status `ok` and

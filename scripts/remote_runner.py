@@ -84,6 +84,28 @@ def _venv_has_pip(py: str, dry: bool) -> bool:
                           capture_output=True, env=clean_env()).returncode == 0
 
 
+# A .pth file in the venv's site-packages runs before Python imports
+# sitecustomize; registering an empty module under that name means the
+# platform's sitecustomize.py is never run. Needed because a venv still reads the
+# base Python's library folder, where Kaggle keeps it
+# (/usr/lib/python3.13/sitecustomize.py, 2026-12-09; it fails on `import wrapt`).
+STUB_PTH = "worm_no_platform_sitecustomize.pth"
+STUB_DOC = "Empty stand-in: the platform sitecustomize.py is not run in this venv."
+STUB_LINE = f'import sys, types; sys.modules.setdefault("sitecustomize", types.ModuleType("sitecustomize", "{STUB_DOC}"))\n'
+
+
+def block_platform_sitecustomize(dry: bool) -> None:
+    """Write STUB_PTH into every site-packages folder of VENV (idempotent)."""
+    print(f"[runner] blocking the platform sitecustomize in the venv ({STUB_PTH})", flush=True)
+    if dry:
+        return
+    folders = sorted(VENV.glob("lib/python*/site-packages"))
+    if not folders:
+        raise SystemExit(f"[runner] no site-packages folder in {VENV}")
+    for folder in folders:
+        (folder / STUB_PTH).write_text(STUB_LINE)
+
+
 def make_venv(dry: bool) -> bool:
     """Create VENV with a working pip; True on success.
 
@@ -118,6 +140,7 @@ def setup_python(cfg: dict, dry: bool) -> tuple[str, dict | None]:
     commands (venv: without the platform's PYTHONPATH etc.; platform: unchanged).
     """
     if make_venv(dry):
+        block_platform_sitecustomize(dry)
         py = str(VENV / "bin" / "python")
         env = clean_env()
         sh(py, "-m", "pip", "install", "-q", "--upgrade", "pip", dry=dry, env=env)  # best effort

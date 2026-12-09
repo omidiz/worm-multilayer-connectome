@@ -84,13 +84,20 @@ def package_versions() -> dict:
 
 def python_env() -> dict:
     """Which Python ran the job: a clean venv or the platform's own Python."""
-    import importlib.util
+    import importlib.machinery
 
-    try:
-        spec = importlib.util.find_spec("sitecustomize")
-        sitecustomize = spec.origin if spec else None
+    try:  # the file Python would find, whether or not it was run
+        spec = importlib.machinery.PathFinder.find_spec("sitecustomize")
+        found = spec.origin if spec else None
     except (ImportError, ValueError):
-        sitecustomize = "unknown"
+        found = "unknown"
+    loaded = sys.modules.get("sitecustomize")
+    if loaded is None:
+        status = "none found" if found is None else "found but not loaded (failed at start-up)"
+    elif getattr(loaded, "__file__", None) is None:
+        status = "blocked by an empty stand-in"
+    else:
+        status = f"ran: {loaded.__file__}"
     return {
         "executable": sys.executable,
         "prefix": sys.prefix,
@@ -98,7 +105,8 @@ def python_env() -> dict:
         "in_venv": sys.prefix != sys.base_prefix,
         "version": sys.version.split()[0],
         # platform import paths leaking into the job (should be null in a venv)
-        "sitecustomize": sitecustomize,  # file Python imports at start-up (platform code), if any
+        # platform start-up code: which file exists, and whether it ran in this job
+        "sitecustomize": {"found": found, "status": status},
         "import_path_env": {k: os.environ.get(k) for k in ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP")},
     }
 

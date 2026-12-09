@@ -590,3 +590,37 @@ pytest -q
 - User merges and reruns the notebook (same `check_env` job). Check
   `python_env.sitecustomize` and the runner's `platform sitecustomize` line.
 - Then Phase 2.
+
+---
+
+## Phase 1j — Platform sitecustomize located and blocked (2026-12-09)
+
+**Done**
+- PR https://github.com/omidiz/worm-multilayer-connectome/pull/5 merged; user
+  reran the notebook (run pushed as a44fb50,
+  `results/runs/20261209T190356Z_check_env_seed0_c0ae175/`).
+- The runner output answered the Phase 1i question: Kaggle's
+  `PYTHONPATH=/kaggle/lib/kagglegym:/kaggle/lib` (now removed for the venv), but
+  the `sitecustomize.py` is `/usr/lib/python3.13/sitecustomize.py`, in the base
+  Python's library folder, which a venv still reads; the `wrapt` message stayed.
+- Change: the runner writes `worm_no_platform_sitecustomize.pth` into the
+  venv's site-packages; it registers an empty `sitecustomize` module before
+  Python would import the platform file, so that file is not run. `run.json`
+  now records `python_env.sitecustomize` as `{found, status}` (file found;
+  whether it ran, was blocked, or failed at start-up).
+
+**Results (engineering, from the run's run.json; not research results)**
+- Status ok; `in_venv = true`; `import_path_env` all null (PYTHONPATH removal
+  works); `sitecustomize = /usr/lib/python3.13/sitecustomize.py`; `torch`
+  absent; `parallel_map` identical results (max relative difference 0.0);
+  matmul speedup 1.96 on 4 threads.
+- Claude Code container (not Kaggle): in a real venv with the stub, `run_job`
+  records `status = "blocked by an empty stand-in"`; without it the base
+  Python's `sitecustomize.py` runs. Unit tests: 20 passed (new test builds a
+  real venv and checks that no sitecustomize file runs and nothing is printed
+  to stderr).
+
+**Next step**
+- User merges and reruns the notebook. Expected: no `wrapt` message;
+  `python_env.sitecustomize.status = "blocked by an empty stand-in"`.
+- Then Phase 2.

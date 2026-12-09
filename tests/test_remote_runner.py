@@ -40,6 +40,7 @@ def test_venv_without_ensurepip_bootstraps_pip(monkeypatch, tmp_path):
     sh, calls = _fake_sh(lambda c: c[1:3] == ("-m", "venv") and "--without-pip" not in c)
     monkeypatch.setattr(remote_runner, "sh", sh)
     monkeypatch.setattr(remote_runner, "_venv_has_pip", lambda py, dry: True)
+    monkeypatch.setattr(remote_runner, "block_platform_sitecustomize", lambda dry: None)
     monkeypatch.setenv("PYTHONPATH", "/platform/lib")
     py, env = remote_runner.setup_python({"mpi_ranks": 0, "allow_platform_python": False}, dry=False)
     assert py == str(tmp_path / "venv" / "bin" / "python")
@@ -65,3 +66,18 @@ def test_no_venv_stops_unless_platform_python_allowed(monkeypatch, tmp_path):
     assert not any("requirements.txt" in " ".join(c) for c in calls)  # nothing installed
     py, env = remote_runner.setup_python({"mpi_ranks": 0, "allow_platform_python": True}, dry=False)
     assert py == sys.executable and env is None
+
+
+def test_stub_blocks_platform_sitecustomize(tmp_path, monkeypatch):
+    """A real venv: with the .pth stand-in, no sitecustomize file runs at start-up."""
+    venv = tmp_path / "venv"
+    subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(venv)], check=True)
+    monkeypatch.setattr(remote_runner, "VENV", venv)
+    remote_runner.block_platform_sitecustomize(dry=False)
+    remote_runner.block_platform_sitecustomize(dry=False)  # idempotent
+    probe = ("import sys; m = sys.modules.get('sitecustomize'); "
+             "print(getattr(m, '__file__', None), getattr(m, '__doc__', None))")
+    out = subprocess.run([str(venv / "bin" / "python"), "-c", probe], capture_output=True,
+                         text=True, check=True, env=remote_runner.clean_env())
+    assert out.stdout.strip() == f"None {remote_runner.STUB_DOC}"
+    assert out.stderr == ""

@@ -319,3 +319,42 @@ python scripts/run_job.py -- scripts/check_env.py --seed 0 --n 1000
 
 **Next step**
 - User approves the diff → freeze v1, tag `prereg-v1`, push → Phase 2.
+
+---
+
+## Phase 1e — Preregistration frozen (2026-12-09)
+
+**Done**
+- User approved v0.2 with four amendments; applied and frozen as
+  `notes/preregistration.md` v1, git tag `prereg-v1`.
+- Amendment 1 required a feasibility check of rebuilding the published
+  Ripoll-Sánchez peptide layers from expression × range mask. Static network
+  files only (figshare items 24187119 and 24187113, and the authors' GitHub
+  repository at commit 6689619), downloaded to a scratch folder outside the
+  repository, not to `data/`.
+
+**Results**
+- Rebuild check: 92 / 92 couples are binary peptide × receptor outer products;
+  92 / 92 short-range and 92 / 92 mid-range couple matrices equal the long-range
+  matrix times the rebuilt anatomical mask exactly; no gene inconsistencies;
+  short-, mid- and long-range aggregates equal the sums of couple matrices.
+  Short-range off-diagonal density 0.3444 (302 neurons).
+  Output: `results/prereg/ripoll_rebuild_check.json`
+  (sha256 a10c3233c9cc293f53160910d8dd3d0b90691a065edcdb398cf758fbc0accf73).
+- No activity data downloaded or opened; `data/` contains only its README.
+
+**Commands**
+```bash
+python -I scripts/prereg_checks/ripoll_rebuild_check.py --figshare <dir with figshare CSVs> --repo <Neuropeptide-Connectome clone @ 6689619> --out results/prereg/ripoll_rebuild_check.json
+```
+
+**Open questions**
+- Monoamine per-couple rebuild (needs the Pereira et al. 2015 source-neuron
+  table) and the monoamine density discrepancy (0.0315 in the file vs 0.0236 in
+  the paper): Phase 2.
+
+**Next step**
+- Phase 2 (next session): download Creamer's preprocessed data, the Randi
+  exports (*unc-31* checksummed and locked), write loaders, compute SESOI and the
+  analytic power analysis; then Phase 3 layers and the simulated controls,
+  reported to the user before any real fit.

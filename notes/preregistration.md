@@ -1,16 +1,14 @@
 # Preregistration — multilayer connectome-constrained LDS (core paper)
 
-- **Status: DRAFT v0.2 (2026-12-09), awaiting user approval.** v0.2 applies the
-  user's decisions on the five [DECIDE] items of v0.1 and further changes (see
-  Section 9). Once approved, it is frozen as v1 with a git tag (`prereg-v1`). Any
-  later change is a new version that states what changed, why, and whether any
-  test data had been seen.
+- **Status: FROZEN v1 (2026-12-09), approved by the user; git tag `prereg-v1`.**
+  Any later change is a new version that states what changed, why, and whether
+  any test data had been seen. The values fixed later by preregistered rules
+  (SESOI numbers, K, S, R) are added as a new version before any fit they
+  govern, without changing any rule.
 - **No model has been fitted and no Randi / *unc-31* data have been downloaded**
-  when this draft was written. The only quantities already known come from the
+  when this version was frozen; nothing in `data/` had been opened. The only quantities already known come from the
   literature: Creamer et al. report held-out correlation 0.15 vs train–test
   reproducibility 0.16 on all wild-type pairs.
-- Items marked **[CONFIRM]** are details added in v0.2 that were not part of the
-  user's decisions and need the user's confirmation before freezing.
 - Everything not listed here is **exploratory**, and is labelled so in code,
   notes and paper.
 
@@ -86,20 +84,39 @@ differences in raw `r`.
    binary wired adjacency (rows = post, columns = pre, diagonal 0). Exploratory
    sensitivity subsets only: path length ≤ 1 (NODIRECT) and ≤ 3 (NOWIRE3); their
    sizes and results are reported as exploratory.
-3. **UNCDIFF** — pairs whose response differs between WT and *unc-31*: pairs with
-   ≥ 3 stimulation events in the WT test animals and ≥ 3 in *unc-31* animals, and
-   a per-pair two-sided permutation test on event-level response amplitudes
-   (10,000 permutations) significant at Benjamini–Hochberg q < 0.05.
-   Uses WT **test** animals only, so that no training animal enters the target.
-   Computed **after unlock** by the frozen script, because it needs response
-   traces; it depends only on measured data, never on model predictions.
-   Fallback (preregistered): if UNCDIFF has < 30 pairs, the H3 target becomes all
-   pairs measured in both strains (≥ 3 events each), with the continuous
-   difference as target.
+3. **UNCDIFF** — pairs whose response differs between WT and *unc-31*. Exact
+   algorithm (script frozen with this file, run only after unlock):
+   1. *Data.* WT: the 30 held-out test animals only (no training animal enters
+      the target). *unc-31*: all animals, preprocessed with Creamer's
+      `create_data_set.py` settings (its *unc-31* branch re-enabled unchanged).
+   2. *Neurons and left/right.* Neuron identities exactly as in the preprocessed
+      data; bilateral homologues (e.g. AVAL, AVAR) are **separate neurons**, never
+      merged; only neurons of the model's neuron set are used; ordered pairs
+      (stimulated j → responding i), i ≠ j. A bilaterally merged analysis is
+      exploratory only.
+   3. *Event amplitude.* For each stimulation event of j and each responding
+      neuron i recorded in that animal: the single-event version of the STAM
+      quantity (Creamer's STAM code applied to one event): mean of the trace in
+      the 15 s before stimulation subtracted, then integrated over the 30 s after
+      stimulation. Events in which i has missing data in > 50% of either window
+      are dropped.
+   4. *Eligibility (pair set ALLBOTH).* A pair is eligible if, in **each** strain,
+      it has ≥ 3 valid events **from ≥ 2 different animals**.
+   5. *Statistic.* `d = mean(WT event amplitudes) − mean(unc-31 event
+      amplitudes)`. Two-sided permutation test: strain labels permuted across the
+      pooled events of the pair, 10,000 permutations (seed 0), p-value
+      `(1 + #{|d*| ≥ |d|}) / (10,000 + 1)`.
+   6. *Threshold.* Benjamini–Hochberg over all eligible pairs; UNCDIFF = pairs with
+      q < 0.05.
+   7. *Fallback.* If UNCDIFF has < 30 pairs, the P4 target becomes ALLBOTH (all
+      eligible pairs, continuous ΔSTAM), decided automatically by the script.
+   The event-level test ignores clustering of events within animals and is
+   therefore liberal; this is accepted because UNCDIFF only selects the target
+   pairs; the confirmatory P4 test uses the animal-level bootstrap (Section 5).
 
 Subset membership depends only on anatomy and measured data, never on model
 predictions. ALL and NOWIRE use stimulation metadata only and are frozen before
-any fit; UNCDIFF is computed at unlock.
+any fit; ALLBOTH and UNCDIFF are computed at unlock.
 
 ## 3. Hypotheses (each can fail)
 
@@ -120,18 +137,37 @@ neurons, counts preserved, density matched).
 *Fails if* the real-minus-shuffle difference is not > 0, separately for (a) and
 (b).
 
-**H3 — *unc-31* causal test.** In the full model trained on WT (M3), removing the
-real wireless layers (all peptide and monoamine gains set to 0) predicts the measured
-WT − *unc-31* STAM differences on UNCDIFF better than removing the wireless edges
-of the shuffled-layer model (M3-shufW, gains set to 0) does.
-Statistic: `c = corr(ΔSTAM_pred, ΔSTAM_meas)` with
-`ΔSTAM_pred = STAM(model) − STAM(model with wireless weights zeroed)` and
-`ΔSTAM_meas = STAM(WT test animals) − STAM(unc-31 animals)`.
-*Fails if* `c(M3) − mean c(M3-shufW)` is not > 0.
+**H3 — *unc-31* causal test** (the test of the wireless layers against the
+mutant; test P4). Exact procedure:
+
+1. *Fitting:* every model is fitted on the 80 WT training animals only; no
+   *unc-31* data enter any fit, model choice or setting.
+2. *Predicted WT → unc-31 change:* for a fitted model, `STAM_full` = its STAM
+   predictions (Creamer's model-STAM procedure: response of the fitted model to a
+   stimulation of j with the fitted input weights, same baseline and 30 s window
+   as the measured STAM); `STAM_lesion` = the same with **all wireless gains set
+   to 0** (peptide and monoamine), every other parameter unchanged.
+   `ΔSTAM_pred = STAM_full − STAM_lesion` (wild type minus "no dense-core-vesicle
+   signalling").
+3. *Observed change:* `ΔSTAM_meas = STAM(WT test animals) − STAM(unc-31 animals)`,
+   measured STAMs computed as for H1/H2 from the animals of each strain.
+4. *Statistic:* `c = Pearson corr(ΔSTAM_pred, ΔSTAM_meas)` over the target pairs.
+5. *Targets:* **UNCDIFF (primary, P4)** and **ALLBOTH (all eligible pairs,
+   secondary, in the BH family)**; if the fallback applies, ALLBOTH is the
+   primary target and there is no separate secondary.
+6. *Real vs shuffled:* real = M3; null = M3-shufW (S draws; shuffled peptide and
+   monoamine layers, lesioned the same way). `E = c(M3) − mean_s c(M3-shufW_s)`.
+7. *Nested gain:* the parent model without wireless layers (M1) predicts no
+   change (`ΔSTAM_pred = 0`), so its `c` is defined as 0 and `G = c(M3)`.
+8. *Test and decisions:* the same paired hierarchical bootstrap (WT test animals
+   and *unc-31* animals resampled independently, shuffle draws resampled), the
+   same p-values, Holm family, SESOI (0.10 for `c`), TOST and three outcomes as
+   for H1 (Section 5).
+
 Because *unc-31* also reduces some monoamine release, H3 tests peptides and
-monoamines **together**. Separation (secondary, H3s): the same statistic with
-only peptide edges zeroed vs only monoamine edges zeroed, each against its own
-shuffled counterpart.
+monoamines **together**. Separation (secondary, H3s): the same procedure with
+only peptide gains set to 0 vs only monoamine gains set to 0, each against its
+own shuffled counterpart lesioned the same way.
 
 ## 4. Model variants (complete list)
 
@@ -180,19 +216,50 @@ one free scalar gain `g_c`** (no free weight per wireless edge).
   accepted only if they sum exactly to the published aggregate. If either check
   fails, stop and report to the user.
 
-**Shuffled controls (same parameterization).** For each draw, the neuron labels
-of the peptide-expression matrix (neurons × peptide genes) and, independently,
-of the receptor-expression matrix (neurons × receptor genes) are randomly
-permuted over the model's neuron set; the `M_c` are then rebuilt with the
-**real** anatomical range restriction and the same exclusion of wired pairs, and
-the model has the same number of gains. This keeps the number of neurons
-expressing each gene, each neuron's set of co-expressed genes, and each couple's
-peptide/receptor pairing; the in/out-degrees are preserved only approximately.
-Density matching: a draw is accepted only if its total number of non-zero
-entries of `Σ_c M_c` is within ±5% of the real layer's (rejection sampling;
-acceptance rate and the in/out-degree correlation with the real layer reported).
-Monoamine shuffles: the same with the monoamine-release and monoamine-receptor
-matrices. Sign shuffles (H1): signs permuted across the constrained edges.
+**Shuffled controls (same parameterization).** Each draw (seed `1000 + s`,
+re-drawn until accepted) follows exactly this order of operations:
+
+1. **(a) Permute labels.** Randomly permute the neuron labels (over the model's
+   neuron set) of the binary peptide-expression matrix (neurons × peptide genes)
+   and, independently, of the binary receptor-expression matrix (neurons ×
+   receptor genes). Whole neuron rows move together, so the number of neurons
+   expressing each gene and each neuron's set of co-expressed genes are kept.
+2. **Build couples.** For every couple `c` of the real layer, the long-range
+   matrix `L_c[B, A] = P_c[A] · R_c[B]` from the permuted expression (same
+   couples, same number of gains as the real layer).
+3. **(b) Range mask.** Multiply by the **same** anatomical range mask used for
+   the real layer (short, mid or long range; long range = no restriction). The
+   mask is a fixed property of neuron pairs (from Ripoll-Sánchez's anatomical
+   table) and is **not** permuted.
+4. **(c) Remove wired pairs.** Set to 0 every pair inside the wired M0 mask
+   (chemical ∪ gap ∪ diagonal), exactly as for the real layer. The shuffle uses
+   the couples kept in the real layer; a shuffled couple left with no entry
+   contributes nothing (its gain stays 0 and is not counted as a free
+   parameter); the number of such couples per draw is reported.
+5. **(d) Density check, only now.** Count the non-zero entries of `Σ_c M_c`;
+   accept the draw only if this count is within ±5% of the real layer's count
+   computed after the same steps. Otherwise discard and draw again.
+
+The real layer is defined by the same steps 2–4 applied to the unpermuted
+matrices; for short and mid range it must equal the published Ripoll-Sánchez
+couple networks restricted to the model's neuron set (data check above).
+**Feasibility verified before freezing** (2026-12-09, static layers only, no
+activity data; `python -I scripts/prereg_checks/ripoll_rebuild_check.py --figshare
+<figshare CSVs> --repo <Ripoll-Sánchez repo @ 6689619> --out
+results/prereg/ripoll_rebuild_check.json`): for all 92 couples on 302 neurons, the
+published long-range matrix is a binary outer product (peptide × receptor
+expression), and the published short- and mid-range matrices equal it times the
+anatomical range mask rebuilt from the authors' anatomy table and code, exactly;
+couples sharing a gene have identical expression vectors; the per-couple matrices
+sum exactly to the published aggregates. So steps 2–3 reproduce the published
+layer exactly, and the shuffles use the same construction. The
+acceptance rate and the in/out-degree correlation with the real layer are
+reported; in/out-degrees are preserved only approximately.
+
+**Monoamine layer:** the same steps (a)–(d) with the monoamine-release matrix
+(neurons × monoamines) and the monoamine-receptor matrix (neurons × receptor
+genes); step (b) uses no range restriction, as for the real monoamine layer.
+Sign shuffles (H1): signs permuted across the constrained edges.
 
 **Sign constraints (M1).** Fenyves et al. 2020 S1 Data (NT+R predictions,
 WormWiring connectome; S5 Data for pairs present only in their alternative
@@ -251,7 +318,9 @@ built):
   from the unmodified Creamer code.
 - **Shuffles:** S independent draws per null model, seeds `1000 … 1000+S−1`. S
   is fixed after the Phase 4 benchmark and **before any test-set evaluation**:
-  target S ≥ 50, minimum S = 20 [CONFIRM: minimum 20].
+  target S ≥ 50, minimum S = 20. If the benchmark shows that even S = 20 is
+  not feasible, **stop and report to the user before changing anything**
+  (S, K, model list or design).
 - Anything else (other ranges or thresholds, expression-scaled layers, gains
   shared by peptide, nonlinear models, spontaneous-activity data) is
   **exploratory**.
@@ -288,7 +357,7 @@ Holm–Bonferroni is applied separately to the four `p_help`, to the four
 | P1 (H1) | M1 vs M1-shuf | ALL | `r` |
 | P2 (H2a) | M2s vs M2s-shuf | NOWIRE | `r` |
 | P3 (H2b) | M3 vs M3-shufMA | NOWIRE | `r` |
-| P4 (H3) | M3 vs M3-shufW, lesion of wireless edges | UNCDIFF | `c` |
+| P4 (H3) | M3 vs M3-shufW, all wireless gains set to 0 | UNCDIFF (fallback: ALLBOTH) | `c` |
 
 **Secondary family:** all other model/subset combinations in Section 4 (M2m, M2l,
 MA1, M3w and their nulls; H3s separation), same statistics, Benjamini–Hochberg
@@ -301,8 +370,8 @@ changed after seeing data**:
   reproducibility measured **within the 80 training animals only**: correlation
   over the subset's pairs between STAMs of two disjoint random sets of 50 and 30
   training animals (mirroring Creamer's 80/30 split), averaged over 100 random
-  splits (seed 0). [CONFIRM: v0.1 used the train–test reproducibility, which
-  would require test responses before unlock.] For reference, Creamer et al.
+  splits (seed 0). (v0.1 used the train–test reproducibility, which would
+  require test responses before unlock.) For reference, Creamer et al.
   report train–test reproducibility ≈ 0.16 on ALL, i.e. SESOI ≈ 0.016.
 - P4: `SESOI = 0.10` in correlation units of `c`.
 - Computed by a script right after the training data are loaded, written to
@@ -390,6 +459,13 @@ wireless tests **P2 and P4**, with the real noise level and numbers of animals.
   same statistics, bootstrap and decision rules; the only shortcut is that the
   simulated M0 is warm-started from the simulator's wired parameters and run
   for K iterations instead of a full 200-step fit (optimistic for M0; stated).
+- **Optimism of the shortcut:** if the compute budget (fixed with R, before the
+  first replicate) allows, 3–5 positive and 3–5 negative replicates (the first
+  ones by seed) are also run with a **full M0 refit** (Creamer's initialization,
+  200 EM steps on the simulated training animals) followed by the same pipeline;
+  the paired differences in `E`, `p_help` and outcome between shortcut and full
+  refit are reported as the measured optimism. If the budget does not allow it,
+  the empirical power is reported **explicitly as an upper bound**.
 - **Replicates:** target R = 50 positive + 50 negative, minimum 20 + 20; R is
   fixed from the benchmark before the first replicate. Seeds `2000 … 2000+R−1`
   (positive) and `3000 … 3000+R−1` (negative).
@@ -436,9 +512,9 @@ our evaluation code (difference < 0.005). If not reproduced, stop and report.
   resumable checkpoints), or the user's machine / a cluster / Colab with the same
   command-line entry points. The Phase 4 benchmark measures seconds per EM
   iteration on the platform; then `K_budget`, S and R are fixed and recorded in
-  this file (new version) **before any test evaluation**. If S ≥ 20 and R ≥ 20 + 20
-  do not fit, the options (more compute, K smaller, drop M2l/M3w secondary
-  models) are put to the user.
+  this file (new version) **before any test evaluation**. If S = 20 does not
+  fit, work **stops and is reported to the user before anything is changed**;
+  likewise if R ≥ 20 + 20 does not fit.
 - GPU: not used by Creamer's code; a GPU E-step is exploratory engineering and
   may be used only if it reproduces CPU results within tolerance.
 - Data licensing: OSF, figshare and supplementary raw data are not redistributed;
@@ -459,3 +535,16 @@ our evaluation code (difference < 0.005). If not reproduced, stop and report.
   Wang 2024-based monoamine layer as secondary sensitivity; EleganSign signs for
   H1; *unc-31* responses and UNCDIFF locked until all fits finish; compute section
   rewritten.
+- **v1 (2026-12-09, frozen):** v0.2 approved with amendments: explicit order of
+  operations for shuffled wireless layers (permute → range mask → remove wired
+  pairs → density check), with the exact-rebuild check of the published peptide
+  layers; exact UNCDIFF algorithm (event amplitude, ≥ 3 events from ≥ 2 animals
+  per strain, event-level permutation test, BH q < 0.05, left/right kept
+  separate) and ALLBOTH; exact H3 procedure (WT-only fit, lesion = all wireless
+  gains 0, UNCDIFF primary and ALLBOTH secondary, G = c(M3)); 3–5 full-refit
+  simulation replicates if affordable, otherwise power reported as an upper
+  bound; minimum S = 20, and stop if infeasible; [CONFIRM] items approved. No
+  activity data (Randi WT, *unc-31*, Creamer's preprocessed data) had been
+  downloaded and nothing in `data/` had been opened; only the static
+  Ripoll-Sánchez network files were downloaded, outside the repository, for the
+  rebuild check.

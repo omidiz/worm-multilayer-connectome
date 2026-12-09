@@ -222,3 +222,33 @@ Format: date — decision — reason — alternatives considered.
   Only download scripts with checksums and derived results are published.
   Ripoll-Sánchez's figshare items carry no licence field; the GitHub repository is
   MIT; OSF projects have no licence.
+
+### Preregistration v1 amendments (2026-12-09, user-approved; frozen as `prereg-v1`)
+
+- **Shuffle order of operations: permute labels → range mask → remove wired pairs
+  → density check (user amendment).** *Reason:* the density that must match is
+  the density of what actually enters the model; checking before the range mask
+  or the wired-pair removal would match the wrong quantity. *Feasibility
+  (checked before freezing, static layers only):* all 92 published
+  Ripoll-Sánchez couple networks are binary peptide × receptor outer products,
+  and the short- and mid-range versions equal them times the anatomical mask
+  rebuilt from the authors' table and MATLAB code, exactly; aggregates equal the
+  sums (`results/prereg/ripoll_rebuild_check.json`). The published short-range
+  aggregate has off-diagonal density 0.3444 (0.3451 with the diagonal), close to
+  but not exactly the paper's 0.3437; the paper's exact definition is unknown and
+  irrelevant to the model, which uses the matrices.
+- **UNCDIFF: ≥ 3 events from ≥ 2 animals per strain; event-level permutation; left
+  and right neurons separate.** *Reason:* ≥ 2 animals keeps one animal from
+  defining a pair's difference; an animal-level permutation would have too few
+  relabelings (e.g. 6 for 2 + 2 animals, minimum p = 1/3) to select any pair.
+  The event-level test is liberal, which is acceptable because it only selects
+  target pairs; the confirmatory test is the animal bootstrap. Left/right are kept
+  separate because the atlas and Creamer's model identify them separately.
+- **H3 nested gain G = c(M3).** *Reason:* the parent without wireless layers
+  predicts zero change, so its correlation with the observed change is defined as
+  0; this lets H3 use exactly the H1 decision rules as requested.
+- **ALLBOTH as a secondary H3 target (user amendment: "UNCDIFF and all pairs").**
+  Kept secondary (BH family) so the primary Holm family stays at four tests.
+- **Simulation shortcut optimism:** 3–5 full-refit replicates per control if
+  affordable; otherwise power is reported as an upper bound (user amendment).
+- **Minimum S = 20; stop and report if infeasible** (user amendment).

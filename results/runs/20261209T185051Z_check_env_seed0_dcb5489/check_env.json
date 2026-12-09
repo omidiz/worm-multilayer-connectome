@@ -1,0 +1,50 @@
+{
+  "seed": 0,
+  "hardware": {
+    "available_cpus": 4,
+    "os_cpu_count": 4,
+    "cgroup_cpu_limit": 4.0,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "mem_total_gb": 31.35,
+    "gpus": [],
+    "blas": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 4,
+        "version": "0.3.31.188.0",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      }
+    ],
+    "thread_env": {
+      "OMP_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "BLIS_NUM_THREADS": "4",
+      "VECLIB_MAXIMUM_THREADS": "4",
+      "NUMEXPR_NUM_THREADS": "4"
+    },
+    "python": "3.13.18",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "kaggle": true
+  },
+  "blas_matmul": {
+    "n": 2000,
+    "seconds_1_thread": 0.5500054789999922,
+    "seconds_4_threads": 0.2866326613999718,
+    "speedup": 1.9188513839059875
+  },
+  "parallel_map": {
+    "tasks": 32,
+    "seconds_serial": 1.9351757360000192,
+    "seconds_parallel": 1.4493505689999893,
+    "speedup": 1.335201970724885,
+    "identical_results": true,
+    "max_relative_difference": 0.0,
+    "note": "parallel includes process start-up; serial runs in the already started process"
+  },
+  "gpu": {
+    "device": "cpu",
+    "gpus": []
+  }
+}

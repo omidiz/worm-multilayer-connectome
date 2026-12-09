@@ -1,0 +1,83 @@
+{
+  "run_id": "20261209T185051Z_check_env_seed0_dcb5489",
+  "status": "ok",
+  "exit_code": 0,
+  "command": "python scripts/check_env.py --seed 0",
+  "script": "scripts/check_env.py",
+  "script_args": [
+    "--seed",
+    "0"
+  ],
+  "started_utc": "2026-12-09T18:50:51+00:00",
+  "finished_utc": "2026-12-09T18:51:01+00:00",
+  "wall_seconds": 10.117,
+  "time_budget_h": 11.5,
+  "parallelism": "1 process x 4 BLAS threads (4 cores); parallel_map uses 4 workers",
+  "blas_threads": 4,
+  "mpi_ranks": null,
+  "git": {
+    "commit": "dcb5489d6be6c73d462c8327f49eceb1ecebce8b",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "hardware": {
+    "available_cpus": 4,
+    "os_cpu_count": 4,
+    "cgroup_cpu_limit": 4.0,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "mem_total_gb": 31.35,
+    "gpus": [],
+    "blas": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 4,
+        "version": "0.3.31.188.0",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      }
+    ],
+    "thread_env": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "BLIS_NUM_THREADS": null,
+      "VECLIB_MAXIMUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null
+    },
+    "python": "3.13.18",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "kaggle": true
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.2",
+    "networkx": "3.6.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "h5py": "3.16.0",
+    "openpyxl": "3.1.5",
+    "requests": "2.34.2",
+    "tqdm": "4.70.1",
+    "pyyaml": "6.0.4",
+    "pytest": "9.2.0",
+    "threadpoolctl": "3.8.0",
+    "torch": "2.11.0+cpu",
+    "mpi4py": null
+  },
+  "outputs": [
+    {
+      "path": "check_env.json",
+      "bytes": 1274,
+      "sha256": "90b438e6c799fc66a096c1e9cf2a13b50f590d5e0e79e661e4719b5fc5b03efc",
+      "committed": true
+    },
+    {
+      "path": "log.txt",
+      "bytes": 539,
+      "sha256": "3037166298b6ed9b4f8773e6d3cb0574f2da23253970171ffb4fbc0d9807a1d7",
+      "committed": true
+    }
+  ]
+}

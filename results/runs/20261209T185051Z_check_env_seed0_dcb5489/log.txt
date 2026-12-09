@@ -1,0 +1,21 @@
+{
+  "blas_matmul": {
+    "n": 2000,
+    "seconds_1_thread": 0.5500054789999922,
+    "seconds_4_threads": 0.2866326613999718,
+    "speedup": 1.9188513839059875
+  },
+  "parallel_map": {
+    "tasks": 32,
+    "seconds_serial": 1.9351757360000192,
+    "seconds_parallel": 1.4493505689999893,
+    "speedup": 1.335201970724885,
+    "identical_results": true,
+    "max_relative_difference": 0.0,
+    "note": "parallel includes process start-up; serial runs in the already started process"
+  },
+  "gpu": {
+    "device": "cpu",
+    "gpus": []
+  }
+}

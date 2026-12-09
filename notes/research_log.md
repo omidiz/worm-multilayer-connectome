@@ -414,3 +414,89 @@ pytest -q
 - User: merge into `main`, import the notebook into Kaggle once, attach the
   `GITHUB_TOKEN` secret, Run All. `kaggle/jobs.toml` currently runs
   `scripts/check_env.py --seed 0` to confirm the parallel_map fix on Kaggle.
+
+---
+
+## Session summary and handover (2026-12-09, end of second session)
+
+**State of the project:** Phase 1 is complete; the preregistration is frozen
+(v1). Compute infrastructure for Kaggle is in place. **No research data
+downloaded, no model fitted, nothing in `data/` opened.** Phase 2 not started.
+
+**What was done this session**
+1. Compute infrastructure (commit bfd8f51): `scripts/run_job.py` (recorded,
+   pushed jobs), `src/compute.py` (all cores, BLAS threads, `parallel_map`,
+   optional GPU, deadline), `src/checkpoint.py`, `src/publish.py`,
+   `scripts/check_env.py`.
+2. Preregistration v0.2 (eb3b52a) from the user's decisions on the five
+   [DECIDE] items, then v1 with four amendments, **frozen** (76a2364). Key
+   content:
+   - wireless layers with one gain per peptide– or monoamine–receptor couple;
+   - shuffles by neuron-label permutation, in the order permute → range mask →
+     remove wired pairs → ±5% density check;
+   - primary test: paired hierarchical bootstrap of real − mean(shuffles);
+   - SESOI measured within the training animals; TOST with three outcomes;
+   - simulated positive and negative controls;
+   - exact UNCDIFF and H3 algorithms; *unc-31* data locked until unlock;
+   - minimum S = 20 shuffles, with a stop rule if that is infeasible.
+3. Source checks:
+   - The Ripoll-Sánchez monoamine network is published, but only as an
+     aggregate (GitHub, MIT licence, commit 6689619).
+   - EleganSign sign predictions are in the Fenyves 2020 supplementary data.
+   - Creamer's mask is built from 4 NemaNode files, OR-combined.
+4. First Kaggle run (pushed to `main`, d12596f): failed because of a
+   `parallel_map` thread-count defect in our code. Fixed in 0e130a3, which also
+   switched the runner to a clean venv.
+5. Fixed two-cell Kaggle notebook with the job list in `kaggle/jobs.toml`
+   (0497552).
+6. PR https://github.com/omidiz/worm-multilayer-connectome/pull/1 merged;
+   PR https://github.com/omidiz/worm-multilayer-connectome/pull/2 (fix + fixed
+   notebook) is open.
+
+**Results with numbers**
+- Rebuild check of the Ripoll-Sánchez peptide layers (static files only):
+  - 92/92 couple networks are binary peptide × receptor outer products.
+  - Short and mid range equal long range × the rebuilt anatomical mask exactly
+    (92/92 each).
+  - The aggregates equal the sums of the couple networks.
+  - Short-range off-diagonal density: 0.3444.
+  - Output: `results/prereg/ripoll_rebuild_check.json`.
+- Monoamine aggregate file: 2,881 non-zero entries, off-diagonal density
+  0.0315; the paper reports 0.0236 (unresolved).
+- Kaggle CPU platform (engineering, from `run.json`):
+  - 4 cores (cgroup limit 4.0), Xeon @ 2.20 GHz, 31.35 GB RAM, no GPU.
+  - Python 3.13.18, OpenBLAS 0.3.31.
+  - 2000 × 2000 matmul: 0.563 s with 1 thread, 0.295 s with 4 threads
+    (speedup 1.91).
+- Unit tests: 17 passed.
+
+**Open problems**
+1. Tag `prereg-v1`: this session's git proxy refused the tag push (HTTP 403),
+   but the tag is now on GitHub, pointing to the frozen commit
+   76a2364e7053e1356417f1ce89875eab8732dac9 (checked with `git ls-remote`).
+   Resolved.
+2. The fix (0e130a3) is not yet confirmed on Kaggle: it needs PR #2 merged and a
+   Kaggle run of `scripts/check_env.py --seed 0`.
+3. Kaggle shows 1.9× BLAS speedup on 4 vCPUs, which suggests 2 physical cores.
+   Consider this in the Phase 4 benchmark (MPI ranks vs threads).
+4. Checkpoint persistence across Kaggle sessions (Phase 4).
+5. mpi4py and Open MPI pins on Kaggle (Phase 4).
+6. Monoamine data checks (Phase 2):
+   - The per-couple rebuild needs the Pereira et al. 2015 source-neuron table
+     (DOI to open and record).
+   - The density discrepancy above.
+7. OSF projects and Ripoll-Sánchez figshare items carry no licence: never
+   redistribute them.
+
+**Exact next step**
+1. User merges PR #2.
+2. User imports `notebooks/kaggle_runner.ipynb` into Kaggle once, attaches the
+   `GITHUB_TOKEN` secret and presses *Run All*. Expected:
+   `results/runs/<id>_check_env_seed0_*` with status `ok` and
+   `identical_results: true`.
+3. Phase 2 (next session):
+   - Fill verified URLs and SHA-256 checksums into `src/data/celegans/sources.py`.
+   - Write loaders with the test-set lock.
+   - Download via `kaggle/jobs.toml` (`download = [...]`): Creamer's
+     preprocessed data; the *unc-31* export (checksum and metadata only).
+   - Compute SESOI and the analytic power analysis (training animals only).

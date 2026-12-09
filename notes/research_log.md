@@ -358,3 +358,44 @@ python -I scripts/prereg_checks/ripoll_rebuild_check.py --figshare <dir with fig
   exports (*unc-31* checksummed and locked), write loaders, compute SESOI and the
   analytic power analysis; then Phase 3 layers and the simulated controls,
   reported to the user before any real fit.
+
+---
+
+## Phase 1f — First Kaggle run: platform check (2026-12-09)
+
+**Done**
+- User ran `notebooks/kaggle_runner.ipynb` on Kaggle (CPU, no accelerator) with
+  `scripts/check_env.py --seed 0`; the run was recorded and pushed to `main`
+  (commit d12596f, `results/runs/20261209T183657Z_check_env_seed0_a0c0a40/`).
+- The job reported status *failed*: serial and parallel `parallel_map` results
+  were not bitwise identical. Cause: a defect in our code (different BLAS thread
+  counts in serial and parallel mode), not the platform. Fixed in
+  `src/compute.py`; new unit test; `check_env.py` now also reports the maximum
+  relative difference.
+- pip dependency-conflict warnings on Kaggle (pins vs Kaggle's preinstalled
+  packages): runner now installs the pins into a clean venv.
+
+**Results (engineering, from the run's run.json / check_env.json; not research results)**
+- Kaggle CPU session: 4 usable cores (cgroup limit 4.0), Intel Xeon @ 2.20 GHz,
+  31.35 GB RAM, no GPU; Python 3.13.18; OpenBLAS 0.3.31 (Haswell, pthreads);
+  numpy 2.4.6 as pinned; PyTorch 2.11.0+cpu preinstalled.
+- 2000 × 2000 float64 matmul: 0.563 s with 1 thread, 0.295 s with 4 threads
+  (speedup 1.91).
+- Unit tests after the fix: 15 passed. Local re-check of the fixed script
+  (Claude Code container, not Kaggle): identical results, max relative
+  difference 0.
+
+**Commands**
+```bash
+python scripts/run_job.py --time-budget-h 11.48 --push --branch main -- scripts/check_env.py --seed 0   # on Kaggle, via the notebook
+pytest -q
+```
+
+**Open questions**
+- BLAS speedup on 4 threads is 1.9×, which may mean the 4 vCPUs are 2 physical
+  cores with hyper-threading; to be taken into account in the Phase 4 benchmark
+  (MPI ranks vs threads).
+
+**Next step**
+- User merges this branch into `main` and reruns the notebook with
+  `scripts/check_env.py --seed 0` to confirm the fix on Kaggle.

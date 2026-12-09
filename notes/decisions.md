@@ -252,3 +252,22 @@ Format: date — decision — reason — alternatives considered.
 - **Simulation shortcut optimism:** 3–5 full-refit replicates per control if
   affordable; otherwise power is reported as an upper bound (user amendment).
 - **Minimum S = 20; stop and report if infeasible** (user amendment).
+
+- **2026-12-09 — parallel_map runs every task with a fixed BLAS thread count
+  (default 1), also in serial mode.**
+  *Reason:* the first Kaggle check (`results/runs/20261209T183657Z_check_env_seed0_a0c0a40`)
+  found serial and parallel results not bitwise identical: serial tasks ran with
+  4 BLAS threads, workers with 1, and OpenBLAS sums in a different order with
+  different thread counts. With a fixed thread count per task, results are
+  bitwise identical whatever the number of workers (tested). Single-process jobs
+  are bitwise reproducible only with the same BLAS library and thread count; both
+  are recorded in every `run.json`.
+
+- **2026-12-09 — Kaggle/Colab runner installs the pins into a clean venv
+  (`/tmp/worm-venv`).**
+  *Reason:* installing the pins into Kaggle's Python downgraded/upgraded packages
+  that Kaggle's own tools depend on (pip reported conflicts, e.g. ydata-profiling,
+  numba, tensorflow) and left unpinned packages from the image visible to jobs. A
+  clean venv gives every job exactly the pinned set. Fallback to the platform
+  Python if a venv cannot be created. A GPU job will need PyTorch pinned and
+  installed in the venv (decided when such a job exists).

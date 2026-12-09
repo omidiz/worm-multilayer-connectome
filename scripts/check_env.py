@@ -57,13 +57,17 @@ def main() -> int:
     tn = _matmul_seconds(a)
     n_cpu = compute.available_cpus()
 
-    items = [(s, 800) for s in compute.spawn_seeds(args.seed, 4 * n_cpu)]
+    # parallel_map: same tasks serially (1 BLAS thread) and on all cores (one
+    # worker per core, 1 BLAS thread each); results must be bitwise identical.
+    items = [(s, 800) for s in compute.spawn_seeds(args.seed, 8 * n_cpu)]
+    compute.parallel_map(_task, items[:n_cpu])  # warm-up: spawn cost not timed below
     t0 = time.perf_counter()
     serial = compute.parallel_map(_task, items, n_workers=1)
     t_serial = time.perf_counter() - t0
     t0 = time.perf_counter()
     parallel = compute.parallel_map(_task, items)
     t_parallel = time.perf_counter() - t0
+    rel = np.abs(np.array(serial) - np.array(parallel)) / np.maximum(np.abs(np.array(serial)), 1e-300)
 
     gpu = {"device": compute.torch_device(), "gpus": compute.gpu_info()}
     if gpu["device"] == "cuda":
@@ -93,6 +97,8 @@ def main() -> int:
             "seconds_parallel": t_parallel,
             "speedup": t_serial / t_parallel,
             "identical_results": serial == parallel,
+            "max_relative_difference": float(rel.max()),
+            "note": "parallel includes process start-up; serial runs in the already started process",
         },
         "gpu": gpu,
     }

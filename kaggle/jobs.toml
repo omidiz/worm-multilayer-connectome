@@ -1,0 +1,24 @@
+# Jobs run by the fixed Kaggle notebook (notebooks/kaggle_runner.ipynb).
+#
+# Each time the notebook runs, it pulls the latest `main`, then
+# scripts/remote_runner.py reads THIS file: installs requirements.txt in a clean
+# venv, runs every job below with scripts/run_job.py and pushes each
+# results/runs/<run_id>/ folder to `main`. To change what runs, edit this file
+# (and the scripts) in the repository; the notebook in Kaggle never changes.
+
+run_note = "Platform check after the parallel_map fix"
+
+# One entry per job: a script in scripts/ and its arguments (always a --seed).
+jobs = [
+    "scripts/check_env.py --seed 0",
+]
+
+download = []          # source keys for scripts/download_data.py --only ([] = none)
+mpi_ranks = 0          # > 0: run jobs with mpiexec -n mpi_ranks
+push = true            # push results/runs/<run_id>/ after each job
+session_limit_h = 12.0 # Kaggle session limit
+safety_margin_h = 0.5  # kept free at the end for pushing
+
+[git]
+name = "Hossein Omidi"
+email = "343078013+omidiz@users.noreply.github.com"

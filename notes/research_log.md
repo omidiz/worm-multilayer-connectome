@@ -399,3 +399,18 @@ pytest -q
 **Next step**
 - User merges this branch into `main` and reruns the notebook with
   `scripts/check_env.py --seed 0` to confirm the fix on Kaggle.
+
+---
+
+## Phase 1g — Fixed Kaggle notebook (2026-12-09)
+
+**Done**
+- `notebooks/kaggle_runner.ipynb` reduced to two fixed cells (pull `main`, run
+  `scripts/remote_runner.py`); jobs now listed in `kaggle/jobs.toml`; runner logic
+  (clean venv, install, downloads, jobs, push) in `scripts/remote_runner.py`.
+- Tests: 17 passed (`pytest -q`), incl. jobs-file parsing and a dry run.
+
+**Next step**
+- User: merge into `main`, import the notebook into Kaggle once, attach the
+  `GITHUB_TOKEN` secret, Run All. `kaggle/jobs.toml` currently runs
+  `scripts/check_env.py --seed 0` to confirm the parallel_map fix on Kaggle.

@@ -271,3 +271,12 @@ Format: date — decision — reason — alternatives considered.
   clean venv gives every job exactly the pinned set. Fallback to the platform
   Python if a venv cannot be created. A GPU job will need PyTorch pinned and
   installed in the venv (decided when such a job exists).
+
+- **2026-12-09 — Fixed Kaggle notebook; jobs defined in the repository (user decision).**
+  The Kaggle notebook has two cells that never change: pull the latest `main`,
+  then run `scripts/remote_runner.py`, which reads `kaggle/jobs.toml`. All logic
+  (venv, install, downloads, jobs, push) lives in the repository, so the notebook
+  never has to be re-imported. *Alternative not taken:* GitHub Actions pushing
+  the notebook through the Kaggle API on every change (automatic runs) — needs a
+  Kaggle API token stored in GitHub and starts Kaggle runs without the user;
+  can be added later if wanted.

@@ -106,3 +106,119 @@ Format: date — decision — reason — alternatives considered.
 - **2026-12-09 — threadpoolctl 3.8.0 added to requirements.**
   Resizes BLAS pools in worker processes and records the BLAS library in run
   manifests. Requires Python >= 3.10, compatible with the Python >= 3.11 rule.
+
+### Preregistration v0.2 decisions (2026-12-09, before any data download or fit)
+
+- **NOWIRE = no wired path of length ≤ 2 (user decision).**
+  Defined on Creamer's own connectome (four NemaNode files, `comb_style='or'`,
+  read from their `load_anatomical_data`), chemical synapses directed, gap
+  junctions undirected and counted as wired. *Reason:* the literal "no path at
+  all" subset is expected to be almost empty; length ≤ 2 removes direct and
+  one-relay wired explanations while keeping enough pairs. Lengths 1 (NODIRECT)
+  and 3 are exploratory sensitivity analyses only (NODIRECT was a secondary
+  subset in v0.1).
+
+- **Wireless layers: one gain per couple, binary couple matrices (user decision on
+  the gain; binary chosen by us).**
+  `A = W + Σ_c g_c M_c`, one gain per peptide–receptor couple (92 in
+  Ripoll-Sánchez 2023) and per monoamine–receptor couple (14). *Reason (user):* a
+  free weight per wireless edge adds thousands of parameters for dense peptide
+  layers (short range density 0.34), which makes overfitting likely and makes the
+  model nearly fully connected. *Binary vs expression-scaled — binary, because:*
+  (1) the Ripoll-Sánchez networks are binary per couple at a fixed CeNGEN
+  threshold, so the summed layer is exactly the published network; (2) CeNGEN
+  expression values are not comparable across genes (gene-specific detection,
+  values spanning orders of magnitude), so scaling would let a few highly detected
+  genes dominate; (3) mRNA level is a weak proxy for peptide release or receptor
+  protein; (4) the per-couple gain already absorbs each couple's overall strength.
+  Expression scaling is exploratory. *Restriction to pairs outside the wired mask:*
+  on wired pairs the free `W` entry absorbs the wireless term, so `g_c` would not be
+  identifiable.
+
+- **Shuffled wireless layers by neuron-label permutation of expression matrices.**
+  Peptide-expression and receptor-expression matrices (neurons × genes) are
+  permuted independently over neurons; couple matrices are rebuilt with the real
+  range restriction and wired-pair exclusion; draws are accepted within ±5% of the
+  real layer's density. *Reason:* the user asked that shuffles use exactly the same
+  parameterization and keep counts and degrees as far as possible; permuting whole
+  neuron rows keeps each gene's count and each neuron's co-expression, which a
+  gene-by-gene permutation would destroy. Exact degree preservation is impossible
+  in this parameterization (degrees follow from expression and anatomy), so
+  density is matched and the degree correlation is reported.
+
+- **Does the gain parameterization reduce fit time? Mostly no.**
+  EM time per iteration is dominated by the E-step (Kalman smoothing over all
+  time points and animals, cubic in the number of neurons), which does not depend
+  on how many parameters are free. The joint M-step with gains is a small extra
+  cost (Schur complement or bounded least squares). Possible indirect saving:
+  fewer parameters may need fewer EM iterations, but K is fixed for all models,
+  so this is not used. Measured in the Phase 4 benchmark.
+
+- **Primary test = paired hierarchical bootstrap of E = real − mean(shuffles)
+  (user decision).**
+  *Reason:* a rank-based permutation test over S shuffles cannot go below
+  p = 1/(S+1) (S = 10 → 0.091; S = 20 → 0.048), so it cannot reach Holm-adjusted
+  significance. The bootstrap over held-out animals and shuffle draws captures both
+  animal sampling noise and shuffle-draw variance. The z-score and the permutation
+  p-value are reported descriptively. S is fixed after the Phase 4 benchmark,
+  before any test evaluation, target ≥ 50; we propose a minimum of 20 (with fewer,
+  the mean of shuffles is too noisy) — to be confirmed by the user.
+
+- **Warm-start from M0 with identical initialization and fixed K (user decision).**
+  All augmented models start from the same fitted M0 (gains 0); real and shuffled
+  wireless models with the same sign constraints start from identical parameters.
+  K is fixed from the compute budget, not tuned on data. *Reason:* removes any
+  advantage from initialization or iteration count; avoiding data-driven K
+  removes a model-selection step that would otherwise need an inner split.
+
+- **SESOI fixed, measured within training animals; TOST with three outcomes.**
+  SESOI = 10% of reproducibility (P1–P3), 0.10 for P4 (user decision), never
+  changed after seeing data. We measure reproducibility within the 80 training
+  animals (50 vs 30 animal splits) rather than train vs test, so that no test
+  response is read before unlock — to be confirmed by the user. Outcomes: helps /
+  does not help by more than the SESOI (TOST) / inconclusive, applied in that
+  order; "hurts" and "equivalent within ±SESOI" are sub-labels of outcome 2.
+
+- **Simulated positive and negative controls (user decision), labelled "pipeline
+  validation, not a result".**
+  Simulator = Creamer's released connectome-constrained model (trained on the same
+  80 training animals); planted short-range peptide layer of SESOI size (positive)
+  or none (negative); same pipeline, statistics and decision rules. The positive
+  recovery rate is the empirical power. *Shortcut (stated):* the simulated M0 is
+  warm-started from the simulator's wired parameters rather than fully refitted,
+  because a full 200-step fit per replicate (~10–40 h) is not affordable.
+
+- **Monoamine layer: Ripoll-Sánchez 2023 primary, Wang 2024 + CeNGEN secondary
+  (user decision).**
+  The Ripoll-Sánchez monoamine network is published, but only as an aggregate
+  matrix (GitHub `LidiaRipollSanchez/Neuropeptide-Connectome`, commit
+  6689619236ba1b4681a9a77b3d918d513416336c, MIT licence; not in the figshare
+  collection). Per-couple matrices are rebuilt from the couple list and the CeNGEN
+  threshold-4 receptor expression in the same repository and accepted only if they
+  sum exactly to the aggregate. Their monoamine source neurons come from Pereira et
+  al. 2015, not from Wang et al. 2024, so the Wang-based secondary layer (synthesis
+  or uptake, same couples, same receptor expression) tests the updated atlas.
+  *To check in Phase 2:* the aggregate file has 2,881 non-zero entries of
+  302 × 302 (off-diagonal density 0.0315), while the paper reports a monoamine
+  density of 0.0236; the definition behind the paper's number must be found
+  before use.
+
+- **Synaptic sign from Fenyves et al. 2020 (EleganSign), not our own rule (user
+  decision).**
+  S1 Data (NT+R predictions, WormWiring connectome), S5 Data for alternative
+  reconstructions. Sign is applied per (pre, post) neuron pair to Creamer's
+  chemical edges; pairs with a gap junction, "complex", "unpredicted" or missing
+  predictions stay unconstrained. *Reason:* a published, peer-reviewed rule;
+  building our own receptor list would add researcher degrees of freedom. This
+  replaces the v0.1 rule (Wang 2024 + CeNGEN, own gene lists).
+
+- **unc-31 responses and UNCDIFF locked until all fits finish.**
+  Phase 2 downloads and checksums the *unc-31* archive and reads only metadata;
+  UNCDIFF is computed at unlock by the frozen script. Loaders enforce this with an
+  unlock file. *Reason:* the user asked that *unc-31* data stay locked; v0.1 would
+  have read *unc-31* responses to define UNCDIFF before fitting.
+
+- **No redistribution of OSF / figshare / supplementary raw data (user decision).**
+  Only download scripts with checksums and derived results are published.
+  Ripoll-Sánchez's figshare items carry no licence field; the GitHub repository is
+  MIT; OSF projects have no licence.

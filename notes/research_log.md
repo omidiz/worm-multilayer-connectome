@@ -292,3 +292,30 @@ python scripts/run_job.py -- scripts/check_env.py --seed 0 --n 1000
 **Next step**
 - User: add the `GITHUB_TOKEN` secret, import the notebook and run
   `scripts/check_env.py --seed 0` on Kaggle CPU (and GPU) to record the platform.
+
+---
+
+## Phase 1d — Preregistration draft v0.2 (2026-12-09)
+
+**Done**
+- User decided the five [DECIDE] items and further changes; applied in
+  `notes/preregistration.md` v0.2 (DRAFT, not frozen), reasons in
+  `notes/decisions.md`, new sources in `notes/lit_review.md`.
+- Source checks (metadata and file listings only; no analysis data downloaded):
+  Ripoll-Sánchez per-couple peptide networks (figshare, 92 couples × 3 ranges)
+  and monoamine aggregate network (GitHub, MIT, commit 6689619); Fenyves 2020
+  EleganSign supplementary data list; Creamer mask construction (4 NemaNode
+  files, OR-combined).
+
+**Results**
+- No data analysed, no models fitted.
+- Found: the monoamine network is published only as an aggregate; the aggregate
+  file's off-diagonal density (0.0315, 2,881 non-zero entries) differs from the
+  paper's 0.0236 — to resolve in Phase 2.
+
+**Open questions for the user ([CONFIRM] in the preregistration)**
+- Minimum S = 20 shuffles (target ≥ 50).
+- SESOI reproducibility measured within training animals (not train vs test).
+
+**Next step**
+- User approves the diff → freeze v1, tag `prereg-v1`, push → Phase 2.

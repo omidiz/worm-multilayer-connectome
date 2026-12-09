@@ -46,6 +46,32 @@ systematically searched.
 | Bentley et al. 2016, *PLoS Comput Biol* — multilayer connectome | https://doi.org/10.1371/journal.pcbi.1005283 | AB | See B1. |
 | Randi et al. 2023, *Nature* — signal propagation atlas | https://doi.org/10.1038/s41586-023-06683-4 (read as arXiv:2208.04790v3) | FT | See C1. |
 | Atanas et al. 2023, *Cell* — brain-wide representations of behavior (WormWideWeb) | https://doi.org/10.1016/j.cell.2023.07.035 | AB | Brain-wide activity in freely moving worms with neuron identities (NeuroPAL). |
+| Fenyves et al. 2020, *PLoS Comput Biol* — EleganSign synaptic polarity | https://doi.org/10.1371/journal.pcbi.1007974 (JATS XML from journals.plos.org, checked 2026-12-09) | FT | Sign source for H1. S1 Data = NT+R sign predictions per connection (WormWiring); S5 Data = alternative reconstructions (Varshney 2011, Cook 2019); labels excitatory / inhibitory / complex / unpredicted. See E1. |
+
+**Data deposits checked 2026-12-09 (opened, not yet downloaded for analysis):**
+
+- Ripoll-Sánchez 2023 figshare collection https://doi.org/10.6084/m9.figshare.c.6895870.v1
+  (via api.figshare.com): aggregate short/mid/long networks (item 24187113,
+  version `08062023`), individual NPP–GPCR networks (item 24187119: 92 couples ×
+  3 ranges = 276 CSV files), neuron information (24187104). No licence field. No
+  monoamine network in the collection.
+- Ripoll-Sánchez code and data, https://github.com/LidiaRipollSanchez/Neuropeptide-Connectome
+  (commit 6689619236ba1b4681a9a77b3d918d513416336c, MIT licence; Zenodo
+  https://doi.org/10.5281/zenodo.8387059 cited in the paper): monoamine aggregate
+  network `Adjacency matrices for networks/08062023_monoamine_connectome.csv`
+  (302 × 302, entries 0–3 = number of monoamine–receptor couples), 14
+  monoamine–receptor couples (`05062023_Ligand-receptor-interactions_Mon_from_Barry_Bentley.csv`),
+  CeNGEN threshold-4 expression of peptides, GPCRs and monoamine receptors.
+  The monoamine source-neuron table (Pereira et al. 2015) is referenced by the
+  script but not in the repository. Paper (Methods, read via NCBI E-utilities
+  full text): monoamine network built as in Bentley 2016, monoamine expression
+  from the neurotransmitter atlas (ref. 83), receptor expression from CeNGEN.
+- Creamer et al. code (commit bba43302d50a): connectome mask from four NemaNode
+  files (`white_1986_jsh`, `white_1986_n2u`, `witvliet_2020_7`, `witvliet_2020_8`),
+  OR-combined; chemical directed, electrical symmetric; mask = chem ∪ gap ∪
+  diagonal; released models `models/connectome_constrained.pkl`,
+  `fully_connected.pkl`, `shuffled_constrained.pkl`; config 200 EM steps.
+
 
 ---
 

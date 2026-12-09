@@ -309,3 +309,18 @@ Format: date — decision — reason — alternatives considered.
   unchanged. *Not done yet:* shadowing a `sitecustomize.py` located in the base
   Python's library folder (a venv still reads that folder); decided only if the
   next Kaggle run shows that this is the source.
+
+- **2026-12-09 — The platform `sitecustomize.py` is blocked in the venv by a
+  `.pth` stand-in.**
+  *Observation:* Kaggle's file is `/usr/lib/python3.13/sitecustomize.py`
+  (`results/runs/20261209T190356Z_check_env_seed0_c0ae175`), in the base
+  library folder that every venv reads, so removing `PYTHONPATH` was not enough.
+  *Change:* `worm_no_platform_sitecustomize.pth` in the venv's site-packages
+  registers an empty `sitecustomize` module; Python processes `.pth` files
+  before it imports `sitecustomize`, so the platform file never runs. Recorded
+  per run in `run.json` (`python_env.sitecustomize`). *Reason:* jobs should run
+  only our pinned code; the platform's start-up hooks (Kaggle integrations) are
+  not needed. *Alternatives:* install `wrapt` so the hook runs fully (more
+  platform code in the job, the opposite of the goal); a separate interpreter
+  such as a standalone Python downloaded by `uv` (an extra tool and download);
+  `python -S` (also disables the venv's own site-packages).

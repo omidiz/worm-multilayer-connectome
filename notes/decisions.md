@@ -297,3 +297,15 @@ Format: date — decision — reason — alternatives considered.
   it. *Reason:* the exact package set of every result must be known; a silent
   fallback hides that. *Alternatives:* `virtualenv` or `uv` (extra download, extra
   tool); always using the platform Python (conflicts with Kaggle's packages).
+
+- **2026-12-09 — Venv commands run without the platform's PYTHONPATH,
+  PYTHONHOME, PYTHONSTARTUP; run.json records the start-up `sitecustomize`.**
+  *Observation:* on Kaggle the venv Python imported the platform's
+  `sitecustomize.py` (failing on `import wrapt`) for every command
+  (`results/runs/20261209T185957Z_check_env_seed0_1d7e72a`). *Reason:* platform
+  code should not run inside the pinned environment; our scripts add the
+  repository root to `sys.path` themselves, so they do not need `PYTHONPATH`.
+  The platform Python (venv creation, pip bootstrap) keeps its environment
+  unchanged. *Not done yet:* shadowing a `sitecustomize.py` located in the base
+  Python's library folder (a venv still reads that folder); decided only if the
+  next Kaggle run shows that this is the source.

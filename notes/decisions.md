@@ -280,3 +280,20 @@ Format: date — decision — reason — alternatives considered.
   the notebook through the Kaggle API on every change (automatic runs) — needs a
   Kaggle API token stored in GitHub and starts Kaggle runs without the user;
   can be added later if wanted.
+
+- **2026-12-09 — Clean venv without ensurepip; no silent fallback to the platform
+  Python.**
+  *Observation:* in the second Kaggle run
+  (`results/runs/20261209T185051Z_check_env_seed0_dcb5489`) `python -m venv`
+  failed because Kaggle's Python has no `ensurepip`; the runner fell back to the
+  platform Python and installed the pins there (visible in `run.json`: `torch`,
+  which is not in `requirements.txt`, was importable). That is what the clean-venv
+  decision above was meant to avoid. *Change:* if `python -m venv` fails, the
+  runner creates the venv with `--without-pip` and lets the platform's pip install
+  pip into it (`pip --python <venv python>`, pip >= 22.3); if that fails too, the
+  runner stops before any job, unless `kaggle/jobs.toml` sets
+  `allow_platform_python = true`. Every `run.json` now records `python_env`
+  (interpreter, `sys.prefix`, whether it ran in a venv), and `summary.md` shows
+  it. *Reason:* the exact package set of every result must be known; a silent
+  fallback hides that. *Alternatives:* `virtualenv` or `uv` (extra download, extra
+  tool); always using the platform Python (conflicts with Kaggle's packages).

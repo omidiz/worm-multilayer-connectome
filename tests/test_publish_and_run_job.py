@@ -52,6 +52,8 @@ def test_run_job_records_run(tmp_path):
     rec = json.loads((run_dir / "run.json").read_text())
     assert rec["status"] == "ok" and rec["blas_threads"] == 2
     assert "_seed7_" in rec["run_id"]
+    assert rec["python_env"]["executable"] == sys.executable
+    assert rec["python_env"]["in_venv"] == (sys.prefix != sys.base_prefix)
     assert (run_dir / "out.txt").read_text() == "2"
     assert "hello from job" in (run_dir / "log.txt").read_text()
     assert {o["path"] for o in rec["outputs"]} == {"out.txt", "log.txt"}

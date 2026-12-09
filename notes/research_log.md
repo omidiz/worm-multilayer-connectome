@@ -500,3 +500,49 @@ downloaded, no model fitted, nothing in `data/` opened.** Phase 2 not started.
    - Download via `kaggle/jobs.toml` (`download = [...]`): Creamer's
      preprocessed data; the *unc-31* export (checksum and metadata only).
    - Compute SESOI and the analytic power analysis (training animals only).
+
+---
+
+## Phase 1h — Kaggle check confirmed; venv fix (2026-12-09)
+
+**Done**
+- PR https://github.com/omidiz/worm-multilayer-connectome/pull/2 and
+  https://github.com/omidiz/worm-multilayer-connectome/pull/3 merged into `main`.
+- User ran the fixed two-cell notebook on Kaggle (CPU, no accelerator) with
+  `scripts/check_env.py --seed 0`; run pushed to `main` (commit 400167a,
+  `results/runs/20261209T185051Z_check_env_seed0_dcb5489/`).
+- Found in the notebook output: `python -m venv` failed (no `ensurepip` on
+  Kaggle), so the runner silently used the platform Python. Fixed in
+  `scripts/remote_runner.py` (venv `--without-pip` + pip bootstrapped by the
+  platform pip; stop instead of silent fallback unless
+  `allow_platform_python = true`); `run.json` now records `python_env`.
+  Reasons in `notes/decisions.md`.
+
+**Results (engineering, not research results)**
+- Run status ok; `parallel_map` serial vs 4 workers: `identical_results: true`,
+  max relative difference 0.0 — the 0e130a3 fix is confirmed on Kaggle.
+- 2000 × 2000 float64 matmul: 0.550 s with 1 thread, 0.287 s with 4 threads
+  (speedup 1.92); 32 parallel_map tasks: 1.94 s serial, 1.45 s parallel
+  (includes process start-up).
+- This run used the platform Python 3.13.18 (with the pinned versions installed
+  into it), not a clean venv.
+- Unit tests: 19 passed. The no-ensurepip venv route was also exercised for real
+  in the Claude Code container (first route forced to fail): venv created, pip
+  26.3 bootstrapped into it.
+
+**Commands**
+```bash
+python scripts/run_job.py --time-budget-h 11.50 --push --branch main -- scripts/check_env.py --seed 0   # on Kaggle, via the notebook
+pytest -q
+```
+
+**Open questions**
+- Kaggle setting "Persistence: Files only" is on; relevant for checkpoint
+  persistence across sessions (Phase 4).
+
+**Next step**
+- User merges this branch and reruns the notebook (same `check_env` job);
+  expected: no venv error, `run.json` → `python_env.in_venv = true`, `torch`
+  absent from `packages`.
+- Then Phase 2: source URLs and checksums, loaders with the test-set lock,
+  downloads via `kaggle/jobs.toml`, SESOI and analytic power.

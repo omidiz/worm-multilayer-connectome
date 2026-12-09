@@ -4,7 +4,8 @@ Started by notebooks/kaggle_runner.ipynb after it has cloned the repository, so
 the logic always comes from the current repository, never from an old copy of
 the notebook. Uses only the standard library (it runs in the platform's Python).
 
-Steps: create a clean venv with requirements.txt (fallback: platform Python),
+Steps: create a clean venv with requirements.txt (stop if impossible, unless
+jobs.toml sets allow_platform_python = true),
 optionally install MPI and download data, then run each job through
 scripts/run_job.py with the remaining session time as its budget, pushing each
 run folder when the job ends (if push = true and GITHUB_TOKEN is set).
@@ -18,6 +19,7 @@ from __future__ import annotations
 import argparse
 import os
 import shlex
+import shutil
 import subprocess
 import sys
 import time
@@ -37,6 +39,7 @@ def load_config(path: Path = CONFIG) -> dict:
     cfg.setdefault("push", True)
     cfg.setdefault("session_limit_h", 12.0)
     cfg.setdefault("safety_margin_h", 0.5)
+    cfg.setdefault("allow_platform_python", False)
     for job in cfg["jobs"]:
         script = shlex.split(job)[0]
         if not (REPO_ROOT / script).is_file():
@@ -51,17 +54,57 @@ def sh(*cmd: str, dry: bool = False, cwd: Path = REPO_ROOT) -> int:
     return subprocess.run(cmd, cwd=cwd).returncode
 
 
-def setup_python(cfg: dict, dry: bool) -> str:
-    """Python with exactly the pinned requirements (clean venv when possible)."""
+def _venv_has_pip(py: str, dry: bool) -> bool:
+    if dry:
+        return True
+    return subprocess.run([py, "-m", "pip", "--version"], cwd=REPO_ROOT,
+                          capture_output=True).returncode == 0
+
+
+def make_venv(dry: bool) -> bool:
+    """Create VENV with a working pip; True on success.
+
+    Route 1: ``python -m venv`` (needs ensurepip). Route 2, for platforms whose
+    Python has no ensurepip (Kaggle, 2026-12-09): ``python -m venv --without-pip``,
+    then the platform's own pip installs pip into the venv (``pip --python``,
+    pip >= 22.3).
+    """
     py = str(VENV / "bin" / "python")
-    ok = True
-    if not dry and not Path(py).exists():
-        ok = sh(sys.executable, "-m", "venv", str(VENV)) == 0
-    if ok:
-        ok = sh(py, "-m", "pip", "install", "-q", "--upgrade", "pip", dry=dry) == 0
-    if not ok:
-        print("[runner] venv not available: using the platform Python", flush=True)
+    if not dry and Path(py).exists() and _venv_has_pip(py, dry):
+        return True  # reused from an earlier run in the same session
+    if not dry:
+        shutil.rmtree(VENV, ignore_errors=True)
+    if sh(sys.executable, "-m", "venv", str(VENV), dry=dry) == 0 and _venv_has_pip(py, dry):
+        return True
+    print("[runner] venv with ensurepip failed: retrying without pip, then bootstrapping pip", flush=True)
+    if not dry:
+        shutil.rmtree(VENV, ignore_errors=True)
+    if sh(sys.executable, "-m", "venv", "--without-pip", str(VENV), dry=dry) != 0:
+        return False
+    if sh(sys.executable, "-m", "pip", "--python", py, "install", "-q", "pip", dry=dry) != 0:
+        return False
+    return _venv_has_pip(py, dry)
+
+
+def setup_python(cfg: dict, dry: bool) -> str:
+    """Python with exactly the pinned requirements, in a clean venv.
+
+    If no venv can be made the runner stops, unless jobs.toml sets
+    ``allow_platform_python = true``; run.json records which Python ran
+    (``python_env``) either way.
+    """
+    if make_venv(dry):
+        py = str(VENV / "bin" / "python")
+        sh(py, "-m", "pip", "install", "-q", "--upgrade", "pip", dry=dry)  # best effort
+    elif cfg["allow_platform_python"]:
+        print("[runner] WARNING: no clean venv; allow_platform_python = true, so the jobs use "
+              "the platform Python (unpinned packages visible, pins may conflict)", flush=True)
         py = sys.executable
+    else:
+        raise SystemExit(
+            "[runner] could not create a clean venv (see the errors above); no job run. "
+            "Set allow_platform_python = true in kaggle/jobs.toml to run in the platform Python."
+        )
     if sh(py, "-m", "pip", "install", "-q", "-r", "requirements.txt", dry=dry) != 0:
         raise SystemExit("[runner] pip install -r requirements.txt failed")
     if cfg["mpi_ranks"]:

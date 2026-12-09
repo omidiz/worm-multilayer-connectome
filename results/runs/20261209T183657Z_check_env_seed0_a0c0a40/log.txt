@@ -1,0 +1,19 @@
+{
+  "blas_matmul": {
+    "n": 2000,
+    "seconds_1_thread": 0.5626081945999886,
+    "seconds_4_threads": 0.2952853885999957,
+    "speedup": 1.9053031958926963
+  },
+  "parallel_map": {
+    "tasks": 16,
+    "seconds_serial": 0.8702684380000392,
+    "seconds_parallel": 1.1877757219999694,
+    "speedup": 0.7326875115233763,
+    "identical_results": false
+  },
+  "gpu": {
+    "device": "cpu",
+    "gpus": []
+  }
+}

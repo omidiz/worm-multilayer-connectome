@@ -90,3 +90,61 @@ python scripts/lit_search/doi_abstract.py <DOI> ...
 **Next step**
 - User decides how to adjust the research question; then Phase 2: data acquisition
   and loaders (incl. Randi WT + *unc-31*, Atanas 2023, Dag 2023 serotonin data).
+
+---
+
+## Phase 1b — Plan revision and preregistration draft (2026-12-09)
+
+**Decision (user):** core paper = (a) nested layer contributions vs matched
+shuffled layers + (b) *unc-31* causal test. Timescale/spontaneous-activity
+extension is out of scope for now.
+
+**Done**
+- CLAUDE.md: research questions rewritten as (a) and (b); approach now builds on
+  Creamer et al.'s connectome-constrained LDS; new Phase 4 = reproduce Creamer et
+  al. on the same data and split, then add layers inside that framework; rule that
+  test animals and *unc-31* data stay locked until all preregistered fits finish.
+- `notes/preregistration.md` v0.1 (DRAFT, awaiting approval): H1 (sign), H2a/H2b
+  (peptide, monoamine), H3 (*unc-31* lesion test); primary metric (held-out STAM
+  correlation, differences between models); subsets ALL / NOWIRE / UNCDIFF;
+  complete list of 7 real models + 7 nulls (+2 released reference models);
+  paired hierarchical bootstrap, Holm over 4 primary tests, BH for secondary;
+  decision rules helps / hurts / no evidence (with equivalence at SESOI); power
+  analysis plan; reproduction criterion; compute feasibility section.
+- Phase 1 follow-ups:
+  - Ortega de Farias 2025: full text read — student programme report, not
+    peer-reviewed, qualitative only.
+  - Lee 2026: full text still blocked (www.biorxiv.org Cloudflare challenge,
+    HTTP 403, also for the JATS XML).
+  - OpenWorm DD006 read: *proposed* (2026-02-14), not implemented; plans a
+    peptides-ON/OFF vs WT−*unc-31* correlation test (target r > 0.3) in c302,
+    without shuffled nulls or held-out animals.
+  - Creamer et al. code: public, MIT, commit bba43302d50a; includes released
+    trained models and exact split logic; ~40 h per fit on a desktop (README).
+  - Randi data on OSF e2syt (WT and *unc-31* exports, checksums recorded);
+    Creamer's preprocessed data on OSF qxhjd.
+  - Crossref metadata of 12 core papers matches lit_review.md.
+
+**Results**
+- No data downloaded, no models fitted (by design).
+
+**Commands**
+```bash
+python scripts/lit_search/crossref_check.py 10.1371/journal.pcbi.1005283 10.1016/j.neuron.2023.09.043 10.1038/s41586-023-06683-4 10.1101/2024.09.22.614271 10.1016/j.celrep.2023.113058 10.7554/elife.95402.3 10.1016/j.cell.2021.06.023 10.1038/s41586-019-1352-7 10.1038/s41586-021-03778-8 10.1016/j.cell.2023.07.035 10.1371/journal.pcbi.1007974 10.1103/6wgv-b9m6
+git clone --depth 1 https://github.com/Nondairy-Creamer/creamer_lds_2024   # read-only inspection, commit bba43302d50a
+git clone --depth 1 https://github.com/openworm/openworm_docs && git -C openworm_docs fetch --depth 1 origin integrate-design-documents
+curl -s https://api.osf.io/v2/nodes/e2syt/files/osfstorage/   # file list + sha256
+curl -s https://api.osf.io/v2/nodes/qxhjd/files/osfstorage/
+```
+
+**Open questions (need user decision; marked [DECIDE] in the preregistration)**
+- NOWIRE definition (no wired path of length ≤ 2) vs literal "no path".
+- Primary peptide range = short.
+- S = 20 shuffles (minimum 10) and warm-start fitting with fixed K EM iterations,
+  because full refits (~40 h each) × ~147 fits are infeasible on Kaggle CPU.
+- SESOI = 10% of subset reproducibility (P1–P3), 0.10 for P4.
+- Whether a simulation-based positive control is allowed (uses simulated data).
+
+**Next step**
+- After approval: freeze preregistration (tag `prereg-v1`), then Phase 2 (data
+  download + loaders) and the power analysis immediately after loading the atlas.

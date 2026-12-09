@@ -211,7 +211,10 @@ bioRxiv. https://doi.org/10.64898/2026.09.06.749731 — AB. OpenWorm c302 302-ne
 network with dynamics fitted once to the signal propagation atlas, plus body model;
 signed chemical synapses and gap junctions (no peptide/monoamine layer mentioned).
 Behavioural study (chemotaxis by stimulating interneurons); shuffling wiring cut
-performance to a fifth, carried by the gap-junction layer.
+performance to a fifth, carried by the gap-junction layer. Full text still not
+obtained (2026-12-09): www.biorxiv.org returns a Cloudflare challenge (HTTP 403)
+to scripted requests, including the JATS XML listed by the bioRxiv API (v1
+2026-09-09, v2 2026-09-10, CC BY-NC, not yet published in a journal).
 
 **D5. Sar, Patton, Towlson, Davidsen 2026.** *Synchronization properties in
 C. elegans.* PLoS Comput Biol. https://doi.org/10.1371/journal.pcbi.1014152 — AB.
@@ -231,11 +234,17 @@ whole-brain data.
 
 **D7. Ortega de Farias & Valverde Albacete 2025.** *Dynamic modeling of C. elegans
 locomotion: integrating synaptic, electrical, and peptidergic pathways.*
-https://doi.org/10.60096/fundacionavanza/4002025 — AB (one sentence; full text not
-retrievable: DOI lands on a PDF viewer without text). Closed-loop locomotion model
-with chemical, gap-junction and neuropeptidergic data. Publication type and peer
-review status unclear; validation unknown. **Needs follow-up** (closest in layer
-coverage among dynamical models, but locomotion-focused).
+https://doi.org/10.60096/fundacionavanza/4002025 — FT (PDF from
+https://daciu.com/user/articulos/2025/articulo-400-2025-2.pdf, read 2026-12-09).
+**Student research report** from the DACIU programme (Fundación Avanza;
+Universidad Rey Juan Carlos), dated 2025-05-01; **not peer-reviewed**. Builds a
+"Neural Signal Matrix" (> 90 neuron classes) in Gephi from Varshney 2011 (chemical
++ gap), Randi 2023 (direction/strength) and Ripoll-Sánchez 2023 (peptides); signs
+from the Randi atlas, else from literature polarity maps; no monoamine layer.
+Rate-type equations simulated in Julia with a simple body. Only qualitative
+result ("preliminary simulations recreated alternating AVB–VB–DB cycles");
+calcium-imaging validation and DCV-mutant perturbations are listed as **future
+work**. Not a competing result.
 
 **D8. Chen, Yu, Xue 2023.** *A connectome-based digital twin C. elegans capable of
 intelligent sensorimotor behavior.* Mathematics. https://doi.org/10.3390/math11112442
@@ -320,9 +329,59 @@ functional data.
 - **Samuel** (Harvard): whole-brain imaging during mating (2021), olfaction (2023,
   2026 [UNREVIEWED]); extrasynaptic signaling in juvenile motor circuit (2022). No
   whole-brain multilayer model found.
-- **OpenWorm** (Gleeson, Larson): c302 (2018); Connectome Toolbox 2026 (B8). A
-  design document (DD006) for adding the neuropeptide layer to c302 is listed as
-  *proposed*; the page itself returned 404, so its content was not read.
+- **OpenWorm** (Gleeson, Larson): c302 (2018); Connectome Toolbox 2026 (B8);
+  design document DD006 (see F2).
+
+
+### F2. Follow-ups (2026-12-09)
+
+**OpenWorm DD006, "Neuropeptidergic Connectome Integration".** Read from
+github.com/openworm/openworm_docs, branch `integrate-design-documents` (commit
+4dc7ba4d, file `docs/design_documents/DD006_Neuropeptidergic_Connectome_Integration.md`).
+Status **"Proposed (Phase 4)"**, dated 2026-02-14, authored "OpenWorm Core Team".
+Plans to add Ripoll-Sánchez peptide–receptor interactions to c302 as a slow
+conductance-modulation layer. Its primary validation is close to our H3: the
+peptides-ON minus peptides-OFF simulation difference should correlate with the
+measured Randi WT − *unc-31* difference (target r > 0.3), plus ≥ 3 peptide
+knockout phenotypes. Differences from our plan: biophysical c302 model, peptides
+only (monoamines explicitly out of scope), no shuffled-layer nulls, no held-out
+animals, no sign layer. No implementation found: no `dd006`/peptide branch in
+github.com/openworm/c302 (`git ls-remote`, 2026-12-09). **Risk:** an open project
+has publicly planned a similar *unc-31* test; our distinguishing features are the
+matched-null design, held-out evaluation, like-for-like comparison with Creamer's
+model, and monoamine/peptide separation. (DD006 cites the Ripoll-Sánchez DOI
+inconsistently, once as 10.1016/j.neuron.2023.07.002; the correct DOI is
+10.1016/j.neuron.2023.09.043.)
+
+**Creamer et al. code and data.** github.com/Nondairy-Creamer/Creamer_LDS_2024
+(README refers to it as Creamer_LDS_2026), MIT licence, cloned at commit
+bba43302d50a (2026-05-11). Contains the EM/Kalman LDS code, the four connectomes
+used for the mask (White 1986 JSH, N2U; Witvliet 2020 datasets 7, 8, from
+NemaNode, 2025-11-01), configuration files, and **released trained models**
+(`connectome_constrained.pkl`, `fully_connected.pkl`, `shuffled_constrained.pkl`),
+measured STAMs and correlations. Split: 80 training / 30 held-out recordings,
+chosen deterministically from sorted recording names (`hold_out_start=0.9`). The
+*unc-31* preprocessing branch exists but is commented out (they used WT only). The
+repository also holds a peptide adjacency (`peptide.pkl`) and Leifer
+extrasynaptic pairs used for figures. README: ~40 h per fit on a desktop, ~10 h on
+10 CPUs.
+
+**Randi et al. data (OSF).** Project e2syt ("Neural signal propagation atlas of
+C. elegans", public; files listed via the OSF API 2026-12-09):
+`exported_data.tar.gz` (WT, plain text, 523 MB), `exported_data_unc31.tar.gz`
+(*unc-31*, 85 MB), `exported_data_full.tar.gz` (1.1 GB, for the Leifer Python
+libraries), pre-review versions, `spont_data_fig6.zip` (spontaneous activity,
+2.4 MB) and a `raw_extracted_data` folder. Creamer's preprocessed data: OSF project
+qxhjd, `2025_creamer_lds.zip` (162 MB). SHA-256 checksums recorded in
+`notes/preregistration.md`. No licence is set on either OSF project (to clarify
+before redistribution; downloading for research use is fine).
+
+**Metadata check of core papers.** Crossref title, first and last author, year and
+venue for Bentley 2016, Ripoll-Sánchez 2023, Randi 2023, Creamer 2024, Beets 2023,
+Wang 2024, Taylor 2021, Cook 2019, Witvliet 2021, Atanas 2023, Fenyves 2020 and
+Dvali 2025 all match the entries above
+(`notes/lit_search/crossref_check_2026-12-09.tsv`). Last authors per Crossref:
+Beets 2023 → Schoofs; Taylor 2021 → Miller; Cook 2019 → Emmons.
 
 ---
 
@@ -334,15 +393,15 @@ post-hoc annotation only; **–** = not used; **?** = unclear from what was read
 Bottom rows: whether the work has a dynamical model and whether it is validated on
 measured neural activity (atlas = Randi 2023; WB = whole-brain imaging).
 
-| Layer | Bentley 2016 | Maertens 2020 | Uzel 2022 | Randi 2023 | Ripoll-S. 2023 | Dag 2023 | BAAIWorm 2024 | Creamer 2024 | Morrison 2025 | Ortega 2025 | CeDNe 2025 | Moutuou 2025 | Lee 2026 | Sar 2026 | Sunil 2026 | Reyner 2026 |
+| Layer | Bentley 2016 | Maertens 2020 | Uzel 2022 | Randi 2023 | Ripoll-S. 2023 | Dag 2023 | BAAIWorm 2024 | Creamer 2024 | Morrison 2025 | Ortega 2025 (report) | CeDNe 2025 | Moutuou 2025 | Lee 2026 | Sar 2026 | Sunil 2026 | Reyner 2026 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Chemical synapses | S | D | S | D | S | S | D | D | D | D | S | S | D | D | S | S |
 | Gap junctions | S | D | ? | D | S | ? | D | D | D | D | S | ? | D | D | ? | S |
-| Synaptic sign | – | D (by NT) | – | D (expr.) | – | – | L | L | L | ? | S (expr.) | ? | D (source ?) | ? | – | ? |
+| Synaptic sign | – | D (by NT) | – | D (expr.) | – | – | L | L | L | atlas/lit. | S (expr.) | ? | D (source ?) | ? | – | ? |
 | Neuropeptide | S (subset) | S | – | A | S | – | – | – | – | D | S | S | – | – | S | S |
-| Monoamine | S | S | – | – | S | S (5-HT only) | – | – | – | ? | – | ? | – | – | – | S |
+| Monoamine | S | S | – | – | S | S (5-HT only) | – | – | – | – | – | ? | – | – | – | S |
 | Dynamical model? | no | yes (locomotor subnet) | no | yes (param-free) | no | no | yes (136 n.) | yes (LDS) | yes (premotor) | yes | toy only | no | yes (302 n.) | yes | no | no |
-| Validated on activity? | no | qualitative | WB | atlas + spont. | no | WB | WB (fit, no held-out) | atlas (held-out) | WB (fit) | ? | no | no | atlas (fit) | no | no | no |
+| Validated on activity? | no | qualitative | WB | atlas + spont. | no | WB | WB (fit, no held-out) | atlas (held-out) | WB (fit) | no (qualitative) | no | no | atlas (fit) | no | no | no |
 
 ---
 
@@ -365,6 +424,8 @@ from peptide/monoamine layers on the WT atlas is therefore expected to be small 
 concentrated in specific pairs; *unc-31* data, spontaneous/slow-timescale activity
 and neuromodulator-perturbation datasets are where those layers can show an effect.
 
-Open follow-ups: obtain full text of Ortega de Farias 2025 and Lee 2026; read
-OpenWorm DD006 in the openworm_docs repository; re-run the Google Scholar check
-from a network where it is reachable.
+Follow-ups done 2026-12-09: Ortega de Farias 2025 read (student report, no
+quantitative validation); OpenWorm DD006 read (proposed, not implemented; similar
+*unc-31* test planned); Creamer code and data located. Still open: Lee 2026 full
+text (bioRxiv blocks scripted access); Google Scholar check from a network where it
+is reachable.

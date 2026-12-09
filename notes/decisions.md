@@ -38,3 +38,30 @@ Format: date — decision — reason — alternatives considered.
   *Reason:* closest prior work; same data (Randi 2023), held-out animals and
   shuffled-connectome control. Any multilayer model must report gain over it with
   the same splits.
+
+- **2026-12-09 — Build on Creamer et al.'s LDS instead of a new model class.**
+  *Reason:* strongest published wired-only baseline on the same data; using their
+  code, split and metric makes the layer comparison like for like.
+  *Alternative:* own nonlinear rate model (kept as possible exploratory work).
+
+- **2026-12-09 — Wireless layers enter as extra mask entries of W; sign as bound
+  constraints in the M-step.**
+  *Reason:* keeps the model class identical, so any gain is due to the layer's
+  structure, not to a different model family.
+
+- **2026-12-09 — Warm-start all augmented models from the fitted M0 with the same
+  number of EM iterations (proposed, awaiting approval).**
+  *Reason:* ~40 h per full fit (Creamer README) × ~147 fits is infeasible on CPU;
+  the same warm-start for real and shuffled layers keeps the comparison fair.
+
+- **2026-12-09 — *unc-31* data used only as test data; H3 uses a lesion of a
+  WT-trained model.**
+  *Reason:* avoids fitting on few mutant animals and keeps *unc-31* fully held out.
+  Because *unc-31* also affects monoamine release, peptide vs monoamine separation
+  comes only from layer-specific lesions (secondary analysis H3s).
+
+- **2026-12-09 — Short-range peptide layer as primary range (proposed).**
+  *Reason:* lowest density among Ripoll-Sánchez ranges (0.34 vs 0.44 mid), so
+  fewest added parameters; mid/long are secondary. Peptide layers are dense, so
+  the all-pairs comparison is expected to be close to Creamer's fully connected
+  model; hence H2 targets NOWIRE pairs.

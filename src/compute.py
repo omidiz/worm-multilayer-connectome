@@ -248,24 +248,32 @@ def parallel_map(
     fn: Callable[[Any], Any],
     items: Iterable[Any],
     n_workers: int | None = None,
-    threads_per_worker: int | None = None,
+    threads_per_worker: int = 1,
 ) -> list[Any]:
     """Apply ``fn`` to each item in parallel processes; results keep input order.
 
     - ``fn`` must be a module-level function (picklable); scripts must use the
       ``if __name__ == "__main__":`` guard because workers are spawned.
-    - Default: one worker per available core, 1 BLAS thread per worker.
-    - ``n_workers=1`` runs serially in this process (easy debugging, same result).
+    - Default: one worker per available core, each with ``threads_per_worker``
+      (default 1) BLAS threads.
+    - Every task runs with exactly ``threads_per_worker`` BLAS threads, also in
+      serial mode (``n_workers=1``, in this process). BLAS results can differ in
+      the last bits between thread counts (different summation order), so fixing
+      the thread count per task makes results **bitwise identical whatever the
+      number of workers** (on the same BLAS library).
     - For reproducibility, put the random seed inside each item (see
       ``spawn_seeds``); never rely on global RNG state in workers.
     """
     items = list(items)
     n_cpu = available_cpus()
-    n_workers = min(n_workers or n_cpu, max(1, len(items)))
-    if threads_per_worker is None:
-        threads_per_worker = max(1, n_cpu // n_workers)
+    n_workers = min(n_workers or max(1, n_cpu // threads_per_worker), max(1, len(items)))
     if n_workers <= 1:
-        return [fn(x) for x in items]
+        try:
+            from threadpoolctl import threadpool_limits
+        except ImportError:
+            return [fn(x) for x in items]
+        with threadpool_limits(limits=threads_per_worker):
+            return [fn(x) for x in items]
     ctx = get_context("spawn")
     with ProcessPoolExecutor(
         max_workers=n_workers,

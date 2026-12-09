@@ -110,8 +110,9 @@ data, e.g. Atanas et al. 2023; serotonin / tyramine perturbation data).
   unit tests on tiny inputs and reads results. Every analysis, benchmark and fit
   runs elsewhere — primarily **Kaggle Notebooks** (4 CPU cores, optional GPU),
   or the user's machine, a university cluster or Colab — through
-  `scripts/run_job.py` (launched by `notebooks/kaggle_runner.ipynb` on
-  Kaggle/Colab). Each run's outputs and record are pushed to GitHub under
+  `scripts/run_job.py` (on Kaggle/Colab launched by the fixed notebook
+  `notebooks/kaggle_runner.ipynb`, which runs the jobs listed in
+  `kaggle/jobs.toml`). Each run's outputs and record are pushed to GitHub under
   `results/runs/<run_id>/` and read from there.
 - **Use all cores.** Entry-point scripts call `src.compute.setup()` before
   importing numpy (BLAS uses every available core). Independent tasks (shuffles,
@@ -156,9 +157,12 @@ data, e.g. Atanas et al. 2023; serotonin / tyramine perturbation data).
 ├── README.md
 ├── requirements.txt        # pinned dependencies (Python >= 3.11)
 ├── data/                   # raw downloads (gitignored), re-created by scripts/download_data.py
+├── kaggle/
+│   └── jobs.toml           # what the Kaggle notebook runs next (edit this, not the notebook)
 ├── scripts/                # entry points; every result is produced by a script here
 │   ├── download_data.py
 │   ├── run_job.py          # runs one script as a recorded job; --push sends results to GitHub
+│   ├── remote_runner.py    # Kaggle/Colab: venv + runs the jobs in kaggle/jobs.toml
 │   └── check_env.py        # platform check: cores, BLAS, parallel map, GPU
 ├── src/
 │   ├── config.py           # paths (DATA_DIR, RESULTS_DIR, run_dir()) and global seed
@@ -172,7 +176,7 @@ data, e.g. Atanas et al. 2023; serotonin / tyramine perturbation data).
 │   └── evaluation/         # generic metrics, held-out splits, layer-contribution tests
 ├── tests/                  # pytest unit tests
 ├── notebooks/              # exploration and figures (Kaggle-compatible)
-│   └── kaggle_runner.ipynb # runs scripts on Kaggle/Colab and pushes results to GitHub
+│   └── kaggle_runner.ipynb # FIXED 2-cell notebook: pull repo, run scripts/remote_runner.py
 ├── results/
 │   ├── runs/<run_id>/      # one folder per job: run.json, summary.md, log.txt, outputs
 │   └── figures/
@@ -202,17 +206,24 @@ The data directory defaults to `./data`; override with the environment variable
 
 ### Kaggle Notebooks (where all computation runs)
 
-1. One-time: create a GitHub fine-grained token for this repository only
-   (Contents: read and write); add it as the Kaggle Secret `GITHUB_TOKEN`. Turn
-   Internet on.
-2. Import `notebooks/kaggle_runner.ipynb` into Kaggle (or Colab), set `BRANCH`,
-   `JOBS` (e.g. `"scripts/check_env.py --seed 0"`) and `DOWNLOAD`, then *Save
-   Version → Save & Run All* (runs in the background).
-3. Each job runs through `scripts/run_job.py`, which records the exact command,
-   code commit, hardware, package versions, timings, log and output checksums in
-   `results/runs/<run_id>/` and pushes that folder to `BRANCH` when the job ends.
+The Kaggle notebook is **fixed**: `notebooks/kaggle_runner.ipynb` has two cells
+that never change. Cell 1 pulls the latest `main`; cell 2 runs
+`scripts/remote_runner.py`, which reads **`kaggle/jobs.toml`** from the
+repository. To run something new, change `kaggle/jobs.toml` (and the scripts) in
+the repository, merge to `main`, then press *Run All* (or *Save Version → Save &
+Run All* to run in the background) in the same Kaggle notebook. No re-import.
+
+1. One-time: import `notebooks/kaggle_runner.ipynb` into Kaggle once (or paste
+   its two cells); create a GitHub fine-grained token for this repository only
+   (Contents: read and write) and attach it as the Kaggle Secret `GITHUB_TOKEN`;
+   Settings → Internet on.
+2. The runner installs `requirements.txt` in a clean venv (`/tmp/worm-venv`),
+   optionally downloads data (`download = [...]`), and runs each job through
+   `scripts/run_job.py`, which records the exact command, code commit, hardware,
+   package versions, timings, log and output checksums in
+   `results/runs/<run_id>/` and pushes that folder to `main` when the job ends.
    Outputs larger than 50 MB stay in `large/` (not committed).
-4. Read the results on GitHub; copy the command from `run.json` into
+3. Read the results on GitHub; copy the command from `run.json` into
    `notes/research_log.md`.
 
 The same works on any machine:

@@ -48,3 +48,16 @@ def test_deadline(monkeypatch):
 def test_cpu_device_when_gpu_disabled(monkeypatch):
     monkeypatch.setenv("WORM_DISABLE_GPU", "1")
     assert compute.torch_device() == "cpu"
+
+
+def _blas_task(seed):
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    m = rng.normal(size=(400, 400))
+    return float(np.linalg.slogdet(m @ m.T + 400 * np.eye(400))[1])
+
+
+def test_parallel_map_bitwise_identical_to_serial_with_blas():
+    seeds = compute.spawn_seeds(0, 4)
+    assert compute.parallel_map(_blas_task, seeds, n_workers=1) == compute.parallel_map(_blas_task, seeds, n_workers=2)

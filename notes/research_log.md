@@ -148,3 +148,107 @@ curl -s https://api.osf.io/v2/nodes/qxhjd/files/osfstorage/
 **Next step**
 - After approval: freeze preregistration (tag `prereg-v1`), then Phase 2 (data
   download + loaders) and the power analysis immediately after loading the atlas.
+
+---
+
+## Session summary and handover (2026-12-09, end of session)
+
+**State of the project:** setup, novelty check and preregistration draft are done.
+No research data have been downloaded and no model has been fitted.
+The preregistration is **not frozen**: it waits for the user's decisions.
+
+**What was done this session (commits 7d266a4, cb5a954, e097b20)**
+1. Phase 0: repository layout, CLAUDE.md, pinned requirements (Python ≥ 3.11),
+   `.gitignore`, download-script skeleton with an empty (unverified) source registry.
+2. Phase 1 novelty check: OpenAlex, PubMed, arXiv and web search; Google Scholar
+   blocked (HTTP 403). `notes/lit_review.md` covers about 40 papers with a
+   layer-coverage table.
+3. User decision: the core paper is (a) nested layer contributions tested against
+   matched shuffled layers, plus (b) the *unc-31* causal test. The
+   spontaneous-activity / timescale extension is deferred.
+4. CLAUDE.md rewritten around reproducing Creamer et al.'s connectome-constrained
+   LDS. Added `notes/preregistration.md` v0.1 (draft).
+5. Phase 1 follow-ups: Ortega 2025 read; OpenWorm DD006 read; Creamer code and
+   OSF data located; Crossref metadata check.
+
+**Results with numbers (all from the literature or metadata, none from our models)**
+- Literature search:
+  - 522 unique works cite Bentley 2016, Ripoll-Sánchez 2023 or Randi 2023
+    (OpenAlex, 2026-12-09).
+  - 42 cited DOIs resolve at doi.org.
+  - 12 of 12 core papers match their Crossref metadata.
+- Novelty verdict: partly novel. No dynamical model found that combines the
+  peptide and monoamine layers with the wired layers and is validated on
+  functional data.
+- Closest prior work, Creamer, Leifer & Pillow (bioRxiv, unreviewed): a
+  wired-only connectome-constrained LDS.
+  - On held-out animals: STAM correlation 0.15 vs train–test reproducibility 0.16
+    (relative correlation 0.92).
+  - The fully connected model was no better overall, but was better on 56
+    extrasynaptic pairs (p = 0.011).
+  - Held-out neuron reconstruction: mean r = 0.30.
+- Randi et al. 2023: 23,433 measured pairs. 53 pairs are functionally connected in
+  wild type but not in *unc-31* (conservative lower bound).
+- Creamer code: MIT licence, commit bba43302d50a. Split: 80 training / 30
+  held-out recordings. README estimate: ~40 h per fit on a desktop, ~10 h on 10 CPUs.
+- Data available on OSF:
+
+  | Project | File | Contents | Size |
+  |---|---|---|---|
+  | e2syt | `exported_data.tar.gz` | wild type | 523 MB |
+  | e2syt | `exported_data_unc31.tar.gz` | *unc-31* | 85 MB |
+  | qxhjd | `2025_creamer_lds.zip` | Creamer's preprocessed data | 162 MB |
+
+  SHA-256 checksums are in the preregistration.
+- OpenWorm DD006: status "Proposed", dated 2026-02-14, not implemented. It plans
+  a peptides-ON/OFF vs WT−*unc-31* test (target r > 0.3) without shuffled nulls or
+  held-out animals.
+- Peptide-layer densities (Ripoll-Sánchez): short range 0.3437, mid range 0.4429.
+  These dense layers approach the fully connected regime.
+- Planned workload: 7 real models + 7 null models × S shuffles.
+  - S = 20 → 147 fits; S = 10 → 77 fits.
+  - At ~40 h per fit, full refits are infeasible on CPU.
+
+**Open problems**
+1. **Compute.** The study is infeasible with full refits. Proposed fix: warm-start
+   all augmented models from the fitted M0, run the same K EM iterations for every
+   model, and use S = 20 (minimum 10). This needs approval and a timing benchmark
+   (Phase 4).
+2. **Statistical power is unknown.** The atlas is noisy (reproducibility ≈ 0.16),
+   and the *unc-31* animal count and per-pair event counts are not yet known. The
+   UNCDIFF subset (H3) may be small. The power analysis must run right after the
+   data are loaded.
+3. **Five [DECIDE] items** in `notes/preregistration.md` need the user's answer:
+   - the NOWIRE definition (no wired path of length ≤ 2);
+   - short range as the primary peptide range;
+   - S and the warm-start approach;
+   - SESOI (10% of subset reproducibility for H1/H2, 0.10 for H3);
+   - whether a simulation-based positive control is allowed.
+4. **Competition risk.** OpenWorm DD006 publicly plans a similar *unc-31* test. Our
+   distinguishing features are matched-shuffle nulls, held-out evaluation, a
+   like-for-like comparison with Creamer, and peptide/monoamine separation.
+5. **Gaps in the literature check:**
+   - Lee 2026 full text not obtained (www.biorxiv.org returns a Cloudflare
+     challenge, HTTP 403).
+   - Google Scholar was never searched (HTTP 403).
+6. **Source choices still open:**
+   - Monoamine layer: Ripoll-Sánchez 2023 network vs Bentley 2016.
+   - Receptor gene lists for the sign rule (cation vs anion channels).
+   - Both must be recorded in decisions.md before any fitting.
+7. **Licence.** The OSF projects carry no licence; this needs clarifying before any
+   redistribution.
+
+**Exact next step**
+1. The user answers the five [DECIDE] items in `notes/preregistration.md`.
+2. Update the preregistration to v1 and freeze it:
+   ```bash
+   git tag prereg-v1 && git push origin prereg-v1
+   ```
+3. Start Phase 2:
+   - fill the verified OSF URLs and SHA-256 checksums into
+     `src/data/celegans/sources.py`;
+   - download the Creamer preprocessed data and the *unc-31* export with
+     `python scripts/download_data.py --only randi2023 creamer2025`;
+   - write the loaders.
+4. Run the preregistered power analysis immediately after the data are loaded,
+   before any model fitting.

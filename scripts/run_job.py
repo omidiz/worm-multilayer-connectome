@@ -82,6 +82,17 @@ def package_versions() -> dict:
     return out
 
 
+def python_env() -> dict:
+    """Which Python ran the job: a clean venv or the platform's own Python."""
+    return {
+        "executable": sys.executable,
+        "prefix": sys.prefix,
+        "base_prefix": sys.base_prefix,
+        "in_venv": sys.prefix != sys.base_prefix,
+        "version": sys.version.split()[0],
+    }
+
+
 def sha256sum(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -147,6 +158,8 @@ def write_summary(run_dir: Path, rec: dict, log_tail: list[str]) -> None:
         f"{hw['mem_total_gb']} GB RAM, GPU: {gpus}; platform: "
         + ("Kaggle" if hw["kaggle"] else hw["platform"]),
         f"- **Parallelism:** {rec['parallelism']}",
+        f"- **Python:** {rec['python_env']['executable']} ("
+        + ("clean venv" if rec["python_env"]["in_venv"] else "**platform Python, not a venv**") + ")",
         "",
         "## Outputs",
         "",
@@ -286,6 +299,7 @@ def main() -> int:
         "mpi_ranks": args.mpi or None,
         "git": git_info,
         "hardware": compute.hardware_summary(),
+        "python_env": python_env(),
         "packages": package_versions(),
         "outputs": collect_outputs(run_dir, int(args.max_file_mb * 1024**2)),
     }

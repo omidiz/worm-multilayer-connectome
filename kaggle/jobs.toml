@@ -6,7 +6,7 @@
 # results/runs/<run_id>/ folder to `main`. To change what runs, edit this file
 # (and the scripts) in the repository; the notebook in Kaggle never changes.
 
-run_note = "Platform check after the parallel_map fix"
+run_note = "Platform check: clean venv without ensurepip"
 
 # One entry per job: a script in scripts/ and its arguments (always a --seed).
 jobs = [
@@ -18,6 +18,7 @@ mpi_ranks = 0          # > 0: run jobs with mpiexec -n mpi_ranks
 push = true            # push results/runs/<run_id>/ after each job
 session_limit_h = 12.0 # Kaggle session limit
 safety_margin_h = 0.5  # kept free at the end for pushing
+allow_platform_python = false  # true: if no clean venv can be made, run in the platform Python
 
 [git]
 name = "Hossein Omidi"

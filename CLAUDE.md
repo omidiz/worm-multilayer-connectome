@@ -151,14 +151,15 @@ command can be copied into `notes/research_log.md`.
 
 ## Research phases (planned)
 
-0. Project setup (this commit).
-1. Data acquisition and verification: write loaders, verify every source and
+0. Project setup (done).
+1. Novelty check (done: see notes/lit_review.md).
+2. Data acquisition and verification: write loaders, verify every source and
    its citation, check neuron-name consistency across datasets.
-2. Static multilayer network: aligned layers, basic statistics, shuffled-layer
+3. Static multilayer network: aligned layers, basic statistics, shuffled-layer
    null models of matched density.
-3. Nested dynamical models: add layers one at a time; count free parameters.
-4. Evaluation on the signal propagation atlas (held-out stimulations, mutants).
-5. Evaluation on spontaneous whole-brain activity (held-out animals).
-6. Paper.
+4. Nested dynamical models: add layers one at a time; count free parameters.
+5. Evaluation on the signal propagation atlas (held-out stimulations, mutants).
+6. Evaluation on spontaneous whole-brain activity (held-out animals).
+7. Paper.
 
 Each phase ends with a research-log entry, a commit and a push.

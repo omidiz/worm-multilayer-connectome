@@ -1,0 +1,41 @@
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+{
+  "blas_matmul": {
+    "n": 2000,
+    "seconds_1_thread": 0.5603290326000205,
+    "seconds_4_threads": 0.28638755740003036,
+    "speedup": 1.9565411210143626
+  },
+  "parallel_map": {
+    "tasks": 32,
+    "seconds_serial": 1.9034076249999998,
+    "seconds_parallel": 1.3424656090001008,
+    "speedup": 1.417844607891074,
+    "identical_results": true,
+    "max_relative_difference": 0.0,
+    "note": "parallel includes process start-up; serial runs in the already started process"
+  },
+  "gpu": {
+    "device": "cpu",
+    "gpus": []
+  }
+}

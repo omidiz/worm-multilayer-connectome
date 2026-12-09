@@ -86,3 +86,36 @@ to `results/prereg/*.json` (`sesoi.json`, `power.json`, and later the compute
 budget file with K, S and R), committed with their SHA-256, and referenced from
 an entry in this file before any fit they govern. No rule that fixes these values
 changes.
+
+---
+
+## D3 — 2026-12-09T19:33Z — Deviation: number of *unc-31* animals for the P4 simulations taken from the paper, not from metadata
+
+**Data seen:** no activity data opened. The Randi WT export and Creamer's
+preprocessed data were being downloaded; the *unc-31* archive is downloaded and
+checksummed only (never extracted, listed or read). Only the published full text
+of Randi et al. 2023 was read.
+
+**Preregistered rule:** Section 6b sets the number of simulated *unc-31* animals
+to "the real *unc-31* count from metadata", and Section 6a uses *unc-31*
+metadata for the power inputs.
+
+**Change:** the user decided (2026-12-09) that the *unc-31* archive stays locked
+and is not opened before unlock, not even for metadata. The count is therefore
+taken from the published paper: **18 *unc-31* animals**, stated twice in Randi et
+al. 2023, Nature 623:406–414 (https://doi.org/10.1038/s41586-023-06683-4; full
+text read from PMC10632145, XML downloaded by `scripts/download_data.py`, source
+`randi2023_paper`, checked 2026-12-09):
+
+- main text, section "Extrasynaptic signalling also drives neural dynamics":
+  "we measured the signal propagation of unc-31-mutant animals defective for
+  dense-core-vesicle-mediated release (Extended Data Fig. 7a; 18 individuals)";
+- Extended Data Fig. 7 legend, panel a: "(n = 18 animals)".
+
+**Consequences:** the per-animal stimulation schedules of the simulated *unc-31*
+animals are drawn from WT training animals (as Section 6b already specifies for
+test-like animals), not from the *unc-31* recordings. If, at unlock, the archive
+holds a different number of usable *unc-31* recordings, the difference is
+reported; the simulations are not rerun. ALLBOTH eligibility (which needs
+*unc-31* event counts and, for "valid events", the missing-data pattern of the
+response traces) is computed at unlock only.

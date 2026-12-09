@@ -1,0 +1,99 @@
+{
+  "run_id": "20261209T190906Z_check_env_seed0_c4cb402",
+  "status": "ok",
+  "exit_code": 0,
+  "command": "python scripts/check_env.py --seed 0",
+  "script": "scripts/check_env.py",
+  "script_args": [
+    "--seed",
+    "0"
+  ],
+  "started_utc": "2026-12-09T19:09:06+00:00",
+  "finished_utc": "2026-12-09T19:09:16+00:00",
+  "wall_seconds": 9.615,
+  "time_budget_h": 11.5,
+  "parallelism": "1 process x 4 BLAS threads (4 cores); parallel_map uses 4 workers",
+  "blas_threads": 4,
+  "mpi_ranks": null,
+  "git": {
+    "commit": "c4cb402a57aa39104a116f71cbbb67e0962322a0",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "hardware": {
+    "available_cpus": 4,
+    "os_cpu_count": 4,
+    "cgroup_cpu_limit": 4.0,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "mem_total_gb": 31.35,
+    "gpus": [],
+    "blas": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 4,
+        "version": "0.3.31.188.0",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      }
+    ],
+    "thread_env": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "BLIS_NUM_THREADS": null,
+      "VECLIB_MAXIMUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null
+    },
+    "python": "3.13.18",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "kaggle": true
+  },
+  "python_env": {
+    "executable": "/tmp/worm-venv/bin/python",
+    "prefix": "/tmp/worm-venv",
+    "base_prefix": "/usr",
+    "in_venv": true,
+    "version": "3.13.18",
+    "sitecustomize": {
+      "found": "/usr/lib/python3.13/sitecustomize.py",
+      "status": "blocked by an empty stand-in"
+    },
+    "import_path_env": {
+      "PYTHONPATH": null,
+      "PYTHONHOME": null,
+      "PYTHONSTARTUP": null
+    }
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.2",
+    "networkx": "3.6.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "h5py": "3.16.0",
+    "openpyxl": "3.1.5",
+    "requests": "2.34.2",
+    "tqdm": "4.70.1",
+    "pyyaml": "6.0.4",
+    "pytest": "9.2.0",
+    "threadpoolctl": "3.8.0",
+    "torch": null,
+    "mpi4py": null
+  },
+  "outputs": [
+    {
+      "path": "check_env.json",
+      "bytes": 1274,
+      "sha256": "c2eff1ffb8171c8fd0cba29c74ca69d914d8ce8a90be4de775af6def58e58678",
+      "committed": true
+    },
+    {
+      "path": "log.txt",
+      "bytes": 539,
+      "sha256": "b4d490c6cdc99a404e244a37434e994a5d5922b2b0e121796a4d8c6eca32725a",
+      "committed": true
+    }
+  ]
+}

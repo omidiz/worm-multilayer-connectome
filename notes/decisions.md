@@ -324,3 +324,20 @@ Format: date — decision — reason — alternatives considered.
   platform code in the job, the opposite of the goal); a separate interpreter
   such as a standalone Python downloaded by `uv` (an extra tool and download);
   `python -S` (also disables the venv's own site-packages).
+
+### Phase 2 (2026-12-09)
+
+- **2026-12-09 — Phase 2 data work runs in the Claude Code session (user
+  decision).** Downloads, loaders, data checks, layer building, subsets, SESOI
+  and the analytic power analysis run here, each through `scripts/run_job.py`
+  with a fixed seed (so command, commit, packages and output checksums are
+  recorded in `results/runs/<run_id>/`). *Reason:* these steps are light (< 1 GB
+  of downloads, minutes of CPU) and need quick iteration on name mismatches and
+  data surprises; one Kaggle round trip per fix would be slow. This is an
+  exception to the CLAUDE.md rule "every analysis runs elsewhere"; fits,
+  benchmarks and simulations still run on Kaggle (or the user's machine).
+  Only results, reports and small JSON files are committed; raw data stay in
+  `data/` (gitignored) and are re-downloadable with `scripts/download_data.py`.
+- **2026-12-09 — Deviations and clarifications of the frozen preregistration go
+  to `notes/deviations.md`** (timestamp, type, reason, data seen). Engineering
+  changes that leave every preregistered analysis unchanged stay in this file.

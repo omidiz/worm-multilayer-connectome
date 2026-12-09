@@ -1,0 +1,88 @@
+# Deviations from and clarifications of the preregistration
+
+The preregistration `notes/preregistration.md` is frozen as **v1** (git tag
+`prereg-v1`, a lightweight tag pointing to commit
+`76a2364e7053e1356417f1ce89875eab8732dac9`) and is **never edited**. Every
+deviation, clarification or added analysis is recorded here instead, with:
+
+- a UTC timestamp;
+- the type: *clarification* (no change to any preregistered rule), *deviation*
+  (a preregistered rule is not followed as written) or *exploratory addition*
+  (an analysis not in the preregistration; never primary, never used for
+  confirmatory decisions);
+- the reason;
+- **what data had been seen at that point.**
+
+Engineering changes that do not change any preregistered analysis (faster code
+for the same computation, job infrastructure) are logged in `notes/decisions.md`,
+not here.
+
+---
+
+## D1 — 2026-12-09T19:21Z — Exploratory addition: split-half (cross-selected) UNCDIFF analysis
+
+**Data seen:** none. No activity data (Randi wild type, *unc-31*, Creamer's
+preprocessed data) had been downloaded; nothing in `data/` had been opened.
+
+**Issue (double-dipping in P4).** UNCDIFF (preregistration Section 2.3) is
+selected with the 30 wild-type (WT) test animals and all *unc-31* animals, using
+the per-pair event-level difference `d`. P4 then evaluates
+`c = corr(ΔSTAM_pred, ΔSTAM_meas)` over UNCDIFF, where `ΔSTAM_meas` is computed
+from the **same** animals; `d` and `ΔSTAM_meas` are nearly the same quantity
+(both are baseline-subtracted, 30-s-integrated responses averaged over events,
+differing only in event weighting).
+
+**Effect on the real-vs-shuffled comparison (`E`).** Both the real and the
+shuffled models are fitted on the 80 WT training animals only, so their
+predictions are independent of the noise in the test animals, and the selection
+uses measured data only, identically for every model. If the real wireless
+layers relate to the true WT → *unc-31* change no better than the shuffled ones,
+`E` remains centred at 0: the selection does not inflate the false-positive rate
+of P4. The bootstrap keeps UNCDIFF fixed and does not repeat the selection, so its
+intervals are conditional on the selected pair set.
+
+**Effect on absolute effect sizes.** When a true relation exists, they are
+inflated: (i) winner's curse — `|ΔSTAM_meas|` on selected pairs is overestimated
+(noise that pushed a pair over the threshold stays in the evaluated value);
+(ii) extreme-group selection — dropping pairs with small differences increases
+the correlation between predicted and measured change. Hence `c(M3)`,
+`G = c(M3)` (no shuffle subtracted) and `|E|` overstate what would be found on
+all pairs or in an independent replication, and comparisons with the P4 SESOI
+(0.10) are optimistic: outcome 1 ("helps") is easier and the TOST equivalence
+outcome harder to reach than on unselected pairs. ALLBOTH is not affected (its
+eligibility uses event counts, not response sizes).
+
+**Exploratory analysis added (not primary; P4 and all decision rules unchanged).**
+Run at unlock, after the primary P4 analysis, by a script frozen before unlock:
+
+1. Split the WT test animals and, independently, the *unc-31* animals into two
+   halves by animal (half sizes ⌊n/2⌋ and ⌈n/2⌉), seeds `5000 … 5099` (100
+   random splits).
+2. In half A, select UNCDIFF_A with exactly the preregistered UNCDIFF algorithm
+   (eligibility, event-level permutation test, BH q < 0.05; the ≥ 2 animals per
+   strain rule applied within the half).
+3. In half B, compute `ΔSTAM_meas,B` and `c`, `E` and `G` for M3 vs M3-shufW on
+   UNCDIFF_A. Then swap A and B.
+4. Report the mean over the 200 directed splits of `c(M3)`, `E` and `G`, with the
+   2.5–97.5% range across splits, next to the primary P4 result and the ALLBOTH
+   result. If UNCDIFF_A has < 30 pairs in a split, that split uses ALLBOTH_A and
+   the number of such splits is reported.
+5. Interpretation: the difference between the primary (same-animal) and the
+   cross-selected estimates measures the selection inflation. This analysis is
+   labelled **exploratory** in code, notes and paper; it has lower power (half
+   the animals per role) and is never used for a confirmatory decision.
+
+---
+
+## D2 — 2026-12-09T19:21Z — Clarification: where the values fixed by preregistered rules are recorded
+
+**Data seen:** none (as in D1).
+
+The preregistration (header and Sections 4, 5, 8) says that the values fixed
+later by preregistered rules (SESOI numbers, K, S, R) are "added as a new
+version" of the preregistration file before any fit they govern. Because the
+frozen file is never edited, these values are instead written by their scripts
+to `results/prereg/*.json` (`sesoi.json`, `power.json`, and later the compute
+budget file with K, S and R), committed with their SHA-256, and referenced from
+an entry in this file before any fit they govern. No rule that fixes these values
+changes.

@@ -65,3 +65,44 @@ Format: date — decision — reason — alternatives considered.
   fewest added parameters; mid/long are secondary. Peptide layers are dense, so
   the all-pairs comparison is expected to be close to Creamer's fully connected
   model; hence H2 targets NOWIRE pairs.
+
+- **2026-12-09 — All computation runs outside the Claude Code session (user decision).**
+  Analyses, benchmarks and fits run on Kaggle Notebooks (4 CPU cores, optional
+  GPU), or on the user's machine, a cluster or Colab, via `scripts/run_job.py`;
+  `notebooks/kaggle_runner.ipynb` clones the repo, runs the listed jobs and pushes
+  each `results/runs/<run_id>/` folder to GitHub when the job ends (also on failure
+  or timeout). *Reason:* save Claude Code usage; long fits (Creamer et al.: ~40 h
+  per fit on one desktop) cannot run in a cloud session anyway.
+  *Details:* token from a Kaggle/Colab Secret `GITHUB_TOKEN` (fine-grained, this
+  repo only, Contents read/write), passed to git as a one-command HTTP header, never
+  stored in `.git/config` or printed; commits are authored by the repository
+  owner; push retries with rebase (each run writes its own folder, so no
+  conflicts); outputs > 50 MB stay in `large/` (gitignored), per the rule that
+  large derived arrays are not committed. *Alternatives:* Kaggle's own "link to
+  GitHub" only saves the notebook file, it cannot push outputs; Kaggle Datasets
+  for results would be outside the repository.
+
+- **2026-12-09 — Parallelism: BLAS threads or process pool, never both; GPU optional.**
+  Replaces the Phase 0 rule "CPU only". `src/compute.py` detects the usable cores
+  (affinity mask and container cgroup quota; `os.cpu_count()` can report host
+  cores), sizes BLAS to all of them for single-process work, and runs independent
+  tasks with one spawned worker per core and 1 BLAS thread each (avoids
+  oversubscription). Seeds for parallel tasks come from `SeedSequence.spawn`, so
+  results do not depend on the number of workers (tested). Creamer et al.'s code
+  (commit bba43302d50a) is numpy + mpi4py, parallel over animals, no GPU: it is run
+  with `run_job.py --mpi <cores>` (Open MPI root flags set for Kaggle/Colab). A GPU
+  is used only for code we write where a benchmark shows a gain and CPU results
+  match. *Reason:* user asked to use all 4 cores and the GPU when useful; a GPU
+  requirement would break CPU-only runs and the reproduction.
+
+- **2026-12-09 — Resumable long jobs.**
+  Kaggle sessions end after at most 12 h. `run_job.py` sets a deadline
+  (`WORM_DEADLINE_UNIX`); long scripts save atomic checkpoints (`src/checkpoint.py`)
+  and exit with code 75 before it; the runner also stops the job at the budget.
+  *Open (Phase 4):* where checkpoints persist between Kaggle sessions (attached
+  earlier notebook output, a separate git branch for small checkpoints, or the
+  user's own storage), decided once checkpoint sizes are known.
+
+- **2026-12-09 — threadpoolctl 3.8.0 added to requirements.**
+  Resizes BLAS pools in worker processes and records the BLAS library in run
+  manifests. Requires Python >= 3.10, compatible with the Python >= 3.11 rule.

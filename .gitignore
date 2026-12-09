@@ -26,6 +26,8 @@ data/*
 *.h5ad
 results/**/cache/
 results/**/large/
+results/**/checkpoints/
+results/runs/local/
 
 # --- Python ---
 __pycache__/

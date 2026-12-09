@@ -252,3 +252,43 @@ The preregistration is **not frozen**: it waits for the user's decisions.
    - write the loaders.
 4. Run the preregistered power analysis immediately after the data are loaded,
    before any model fitting.
+
+---
+
+## Phase 1c — Compute infrastructure for remote runs (2026-12-09)
+
+**Done**
+- User decision: all computation runs on Kaggle Notebooks (or the user's machine,
+  a cluster, Colab), not in the Claude Code session; results are pushed to GitHub.
+- `scripts/run_job.py`: runs one script as a recorded job (exact command, seed,
+  git commit, hardware, package versions, timings, log, output SHA-256 in
+  `results/runs/<run_id>/run.json` + `summary.md`); time budget with clean stop;
+  `--mpi N`; `--push` commits and pushes the run folder.
+- `notebooks/kaggle_runner.ipynb`: clone → install → optional download → run
+  `JOBS` → push after each job. Token from the Kaggle/Colab Secret `GITHUB_TOKEN`.
+- `src/compute.py` (cores incl. cgroup quota, BLAS threads, `parallel_map`,
+  `spawn_seeds`, optional GPU, deadline), `src/checkpoint.py` (atomic, resumable),
+  `src/publish.py` (token-safe push with rebase retries), `scripts/check_env.py`.
+- CLAUDE.md engineering rules: "CPU only" replaced by all-cores + optional GPU;
+  resumable long jobs; no redistribution of third-party raw data.
+
+**Results**
+- Unit tests: 14 passed (`pytest -q`), including a push to a local bare remote
+  and a runner timeout test. No research computation.
+- Local smoke test only (Claude Code container, 4 cores; not a project result):
+  `run_job.py -- scripts/check_env.py --seed 0 --n 1000` finished with status ok.
+
+**Commands**
+```bash
+pytest -q
+python scripts/run_job.py -- scripts/check_env.py --seed 0 --n 1000
+```
+
+**Open questions**
+- Persistent checkpoint storage across Kaggle sessions (Phase 4).
+- mpi4py version pin and Open MPI install on Kaggle (Phase 4, with the
+  reproduction).
+
+**Next step**
+- User: add the `GITHUB_TOKEN` secret, import the notebook and run
+  `scripts/check_env.py --seed 0` on Kaggle CPU (and GPU) to record the platform.

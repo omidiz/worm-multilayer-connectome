@@ -624,3 +624,34 @@ pytest -q
 - User merges and reruns the notebook. Expected: no `wrapt` message;
   `python_env.sitecustomize.status = "blocked by an empty stand-in"`.
 - Then Phase 2.
+
+---
+
+## Phase 1k — Kaggle environment confirmed clean (2026-12-09)
+
+**Done**
+- PR https://github.com/omidiz/worm-multilayer-connectome/pull/6 merged; user
+  reran the notebook (run pushed to `main`,
+  `results/runs/20261209T190906Z_check_env_seed0_c4cb402/`, code commit c4cb402).
+
+**Results (engineering, from the run's run.json; not research results)**
+- Status ok; no `sitecustomize` / `wrapt` message in the notebook output.
+- `python_env`: `/tmp/worm-venv/bin/python` (base `/usr`, Python 3.13.18),
+  `in_venv = true`; `sitecustomize.found = /usr/lib/python3.13/sitecustomize.py`,
+  `status = "blocked by an empty stand-in"`; `PYTHONPATH`, `PYTHONHOME`,
+  `PYTHONSTARTUP` null.
+- Packages: all 13 pins at their pinned versions; `torch`, `mpi4py` absent.
+- `parallel_map` (32 tasks, 4 workers): identical results, max relative
+  difference 0.0. Matmul 2000 × 2000: 0.553 s (1 thread), 0.282 s (4 threads),
+  speedup 1.96.
+- In this Kaggle session the venv from the earlier run was reused (no venv
+  creation lines); a fresh session goes through the `--without-pip` route,
+  which worked in run `20261209T185957Z_check_env_seed0_1d7e72a`.
+
+**Conclusion:** the Kaggle pipeline (fixed notebook → clean pinned venv → recorded
+job → push) works; Phase 1 engineering is closed.
+
+**Next step**
+- Phase 2: verified URLs and SHA-256 in `src/data/celegans/sources.py`; loaders
+  with the test-set lock (`results/prereg/unlock.json`); downloads through
+  `kaggle/jobs.toml`; SESOI and analytic power from training animals only.

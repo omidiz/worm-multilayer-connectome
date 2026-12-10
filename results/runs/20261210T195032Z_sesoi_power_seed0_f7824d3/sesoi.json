@@ -1,0 +1,24 @@
+{
+ "definition": "SESOI = 0.1 x r_rep_train(subset); r_rep_train = mean over 100 random 50/30 splits (seed 0) of the 80 WT training animals of corr(STAM_50, STAM_30) over the subset's pairs; P4 SESOI = 0.10",
+ "seed": 0,
+ "n_splits": 100,
+ "r_rep_train": {
+  "ALL": 0.23250571750361562,
+  "NOWIRE": 0.21439929973506933
+ },
+ "r_rep_train_sd_over_splits": {
+  "ALL": 0.017634456847981154,
+  "NOWIRE": 0.02293122566217903
+ },
+ "SESOI": {
+  "P1": 0.023250571750361562,
+  "P2": 0.021439929973506935,
+  "P3": 0.021439929973506935,
+  "P4": 0.1
+ },
+ "exploratory_r_rep_train": {
+  "NODIRECT": 0.21030562970644837,
+  "NOWIRE3": 0.21367397247542105
+ },
+ "subsets_json_sha256": "35356851ef09b2c0507e3e14ecbf6367b4eda772ba802db5fbdd1192c8352d16"
+}

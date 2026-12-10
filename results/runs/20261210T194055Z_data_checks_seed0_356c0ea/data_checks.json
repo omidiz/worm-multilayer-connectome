@@ -1,0 +1,571 @@
+{
+ "inventory": {
+  "randi_export_recordings": 113,
+  "creamer_recordings": 110,
+  "paper_wt_animals": 113,
+  "only_in_export": [
+   {
+    "name": "pumpprobe_20210830_161543",
+    "stim_events": 60,
+    "columns": 200
+   },
+   {
+    "name": "pumpprobe_20210917_132736",
+    "stim_events": 70,
+    "columns": 150
+   },
+   {
+    "name": "pumpprobe_20211008_115929",
+    "stim_events": 60,
+    "columns": 98
+   }
+  ],
+  "only_in_creamer": [],
+  "unc31_paper_animals": 18,
+  "unc31_archive": "downloaded and checksummed only; not opened (locked until unlock)"
+ },
+ "names": {
+  "creamer_data": {
+   "distinct_labels": 209,
+   "unidentified_columns": 6926,
+   "labels_not_standard": [],
+   "labels_needing_conversion": []
+  },
+  "randi_export": {
+   "distinct_labels": 354,
+   "unlabelled_columns": 5835,
+   "labels_not_standard": {
+    "merge": 740,
+    "RIG": 52,
+    "target": 39,
+    "AMso": 34,
+    "RMDD": 29,
+    "CEPV": 25,
+    "AWCOFF": 23,
+    "IL1V": 23,
+    "IL2D": 21,
+    "SMDD": 21,
+    "AMSoL": 20,
+    "SAAD": 19,
+    "AMSoR": 15,
+    "AWCON": 15,
+    "IL2V": 15,
+    "URX": 15,
+    "IL1D": 14,
+    "OLQV": 14,
+    "SMB": 14,
+    "ADA": 12,
+    "AVK": 12,
+    "IL1": 12,
+    "FLP": 11,
+    "RMF": 11,
+    "SMBD": 11,
+    "AIM": 10,
+    "AWC": 9,
+    "CEPD": 8,
+    "DB": 8,
+    "IL2": 8,
+    "RIV": 8,
+    "SABV": 7,
+    "URAV": 7,
+    "URYV": 7,
+    "AIY": 6,
+    "RIF": 6,
+    "AIZ": 5,
+    "M2": 5,
+    "OLQD": 5,
+    "RIC": 5,
+    "URYD": 5,
+    "ADL": 4,
+    "AIB": 4,
+    "AMsoL": 4,
+    "SMDV": 4,
+    "48": 3,
+    "AMSO": 3,
+    "AMsoR": 3,
+    "ASH": 3,
+    "SMBV": 3,
+    "URAD": 3,
+    "URB": 3,
+    "30": 2,
+    "41": 2,
+    "ADE": 2,
+    "AUA": 2,
+    "AVD": 2,
+    "AVJ": 2,
+    "BAG": 2,
+    "NMSL": 2,
+    "NMSR": 2,
+    "OLL": 2,
+    "QLQVR": 2,
+    "RIM": 2,
+    "RMEVR": 2,
+    "RMG": 2,
+    "RMG?": 2,
+    "SIAV": 2,
+    "URVYL": 2,
+    "-": 1,
+    "0.8": 1,
+    "1124": 1,
+    "114": 1,
+    "115": 1,
+    "120": 1,
+    "124": 1,
+    "130": 1,
+    "136": 1,
+    "14": 1,
+    "154": 1,
+    "18": 1,
+    "21": 1,
+    "24": 1,
+    "26": 1,
+    "27": 1,
+    "32": 1,
+    "377": 1,
+    "38": 1,
+    "47": 1,
+    "49": 1,
+    "54": 1,
+    "55": 1,
+    "56": 1,
+    "6": 1,
+    "61": 1,
+    "74": 1,
+    "77": 1,
+    "82": 1,
+    "9": 1,
+    "93": 1,
+    "94": 1,
+    "96": 1,
+    "AFDL1": 1,
+    "AIA": 1,
+    "AIY?": 1,
+    "AJVR": 1,
+    "ALN": 1,
+    "ASE": 1,
+    "ASG": 1,
+    "ASJ": 1,
+    "ASK": 1,
+    "AVA": 1,
+    "AVH": 1,
+    "AVLR": 1,
+    "AWA": 1,
+    "AWB": 1,
+    "AWBR1": 1,
+    "AmSo": 1,
+    "CEPL": 1,
+    "DB2VB1": 1,
+    "DVAL": 1,
+    "DVBL": 1,
+    "I1": 1,
+    "M": 1,
+    "MC": 1,
+    "OLQL": 1,
+    "OLQLDL": 1,
+    "OLQV_": 1,
+    "PVMR": 1,
+    "QLLL": 1,
+    "QLQVL": 1,
+    "RIA": 1,
+    "RIB": 1,
+    "RIP": 1,
+    "RMEVL": 1,
+    "ROGR": 1,
+    "SAAV": 1,
+    "SAB": 1,
+    "SIA": 1,
+    "SIAD": 1,
+    "URDL": 1,
+    "URY": 1,
+    "VD": 1,
+    "check": 1,
+    "mah": 1,
+    "smthng else": 1
+   }
+  },
+  "creamer_anatomy_cell_ids": {
+   "n": 300,
+   "not_standard": [],
+   "missing_of_302": [
+    "CANL",
+    "CANR"
+   ]
+  },
+  "creamer_connectome_files": {
+   "files": [
+    "white_1986_jsh.csv",
+    "white_1986_n2u.csv",
+    "witvliet_2020_7.csv",
+    "witvliet_2020_8.csv"
+   ],
+   "names_not_standard": [
+    "BWM-DL01",
+    "BWM-DL02",
+    "BWM-DL03",
+    "BWM-DL04",
+    "BWM-DL05",
+    "BWM-DL06",
+    "BWM-DL07",
+    "BWM-DL08",
+    "BWM-DR01",
+    "BWM-DR02",
+    "BWM-DR03",
+    "BWM-DR04",
+    "BWM-DR05",
+    "BWM-DR06",
+    "BWM-DR07",
+    "BWM-DR08",
+    "BWM-VL01",
+    "BWM-VL02",
+    "BWM-VL03",
+    "BWM-VL04",
+    "BWM-VL05",
+    "BWM-VL06",
+    "BWM-VL07",
+    "BWM-VL08",
+    "BWM-VR01",
+    "BWM-VR02",
+    "BWM-VR03",
+    "BWM-VR04",
+    "BWM-VR05",
+    "BWM-VR06",
+    "BWM-VR07",
+    "BWM-VR08",
+    "CEPshDL",
+    "CEPshDR",
+    "CEPshVL",
+    "CEPshVR",
+    "GLRDL",
+    "GLRDR",
+    "GLRL",
+    "GLRR",
+    "GLRVL",
+    "GLRVR"
+   ]
+  },
+  "model_neurons_not_standard": [],
+  "ripoll_pereira_wang_fenyves": "all names map to the 302 standard names (loaders raise otherwise)"
+ },
+ "peptide": {
+  "couples": 92,
+  "paper_couples": 92,
+  "short": {
+   "sum_equals_aggregate": true,
+   "equals_long_times_range_mask": true,
+   "density_dir_08062023": 0.3444,
+   "density_dir_01022024": 0.3437,
+   "paper_density": 0.3437
+  },
+  "mid": {
+   "sum_equals_aggregate": true,
+   "equals_long_times_range_mask": true,
+   "density_dir_08062023": 0.4439,
+   "density_dir_01022024": 0.4428,
+   "paper_density": 0.4429
+  },
+  "long": {
+   "sum_equals_aggregate": true,
+   "equals_long_times_range_mask": true,
+   "density_dir_08062023": 0.5926,
+   "density_dir_01022024": 0.5873
+  },
+  "long_range_outer_products": true,
+  "couple_order_check_via_cengen_ids": {
+   "counts": {
+    "both equal": 77,
+    "gene id unmapped": 15
+   },
+   "not_checked": [
+    "017 FLP-1-DMSR-5: gene id unmapped",
+    "062 NLP-44-NMUR-1: gene id unmapped",
+    "063 NLP-44-NMUR-2: gene id unmapped",
+    "068 NLP-72-NPR-22: gene id unmapped",
+    "071 SNET-1-NPR-34: gene id unmapped",
+    "073 NLP-17-NPR-37: gene id unmapped",
+    "074 FLP-14-NPR-39: gene id unmapped",
+    "075 FLP-8-NPR-39: gene id unmapped",
+    "077 FLP-14-NPR-40: gene id unmapped",
+    "078 FLP-8-NPR-40: gene id unmapped",
+    "079 NLP-13-NPR-41: gene id unmapped",
+    "080 NLP-3-NPR-42: gene id unmapped",
+    "081 NLP-17-NPR-43: gene id unmapped",
+    "086 NLP-37-PDFR-1: gene id unmapped",
+    "092 NLP-54-TRHR-1: gene id unmapped"
+   ]
+  }
+ },
+ "monoamine": {
+  "couples": [
+   "Ser:SER-1",
+   "Ser:SER-4",
+   "Ser:SER-5",
+   "Ser:SER-7",
+   "DA:DOP-1",
+   "DA:DOP-2",
+   "DA:DOP-3",
+   "DA:DOP-4",
+   "Oct:OCTR-1",
+   "Oct:SER-3",
+   "Oct:SER-6",
+   "Tyr:SER-2",
+   "Tyr:TYRA-2",
+   "Tyr:TYRA-3"
+  ],
+  "paper_couples": 14,
+  "rebuild_pereira_all_5HT": {
+   "equals_published": false,
+   "entries_differing": 665,
+   "senders": {
+    "Ser": [
+     "I5",
+     "NSML",
+     "NSMR",
+     "ADFL",
+     "ADFR",
+     "AIML",
+     "AIMR",
+     "RIH",
+     "HSNL",
+     "HSNR",
+     "VC4",
+     "VC5"
+    ],
+    "DA": [
+     "CEPDL",
+     "CEPDR",
+     "CEPVL",
+     "CEPVR",
+     "ADEL",
+     "ADER",
+     "PDEL",
+     "PDER"
+    ],
+    "Oct": [
+     "RICL",
+     "RICR"
+    ],
+    "Tyr": [
+     "RIML",
+     "RIMR"
+    ]
+   }
+  },
+  "rebuild_pereira_without_AIM_RIH_VC4_VC5": {
+   "equals_published": true,
+   "entries_differing": 0,
+   "senders": {
+    "Ser": [
+     "I5",
+     "NSML",
+     "NSMR",
+     "ADFL",
+     "ADFR",
+     "HSNL",
+     "HSNR"
+    ],
+    "DA": [
+     "CEPDL",
+     "CEPDR",
+     "CEPVL",
+     "CEPVR",
+     "ADEL",
+     "ADER",
+     "PDEL",
+     "PDER"
+    ],
+    "Oct": [
+     "RICL",
+     "RICR"
+    ],
+    "Tyr": [
+     "RIML",
+     "RIMR"
+    ]
+   }
+  },
+  "published_file": {
+   "nonzero_entries": 2881,
+   "nonzero_offdiagonal": 2866,
+   "diagonal_nonzero": 15,
+   "density_dir_offdiag_over_N(N-1)": 0.0315,
+   "all_nonzero_over_N(N-1)": 0.0317,
+   "all_nonzero_over_N2": 0.0316,
+   "max_couples_per_pair": 3,
+   "paper_density": 0.0236,
+   "paper_density_as_edges": 2145.3
+  },
+  "density_by_monoamine_subset": {
+   "Ser": 0.0102,
+   "DA": 0.0153,
+   "Oct": 0.0027,
+   "Tyr": 0.0034,
+   "Ser+DA": 0.0255,
+   "Ser+Oct": 0.0128,
+   "Ser+Tyr": 0.0135,
+   "DA+Oct": 0.018,
+   "DA+Tyr": 0.0187,
+   "Oct+Tyr": 0.006,
+   "Ser+DA+Oct": 0.0282,
+   "Ser+DA+Tyr": 0.0289,
+   "Ser+Oct+Tyr": 0.0162,
+   "DA+Oct+Tyr": 0.0214,
+   "Ser+DA+Oct+Tyr": 0.0315
+  },
+  "per_couple_offdiag_edges": {
+   "Ser:SER-1": 234,
+   "Ser:SER-4": 472,
+   "Ser:SER-5": 311,
+   "Ser:SER-7": 209,
+   "DA:DOP-1": 712,
+   "DA:DOP-2": 430,
+   "DA:DOP-3": 940,
+   "DA:DOP-4": 136,
+   "Oct:OCTR-1": 132,
+   "Oct:SER-3": 100,
+   "Oct:SER-6": 16,
+   "Tyr:SER-2": 102,
+   "Tyr:TYRA-2": 90,
+   "Tyr:TYRA-3": 222
+  }
+ },
+ "elegansign": {
+  "pairs_by_source": {
+   "S1 (WormWiring)": 3638,
+   "S5 (Varshney 2011)": 210,
+   "S5 (Cook 2019)": 121
+  },
+  "predictions": {
+   "no pred": 1543,
+   "+": 1452,
+   "complex": 507,
+   "-": 467
+  },
+  "s1_rows": 3638,
+  "s1_summary_sheet": {
+   "RESULTS": NaN,
+   "Chemical synapses": 20589.0,
+   "Total predicted chemical synapses": 15063.0,
+   "Total unpredicted chemical synapses": 5526.0,
+   "Strength of prediction": 0.7316042546991112,
+   "Predicted excitatory synapses": 9070.0,
+   "Predicted inhibitory synapses": 2580.0,
+   "Predicted complex synapses": 3413.0,
+   "Predicted E:I ratio": 3.5155038759689923
+  },
+  "conflicts_between_sheets": [
+   {
+    "pair": "ADFR->AIYR",
+    "kept": "S1 (WormWiring) +",
+    "other": "S5 (Varshney 2011) complex"
+   },
+   {
+    "pair": "ALNR->ADER",
+    "kept": "S1 (WormWiring) +",
+    "other": "S5 (Varshney 2011) no pred"
+   },
+   {
+    "pair": "IL2L->ADEL",
+    "kept": "S1 (WormWiring) +",
+    "other": "S5 (Varshney 2011) no pred"
+   },
+   {
+    "pair": "IL2R->ADER",
+    "kept": "S1 (WormWiring) +",
+    "other": "S5 (Varshney 2011) no pred"
+   }
+  ]
+ },
+ "coverage": {
+  "model_neurons": 155,
+  "table": [
+   {
+    "source": "Creamer connectome: any chemical or gap edge (within the model set)",
+    "neurons_covered": 125,
+    "of": 155
+   },
+   {
+    "source": "EleganSign: appears as pre or post in a prediction",
+    "neurons_covered": 155,
+    "of": 155
+   },
+   {
+    "source": "Peptide (92 couples): expresses >= 1 peptide gene",
+    "neurons_covered": 151,
+    "of": 155
+   },
+   {
+    "source": "Peptide (92 couples): expresses >= 1 receptor gene",
+    "neurons_covered": 151,
+    "of": 155
+   },
+   {
+    "source": "Monoamine (Pereira, as Ripoll): releases >= 1 monoamine",
+    "neurons_covered": 12,
+    "of": 155
+   },
+   {
+    "source": "Monoamine (Wang 2024, synthesis or uptake): uses >= 1 monoamine",
+    "neurons_covered": 17,
+    "of": 155
+   },
+   {
+    "source": "Monoamine: expresses >= 1 of the 14 receptors",
+    "neurons_covered": 145,
+    "of": 155
+   },
+   {
+    "source": "Ripoll anatomy table (range masks)",
+    "neurons_covered": 155,
+    "of": 155
+   },
+   {
+    "source": "CeNGEN threshold-4 table (Ripoll, per neuron)",
+    "neurons_covered": 155,
+    "of": 155
+   }
+  ],
+  "chemical_edges_offdiag": 1602,
+  "gap_pairs_offdiag_directed": 632,
+  "chemical_edges_by_elegansign_prediction": {
+   "missing": 568,
+   "no pred": 451,
+   "+": 325,
+   "-": 159,
+   "complex": 99
+  },
+  "monoamine_senders_in_model": {
+   "Ser": [
+    "NSML",
+    "NSMR"
+   ],
+   "DA": [
+    "ADEL",
+    "ADER",
+    "CEPDL",
+    "CEPDR",
+    "CEPVL",
+    "CEPVR"
+   ],
+   "Oct": [
+    "RICL",
+    "RICR"
+   ],
+   "Tyr": [
+    "RIML",
+    "RIMR"
+   ]
+  },
+  "model_neurons_without_peptide_or_receptor": []
+ },
+ "paper_numbers": {
+  "randi_wt_animals": 113,
+  "randi_unc31_animals": 18,
+  "creamer_neurons": 154,
+  "ripoll_peptide_couples": 92,
+  "ripoll_monoamine_couples": 14,
+  "ripoll_density_short": 0.3437,
+  "ripoll_density_mid": 0.4429,
+  "ripoll_density_monoamine": 0.0236,
+  "ripoll_density_synaptic": 0.0251
+ }
+}

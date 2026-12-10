@@ -324,3 +324,148 @@ Format: date — decision — reason — alternatives considered.
   platform code in the job, the opposite of the goal); a separate interpreter
   such as a standalone Python downloaded by `uv` (an extra tool and download);
   `python -S` (also disables the venv's own site-packages).
+
+### Phase 2 (2026-12-09)
+
+- **2026-12-09 — Phase 2 data work runs in the Claude Code session (user
+  decision).** Downloads, loaders, data checks, layer building, subsets, SESOI
+  and the analytic power analysis run here, each through `scripts/run_job.py`
+  with a fixed seed (so command, commit, packages and output checksums are
+  recorded in `results/runs/<run_id>/`). *Reason:* these steps are light (< 1 GB
+  of downloads, minutes of CPU) and need quick iteration on name mismatches and
+  data surprises; one Kaggle round trip per fix would be slow. This is an
+  exception to the CLAUDE.md rule "every analysis runs elsewhere"; fits,
+  benchmarks and simulations still run on Kaggle (or the user's machine).
+  Only results, reports and small JSON files are committed; raw data stay in
+  `data/` (gitignored) and are re-downloadable with `scripts/download_data.py`.
+- **2026-12-09 — Deviations and clarifications of the frozen preregistration go
+  to `notes/deviations.md`** (timestamp, type, reason, data seen). Engineering
+  changes that leave every preregistered analysis unchanged stay in this file.
+- **2026-12-09 — Creamer's preprocessed recordings are converted with his own,
+  commented-out preprocessing step.** The OSF qxhjd archive holds raw traces per
+  recording (`neural_data.txt`, `nan_mask.txt`, `cell_ids.txt`, stimulation
+  files); Creamer's `load_data` expects `funcon_preprocessed_data.pkl`, whose
+  creation is commented out in `create_data_set.py` (commit bba43302d50a). We
+  apply exactly that step (`loading_utilities.preprocess_data`, start index 120,
+  photobleach correction, filter size 2, stimulation codes −1/−2/−3 dropped) by
+  importing his unmodified module (`src/data/celegans/creamer.py`). *Reason:*
+  same preprocessing as the paper without editing third-party code.
+  *Alternative:* re-implementing the step (risk of silent differences).
+- **2026-12-09 — No released Creamer model is used as warm start M0.** Checked
+  as the user asked (`scripts/phase2/check_released_models.py`, run
+  `20261209T194333Z_check_released_models_seed0_35639bf`): the released models
+  have 154 neurons, our exact training neuron set has 155, 7 neurons differ, and
+  no 80/30 split of the 110 OSF recordings reproduces the released set. They were
+  not fitted on our 80 training animals, so a warm start from them would carry
+  information from unknown animals (possibly our test animals). M0 is fitted from
+  Creamer's initialization on our training animals (200 EM steps); job (a)
+  estimates its cost. The released models are read only for the Section 7
+  evaluation-code check and the 6a sensitivity analysis. Effects on preregistered
+  rules: deviation D4 in `notes/deviations.md`. The Phase 4 check "M0 reproduces
+  Creamer's reported training-set behaviour" therefore applies to our own M0
+  (training log-likelihood trajectory and Section 7 numbers), not to a released
+  model.
+- **2026-12-10 — One neuron-name standard: Creamer et al.'s.** Upper case,
+  motor-neuron numbers without zero padding (AS1, VC4); `DB1/3` → DB1 and
+  `DB3/1` → DB3 (Pereira Table 2, both cholinergic, so no layer depends on it);
+  labels with "?" or class-level labels count as unidentified
+  (`src/data/celegans/names.py`). *Reason:* the model's neuron set and its data
+  come from Creamer's files; every other source is converted to it.
+- **2026-12-10 — EleganSign: pairs present in S1 and S5 keep the S1
+  prediction.** Four pairs differ between S1 (WormWiring) and S5 (Varshney):
+  ADFR→AIYR, ALNR→ADER, IL2L→ADEL, IL2R→ADER (S1 "+", S5 "complex" / "no pred").
+  The preregistration uses S5 only for pairs absent from S1; among S5 sheets,
+  Cook 2019 is used before Varshney 2011 (more recent reconstruction).
+- **2026-12-10 — The peptide couple order is confirmed against CeNGEN gene
+  ids.** For the 77 of 92 couples whose gene names map to WormBase ids in the
+  cengen.org table, the peptide and receptor vectors recovered from the figshare
+  long-range matrices equal the authors' CeNGEN threshold-4 rows exactly; the
+  other 15 use gene names not present in that table (renamed or newer genes).
+  So figshare network *k* = row *k* of the 500 nM couple list.
+- **2026-12-10 — The Beets et al. 2023 machine-readable couple table is not
+  downloaded.** The journal supplement on `www.cell.com` returns HTTP 403 from
+  this environment; the author-manuscript supplement (Europe PMC) holds Table S1
+  (PDF) and Data S1 (trees, sequences) only. Nothing preregistered depends on it
+  (the couples are Ripoll-Sánchez's 92, derived from Beets 2023).
+- **2026-12-10 — Shuffle random streams: preregistered seed plus a fixed layer
+  key.** Draw *s* of a null layer uses
+  `SeedSequence(1000 + s, spawn_key=(key,))` with key 1 = peptide (all ranges),
+  2 = monoamine (Pereira), 3 = monoamine (Wang, M3w), 4 = signs
+  (`src/network/shuffles.py`). *Reason:* with the plain seed 1000 + s, the
+  shuffled peptide and monoamine layers combined in M3-shufW would share one
+  permutation stream (identical first permutations of the same neuron set).
+  Rejected draws continue the same stream, so every accepted draw is a
+  deterministic function of (s, key).
+- **2026-12-10 — Shuffle acceptance (S = 50 draws per null layer,
+  run `20261210T194440Z_build_layers_seed0_24e2dda`).** Peptide layers: every
+  first permutation is accepted (density ratio 0.96–1.04). Monoamine layers:
+  acceptance 0.052 (Pereira) and 0.036 (Wang), at most 74 and 185 attempts; the
+  accepted draws have 0.6–5% **more** entries than the real layer (permuted
+  senders overlap wired pairs less often than the real senders), within the
+  preregistered ±5%. No couple is empty in any draw. In/out-degree correlation
+  with the real layer: short-range peptides 0.21 / 0.56, other layers ≈ 0.
+- **2026-12-10 — Real layer arrays are not committed.** `layers_real.npz` stays
+  in the run's `large/` folder; every script rebuilds the layers
+  deterministically from the downloaded data (`src/data/celegans/layers.py`).
+- **2026-12-10 — Job (a): no steady-state (converged-gain) Kalman filter.**
+  A steady-state filter reuses the gain once the covariance recursion has
+  converged, which needs long runs of time steps with the same missing-value
+  pattern. In the 80 training animals (missing-value masks only, after Creamer's
+  preprocessing) the pattern changes at almost every step: median 3,219 changes
+  per animal for a median length of 3,220.5 steps; per step, a median of 12
+  neurons switch between recorded and missing (10% / 90% quantiles 6 / 20). A
+  median of 89.5 of the 155 neurons are never recorded in an animal; the
+  remaining ones are tracked with frequent gaps. The gain therefore never
+  converges and a steady-state filter would reuse it at no step (no speed-up
+  even if exact). Not implemented; the exact optimisations below are used
+  instead.
+- **2026-12-10 — Job (a): exact batched E-step in our own module.**
+  `src/models/lgssm_fast.py` (our code; Creamer's code is unmodified) computes
+  the same filter/smoother as Creamer's `lgssm_filter` / `lgssm_smoother`, for
+  Creamer's configuration only (one dynamics lag, C = I, D = 0, diagonal R;
+  checked at run time): (1) covariance form with one Cholesky factorisation of
+  `P_t + R_t` per step instead of five inversions/solves (algebraically equal to
+  Creamer's information form; missing entries get variance 1e8 exactly as in his
+  code); (2) animals batched (sorted by length, padded) in PyTorch, float64, on
+  GPU if present, else CPU; (3) the lagged-input moment `Mu1` (6930 × 6930), which
+  does not change across EM iterations, is computed once from sparse lagged
+  inputs (integer counts for 0/1 inputs, so the sum is exact). The M-step is
+  Creamer's own `em_step` code, called through a subclass (`make_fast_class`).
+  **Equivalence rule (stated before the real-data run):** an implementation is used
+  only if, over 3 EM iterations from Creamer's initialisation on 3 real training
+  animals, every log-likelihood agrees with the unmodified code within relative
+  1e-8, and every parameter (A, B, Q, R, emission offsets, initial means and
+  covariances) within 1e-6 × max(1, max|θ|). The same check on tiny synthetic
+  problems is a unit test (`tests/test_lgssm_fast.py`). Float64 only: Kaggle's
+  P100 GPU (not the T4, whose float64 rate is 1/32 of float32) is the GPU to use.
+- **2026-12-10 — Job (a): the original code is timed on 8 animals and
+  extrapolated.** Creamer's `em_step` keeps one 6930 × 6930 float64 input moment
+  per animal until the gather (0.38 GB each; 80 animals ≈ 31 GB, computed from the
+  array sizes, not measured), which exceeds the RAM of a Kaggle session, so the
+  4-rank MPI timing uses 8 training animals at evenly spaced length quantiles and
+  scales seconds per iteration by total time points (E-step linear in T; the
+  M-step's share is small and not scaled separately — stated as an approximation).
+  Our implementation is timed on all 80 animals.
+- **2026-12-10 — Runner options `install_mpi` and `extra_pip`.**
+  `kaggle/jobs.toml` can install Open MPI + mpi4py without launching the job
+  under mpiexec (the benchmark launches its own 4-rank subprocess for the
+  original code), and install unpinned extras such as PyTorch in the clean venv
+  for one session (the venv hides the platform's PyTorch; PyTorch stays unpinned,
+  CLAUDE.md; its version is recorded in each run's `run.json`).
+- **2026-12-10 — Job (a): local pre-check of the equivalence stage (passed).**
+  `python scripts/phase2/bench_estep.py --seed 0 --stages equivalence` run in this
+  development container (CPU, PyTorch CPU build; not a recorded run — the Kaggle
+  job repeats it): 3 training animals (pumpprobe_20221010_173036,
+  pumpprobe_20230215_150553, pumpprobe_20230228_151210; T = 709, 1677, 2934),
+  3 EM iterations from Creamer's initialisation. Largest relative log-likelihood
+  difference 1.3e-15; largest scaled parameter difference 5.7e-12 (input
+  weights), A 1.3e-13, Q 1.6e-13, R 2.2e-13, offsets / initial means /
+  initial covariances ≤ 5.5e-15 — far inside the stated tolerances (1e-8, 1e-6).
+- **2026-12-10 — Job (a): local recorded benchmark (CPU only).** Run
+  `20261210T202832Z_bench_estep_seed0_4c1fcce` in this development container
+  (4 cores): equivalence passed (as in the pre-check); unmodified `em_step` in one
+  process 1,606 s per EM iteration on 80 animals (extrapolated from 8); batched
+  E-step on CPU 318 s (5.0×). The Kaggle job adds the 4-rank MPI timing of the
+  original code and the GPU timing. The first attempt of the 80-animal CPU run
+  ran out of memory because returned arrays were NumPy views of a batch's whole
+  covariance storage; fixed (copies, tested) before this run.

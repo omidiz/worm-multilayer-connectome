@@ -1,0 +1,109 @@
+{
+  "run_id": "20261210T202832Z_bench_estep_seed0_4c1fcce",
+  "status": "ok",
+  "exit_code": 0,
+  "command": "python scripts/phase2/bench_estep.py --seed 0 --iters 2 --stages equivalence,original,original_single,fast_cpu",
+  "script": "scripts/phase2/bench_estep.py",
+  "script_args": [
+    "--seed",
+    "0",
+    "--iters",
+    "2",
+    "--stages",
+    "equivalence,original,original_single,fast_cpu"
+  ],
+  "started_utc": "2026-12-10T20:28:32+00:00",
+  "finished_utc": "2026-12-10T20:47:43+00:00",
+  "wall_seconds": 1151.022,
+  "time_budget_h": null,
+  "parallelism": "1 process x 4 BLAS threads (4 cores); parallel_map uses 4 workers",
+  "blas_threads": 4,
+  "mpi_ranks": null,
+  "git": {
+    "commit": "4c1fcce7c159e45f2ff695d00eb28cf1484af8c3",
+    "branch": "claude/project-status-review-qmn6y0",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "hardware": {
+    "available_cpus": 4,
+    "os_cpu_count": 4,
+    "cgroup_cpu_limit": null,
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "mem_total_gb": 15.71,
+    "gpus": [],
+    "blas": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 4,
+        "version": "0.3.31.188.0",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ],
+    "thread_env": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "BLIS_NUM_THREADS": null,
+      "VECLIB_MAXIMUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null
+    },
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+    "kaggle": false
+  },
+  "python_env": {
+    "executable": "/home/user/worm-multilayer-connectome/.venv/bin/python",
+    "prefix": "/home/user/worm-multilayer-connectome/.venv",
+    "base_prefix": "/usr/local",
+    "in_venv": true,
+    "version": "3.13.18",
+    "sitecustomize": {
+      "found": "/usr/local/lib/python3.13/sitecustomize.py",
+      "status": "ran: /usr/local/lib/python3.13/sitecustomize.py"
+    },
+    "import_path_env": {
+      "PYTHONPATH": null,
+      "PYTHONHOME": null,
+      "PYTHONSTARTUP": null
+    }
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.2",
+    "networkx": "3.6.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "h5py": "3.16.0",
+    "openpyxl": "3.1.5",
+    "requests": "2.34.2",
+    "tqdm": "4.70.1",
+    "pyyaml": "6.0.4",
+    "pytest": "9.2.0",
+    "threadpoolctl": "3.8.0",
+    "torch": "2.15.0+cpu",
+    "mpi4py": null
+  },
+  "outputs": [
+    {
+      "path": "bench_estep.json",
+      "bytes": 16043,
+      "sha256": "b15dc8e30799a9518de7c17a4081af69b564d1ca1fc1b7128eff86bfccb2100f",
+      "committed": true
+    },
+    {
+      "path": "bench_estep.md",
+      "bytes": 1091,
+      "sha256": "c3066d01795d800d6e18fdb64ab702fce7c599c0807db0bebd23a53e98f9da16",
+      "committed": true
+    },
+    {
+      "path": "log.txt",
+      "bytes": 1946,
+      "sha256": "41fe191657bd1589fded1fc3e60546234f8bdc13a92496f93b7f68057ec414e4",
+      "committed": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+/home/user/worm-multilayer-connectome/.venv/lib/python3.13/site-packages/openpyxl/worksheet/_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+  warn(msg)
+{
+ "subsets_json_sha256": "35356851ef09b2c0507e3e14ecbf6367b4eda772ba802db5fbdd1192c8352d16",
+ "sizes": {
+  "ALL": 9987,
+  "NOWIRE": 5603,
+  "NODIRECT": 9092,
+  "NOWIRE3": 3639
+ },
+ "model_neurons": 155,
+ "test_animals": 30,
+ "stimulated_neurons_in_test": 137,
+ "events_per_pair_ALL": {
+  "min": 1,
+  "median": 3.0,
+  "mean": 4.295183738860518,
+  "max": 33,
+  "frac_with_1": 0.1750275357965355,
+  "frac_with_ge3": 0.6100931210573746
+ },
+ "metadata_definition_on_training_animals": {
+  "pairs_valid_surrogate": 17780,
+  "pairs_valid_real": 17778,
+  "surrogate_only": 2,
+  "real_only": 0
+ },
+ "ALLBOTH_UNCDIFF": "computed at unlock (need unc-31 data; deviation D3)"
+}

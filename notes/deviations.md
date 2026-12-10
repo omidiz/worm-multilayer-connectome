@@ -295,3 +295,29 @@ Frozen file: `results/prereg/subsets.json`, SHA-256
 ordered pairs, NOWIRE 5,603; exploratory NODIRECT 9,092, NOWIRE3 3,639. 137 of
 the 155 model neurons are stimulated in the test animals; events per ALL pair:
 median 3, mean 4.30, 17.5% of pairs with a single event.
+
+## D9 — 2026-12-10T20:25Z — Record (D2): SESOI and analytic power values fixed by the preregistered rules
+
+**Data seen:** response traces of the 80 WT training animals; the released model
+files; metadata of the 30 WT test animals (for the subsets, D8). No WT test
+response, no *unc-31* data. No model of ours has been fitted.
+
+Run `results/runs/20261210T195032Z_sesoi_power_seed0_f7824d3`
+(`python scripts/phase2/sesoi_power.py --seed 0`, code commit f7824d3):
+
+- `results/prereg/sesoi.json`, SHA-256
+  `ed150d50cb833f0b7a6c81b63edf24cace173eecdeda05ee4c4dc5d739c5f994`:
+  `r_rep_train` ALL 0.2325, NOWIRE 0.2144 (mean over 100 splits, 50 vs 30
+  training animals) → **SESOI P1 = 0.0233, P2 = P3 = 0.0214, P4 = 0.10**.
+- `results/prereg/power.json`, SHA-256
+  `03b7f5f6bb3f09f5f3205501bab1acca9a6439e989a29b6004b7a36334365b1c`
+  (MDE used = larger of the two predictor pairs, D7):
+  P1 MDE 0.096 (S = 20) / 0.096 (S = 50) = 4.1 × SESOI;
+  P2, P3 MDE 0.113 / 0.113 = 5.3 × SESOI. The released-model-free pair alone
+  gives 0.070 (P1) and 0.094 (P2, P3), still > 2 × SESOI.
+
+By the pre-agreed rule (Section 6a, "Pre-agreed consequences"), P1–P3 are
+**analytically underpowered** (MDE > 2 × SESOI). The empirical recovery rate (6b)
+is not yet known. The options in the preregistration — (a) animal-level k-fold
+cross-validation (k × the compute), (b) accept and report as underpowered — are
+put to the user before any real fit; nothing is changed here.

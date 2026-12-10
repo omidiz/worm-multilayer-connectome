@@ -1,0 +1,111 @@
+{
+  "run_id": "20261210T195032Z_sesoi_power_seed0_f7824d3",
+  "status": "ok",
+  "exit_code": 0,
+  "command": "python scripts/phase2/sesoi_power.py --seed 0",
+  "script": "scripts/phase2/sesoi_power.py",
+  "script_args": [
+    "--seed",
+    "0"
+  ],
+  "started_utc": "2026-12-10T19:50:32+00:00",
+  "finished_utc": "2026-12-10T20:07:06+00:00",
+  "wall_seconds": 993.723,
+  "time_budget_h": null,
+  "parallelism": "1 process x 4 BLAS threads (4 cores); parallel_map uses 4 workers",
+  "blas_threads": 4,
+  "mpi_ranks": null,
+  "git": {
+    "commit": "f7824d3fe87cd0c9699f130183214d9f961d6cc4",
+    "branch": "claude/project-status-review-qmn6y0",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "hardware": {
+    "available_cpus": 4,
+    "os_cpu_count": 4,
+    "cgroup_cpu_limit": null,
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "mem_total_gb": 15.71,
+    "gpus": [],
+    "blas": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 4,
+        "version": "0.3.31.188.0",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ],
+    "thread_env": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "BLIS_NUM_THREADS": null,
+      "VECLIB_MAXIMUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null
+    },
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+    "kaggle": false
+  },
+  "python_env": {
+    "executable": "/home/user/worm-multilayer-connectome/.venv/bin/python",
+    "prefix": "/home/user/worm-multilayer-connectome/.venv",
+    "base_prefix": "/usr/local",
+    "in_venv": true,
+    "version": "3.13.18",
+    "sitecustomize": {
+      "found": "/usr/local/lib/python3.13/sitecustomize.py",
+      "status": "ran: /usr/local/lib/python3.13/sitecustomize.py"
+    },
+    "import_path_env": {
+      "PYTHONPATH": null,
+      "PYTHONHOME": null,
+      "PYTHONSTARTUP": null
+    }
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.2",
+    "networkx": "3.6.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "h5py": "3.16.0",
+    "openpyxl": "3.1.5",
+    "requests": "2.34.2",
+    "tqdm": "4.70.1",
+    "pyyaml": "6.0.4",
+    "pytest": "9.2.0",
+    "threadpoolctl": "3.8.0",
+    "torch": "2.15.0+cpu",
+    "mpi4py": null
+  },
+  "outputs": [
+    {
+      "path": "log.txt",
+      "bytes": 4039,
+      "sha256": "2dc997e38a5adaf98703ad82b26134d87679556dcb7d007db4b438462191d43e",
+      "committed": true
+    },
+    {
+      "path": "per_split.json",
+      "bytes": 81611,
+      "sha256": "2cf16f814997f23a30c6b8d2ba41ac3480466152d9c283bd6fd393ab943110b3",
+      "committed": true
+    },
+    {
+      "path": "power.json",
+      "bytes": 3935,
+      "sha256": "03b7f5f6bb3f09f5f3205501bab1acca9a6439e989a29b6004b7a36334365b1c",
+      "committed": true
+    },
+    {
+      "path": "sesoi.json",
+      "bytes": 736,
+      "sha256": "ed150d50cb833f0b7a6c81b63edf24cace173eecdeda05ee4c4dc5d739c5f994",
+      "committed": true
+    }
+  ]
+}

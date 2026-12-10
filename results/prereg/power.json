@@ -1,0 +1,114 @@
+{
+ "definition": "Section 6a; pairs of predictors and pooling as in scripts/phase2/sesoi_power.py (D4, D7)",
+ "z_sum": 3.083023961177861,
+ "alpha_one_sided_worst_holm": 0.0125,
+ "power": 0.8,
+ "n_splits": 100,
+ "n_boot_per_split": 1000,
+ "n_perm": 20,
+ "seed": 0,
+ "n_training_animals": 80,
+ "n_pseudo_test": 30,
+ "tests": {
+  "P1": {
+   "subset": "ALL",
+   "SESOI": 0.023250571750361562,
+   "r_rep_train": 0.23250571750361562,
+   "sd_boot_pre": 0.030937569369485298,
+   "sd_boot_alt": 0.022252534247015718,
+   "sd_shuf_pre": 0.01874877878821106,
+   "sd_shuf_alt": 0.01829185648799668,
+   "mean_r_predictor_i": 0.29478343055942563,
+   "mean_r_released_model": 0.19705281508520994,
+   "mean_r_half_predictor": 0.21801509095249633,
+   "pairs_used_mean": 2816.46,
+   "S20": {
+    "MDE_preregistered_pair": 0.0962530268723481,
+    "MDE_released_model_free_pair": 0.06975438842778423,
+    "MDE_used": 0.0962530268723481,
+    "MDE_over_SESOI": 4.139813330433532,
+    "MDE_over_r_rep_train": 0.4139813330433532,
+    "analytic_classification": "underpowered (MDE > 2 SESOI)"
+   },
+   "S50": {
+    "MDE_preregistered_pair": 0.09573092397894474,
+    "MDE_released_model_free_pair": 0.06906710811497808,
+    "MDE_used": 0.09573092397894474,
+    "MDE_over_SESOI": 4.117357844219726,
+    "MDE_over_r_rep_train": 0.41173578442197256,
+    "analytic_classification": "underpowered (MDE > 2 SESOI)"
+   }
+  },
+  "P2": {
+   "subset": "NOWIRE",
+   "SESOI": 0.021439929973506935,
+   "r_rep_train": 0.21439929973506933,
+   "sd_boot_pre": 0.03635260247023907,
+   "sd_boot_alt": 0.030099354296891253,
+   "sd_shuf_pre": 0.024397952056057184,
+   "sd_shuf_alt": 0.025600386411690212,
+   "mean_r_predictor_i": 0.27680147179478043,
+   "mean_r_released_model": 0.030814482518290193,
+   "mean_r_half_predictor": 0.20103649661195275,
+   "pairs_used_mean": 1616.11,
+   "S20": {
+    "MDE_preregistered_pair": 0.1133310009109043,
+    "MDE_released_model_free_pair": 0.09446035845124753,
+    "MDE_used": 0.1133310009109043,
+    "MDE_over_SESOI": 5.285978128237642,
+    "MDE_over_r_rep_train": 0.5285978128237642,
+    "analytic_classification": "underpowered (MDE > 2 SESOI)"
+   },
+   "S50": {
+    "MDE_preregistered_pair": 0.11257964604615842,
+    "MDE_released_model_free_pair": 0.09346591384428225,
+    "MDE_used": 0.11257964604615842,
+    "MDE_over_SESOI": 5.250933477174214,
+    "MDE_over_r_rep_train": 0.5250933477174214,
+    "analytic_classification": "underpowered (MDE > 2 SESOI)"
+   }
+  },
+  "P3": {
+   "subset": "NOWIRE",
+   "SESOI": 0.021439929973506935,
+   "r_rep_train": 0.21439929973506933,
+   "sd_boot_pre": 0.03635260247023907,
+   "sd_boot_alt": 0.030099354296891253,
+   "sd_shuf_pre": 0.024397952056057184,
+   "sd_shuf_alt": 0.025600386411690212,
+   "mean_r_predictor_i": 0.27680147179478043,
+   "mean_r_released_model": 0.030814482518290193,
+   "mean_r_half_predictor": 0.20103649661195275,
+   "pairs_used_mean": 1616.11,
+   "S20": {
+    "MDE_preregistered_pair": 0.1133310009109043,
+    "MDE_released_model_free_pair": 0.09446035845124753,
+    "MDE_used": 0.1133310009109043,
+    "MDE_over_SESOI": 5.285978128237642,
+    "MDE_over_r_rep_train": 0.5285978128237642,
+    "analytic_classification": "underpowered (MDE > 2 SESOI)"
+   },
+   "S50": {
+    "MDE_preregistered_pair": 0.11257964604615842,
+    "MDE_released_model_free_pair": 0.09346591384428225,
+    "MDE_used": 0.11257964604615842,
+    "MDE_over_SESOI": 5.250933477174214,
+    "MDE_over_r_rep_train": 0.5250933477174214,
+    "analytic_classification": "underpowered (MDE > 2 SESOI)"
+   }
+  }
+ },
+ "P4": "no analytic MDE (needs unc-31 responses); power from the simulated controls (6b)",
+ "exploratory_subsets": {
+  "NODIRECT": {
+   "r_rep_train": 0.21030562970644837,
+   "sd_boot_alt": 0.023935119620612177,
+   "sd_shuf_alt": 0.020012748043202595
+  },
+  "NOWIRE3": {
+   "r_rep_train": 0.21367397247542105,
+   "sd_boot_alt": 0.036057159483125156,
+   "sd_shuf_alt": 0.029555488163801158
+  }
+ }
+}

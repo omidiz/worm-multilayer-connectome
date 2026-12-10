@@ -17,7 +17,9 @@ iterations):
    animals are extrapolated by total time points (the E-step is linear in T).
    80 animals are not run: Creamer's ``em_step`` keeps one 6930 x 6930 input
    moment per animal in memory (80 x 0.38 GB), more than a Kaggle session has.
-3. ``fast_cpu`` / ``fast_gpu``: our E-step (+ Creamer's M-step) on all 80
+3. ``original_single``: the same 8 animals and iterations with the unmodified
+   ``em_step`` in one process using all BLAS threads (no MPI), extrapolated the same way.
+4. ``fast_cpu`` / ``fast_gpu``: our E-step (+ Creamer's M-step) on all 80
    training animals, ``--iters`` iterations. The first iteration also builds the
    input-moment cache and is reported separately.
 
@@ -185,6 +187,20 @@ def stage_original(data, iters, tmp: Path):
             "iter_seconds_80_extrapolated": steady * sum_all / sum_sub}
 
 
+def stage_original_single(data, iters):
+    """Unmodified Creamer em_step in ONE process (all BLAS threads) on the same 8 animals, extrapolated."""
+    lengths = [e.shape[0] for e in data["emissions"]]
+    idx = spread_subset(lengths, N_ORIG_ANIMALS)
+    res = run_em(initial_model(data["cell_ids"]), [data["emissions"][i] for i in idx],
+                 [data["inputs"][i] for i in idx], iters,
+                 on_iter=lambda it, s: print(f"[original single process] iteration {it + 1}: {s:.1f} s", flush=True))
+    sum_sub, sum_all = int(sum(lengths[i] for i in idx)), int(sum(lengths))
+    steady = float(np.mean(res["times"][1:])) if iters > 1 else float(res["times"][0])
+    return {"animals": [data["names"][i] for i in idx], "T_subset": sum_sub, "T_all": sum_all,
+            "blas_threads": compute.available_cpus(), "iter_seconds_subset": res["times"], "lls": res["lls"],
+            "iter_seconds_80_extrapolated": steady * sum_all / sum_sub}
+
+
 def worker_original(pin: str, pout: str, iters: int) -> int:
     cm = creamer.creamer_modules()
     import inference_utilities as iu  # noqa: E402  (Creamer's, unmodified)
@@ -259,7 +275,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--iters", type=int, default=2, help="timed EM iterations per implementation")
-    ap.add_argument("--stages", default="equivalence,original,fast_cpu,fast_gpu")
+    ap.add_argument("--stages", default="equivalence,original,original_single,fast_cpu,fast_gpu")
     args = ap.parse_args()
     set_seed(args.seed)  # nothing here is random; recorded for the run record
     stages = args.stages.split(",")
@@ -293,6 +309,8 @@ def main() -> int:
     if "original" in stages and "original" not in state:
         with tempfile.TemporaryDirectory() as td:
             done("original", stage_original(data, args.iters, Path(td)))
+    if "original_single" in stages and "original_single" not in state:
+        done("original_single", stage_original_single(data, args.iters))
     for name, dev in (("fast_cpu", "cpu"), ("fast_gpu", "cuda")):
         if name in stages and name not in state:
             if dev not in devices:
@@ -305,6 +323,8 @@ def main() -> int:
     timings = {}
     if "iter_seconds_80_extrapolated" in state.get("original", {}):
         timings["original_mpi4"] = state["original"]["iter_seconds_80_extrapolated"]
+    if "iter_seconds_80_extrapolated" in state.get("original_single", {}):
+        timings["original_single_process"] = state["original_single"]["iter_seconds_80_extrapolated"]
     for name in ("fast_cpu", "fast_gpu"):
         if "iter_seconds_steady" in state.get(name, {}):
             timings[name] = state[name]["iter_seconds_steady"]

@@ -222,3 +222,21 @@ densities were most likely computed on a later network version for which no
 monoamine file is published. The preregistered layer is the published
 `08062023` monoamine file (Section 4), which our per-couple matrices reproduce
 exactly; the paper's 0.0236 is reported as unexplained and is not used.
+
+## D6 — 2026-12-10T19:45Z — Clarification: mid-range and long-range peptide layers are identical on the model's neuron set
+
+**Data seen:** static layers and the model's neuron set (from the 80 training
+animals). No activity data were used for this.
+
+**Finding** (`results/runs/20261210T194440Z_build_layers_seed0_24e2dda/layers.json`):
+restricted to the 155 model neurons, Ripoll-Sánchez's mid-range mask allows every
+pair, so the mid-range peptide layer equals the long-range layer (88 gains,
+12,073 entries after removing wired pairs). The short-range layer differs (86
+gains, 8,705 entries).
+
+**Consequence:** M2m and M2l (secondary models) are the same model, and with the
+same seeds and the same shuffle stream (layer key "peptide") M2m-shuf and
+M2l-shuf are the same draws. Each is fitted once and its result is reported under
+both names, stating that they coincide on this neuron set. No preregistered test
+or decision rule changes; the secondary BH family keeps both entries (identical
+p-values).

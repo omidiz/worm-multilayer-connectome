@@ -387,3 +387,23 @@ Format: date — decision — reason — alternatives considered.
   this environment; the author-manuscript supplement (Europe PMC) holds Table S1
   (PDF) and Data S1 (trees, sequences) only. Nothing preregistered depends on it
   (the couples are Ripoll-Sánchez's 92, derived from Beets 2023).
+- **2026-12-10 — Shuffle random streams: preregistered seed plus a fixed layer
+  key.** Draw *s* of a null layer uses
+  `SeedSequence(1000 + s, spawn_key=(key,))` with key 1 = peptide (all ranges),
+  2 = monoamine (Pereira), 3 = monoamine (Wang, M3w), 4 = signs
+  (`src/network/shuffles.py`). *Reason:* with the plain seed 1000 + s, the
+  shuffled peptide and monoamine layers combined in M3-shufW would share one
+  permutation stream (identical first permutations of the same neuron set).
+  Rejected draws continue the same stream, so every accepted draw is a
+  deterministic function of (s, key).
+- **2026-12-10 — Shuffle acceptance (S = 50 draws per null layer,
+  run `20261210T194440Z_build_layers_seed0_24e2dda`).** Peptide layers: every
+  first permutation is accepted (density ratio 0.96–1.04). Monoamine layers:
+  acceptance 0.052 (Pereira) and 0.036 (Wang), at most 74 and 185 attempts; the
+  accepted draws have 0.6–5% **more** entries than the real layer (permuted
+  senders overlap wired pairs less often than the real senders), within the
+  preregistered ±5%. No couple is empty in any draw. In/out-degree correlation
+  with the real layer: short-range peptides 0.21 / 0.56, other layers ≈ 0.
+- **2026-12-10 — Real layer arrays are not committed.** `layers_real.npz` stays
+  in the run's `large/` folder; every script rebuilds the layers
+  deterministically from the downloaded data (`src/data/celegans/layers.py`).

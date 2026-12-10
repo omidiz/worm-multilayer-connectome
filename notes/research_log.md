@@ -655,3 +655,97 @@ job → push) works; Phase 1 engineering is closed.
 - Phase 2: verified URLs and SHA-256 in `src/data/celegans/sources.py`; loaders
   with the test-set lock (`results/prereg/unlock.json`); downloads through
   `kaggle/jobs.toml`; SESOI and analytic power from training animals only.
+
+---
+
+## Phase 2 — Data acquisition, loaders, layers, subsets, SESOI and power; job (a) prepared (2026-12-09 to 2026-12-10)
+
+**Preregistration reference.** `prereg-v1` is a **lightweight** git tag pointing to
+commit `76a2364e7053e1356417f1ce89875eab8732dac9`; the file is never edited.
+Deviations and clarifications: `notes/deviations.md` (D1–D9); engineering
+choices: `notes/decisions.md`. No WT test response and no *unc-31* data were read
+(the *unc-31* archive is downloaded and checksummed only; test animals are locked
+in code, `src/data/celegans/lock.py`). No model of ours has been fitted.
+
+**Done (commands; all with `python scripts/run_job.py -- …`, code commit in the run id)**
+- Step 2, downloads with checksums: `scripts/download_data.py --seed 0`
+  (run `20261209T193128Z_download_data_seed0_27354fe`); sources and SHA-256 in
+  `src/data/celegans/sources.py`; dataset table in `data/README.md`.
+- Released-model check: `scripts/phase2/check_released_models.py --seed 0`
+  (run `20261209T194333Z_check_released_models_seed0_35639bf`) → D4.
+- Step 3, data checks: `scripts/phase2/data_checks.py --seed 0`
+  (run `20261210T194055Z_data_checks_seed0_356c0ea`) → D5.
+- Step 4, layers and shuffles (S = 50 draws per null):
+  `scripts/phase2/build_layers.py --seed 0`
+  (run `20261210T194440Z_build_layers_seed0_24e2dda`) → D6.
+- Step 5, subsets: `scripts/phase2/subsets.py --seed 0`
+  (run `20261210T195021Z_subsets_seed0_f7824d3`) → D8;
+  SESOI and analytic power: `scripts/phase2/sesoi_power.py --seed 0`
+  (run `20261210T195032Z_sesoi_power_seed0_f7824d3`) → D7, D9.
+- Job (a) prepared: `src/models/lgssm_fast.py`, `tests/test_lgssm_fast.py`,
+  `scripts/phase2/bench_estep.py`, `kaggle/jobs.toml`; local recorded run
+  `20261210T202832Z_bench_estep_seed0_4c1fcce`
+  (`scripts/phase2/bench_estep.py --seed 0 --iters 2 --stages equivalence,original,original_single,fast_cpu`) (stages equivalence, original_single, fast_cpu; no GPU, no mpiexec here).
+- Unit tests: 38 passed (`pytest -q`).
+
+**Results**
+- *Recordings:* Randi WT export 113 recordings, Creamer's copy 110 (the paper:
+  113 WT animals). Only in the export: pumpprobe_20210830_161543,
+  pumpprobe_20210917_132736, pumpprobe_20211008_115929. Creamer's
+  `create_data_set.py` has no exclusion list (it takes every recording in its
+  source folder), so the three were absent from his source folder; the reason is
+  not documented. We use Creamer's 110 (same data and split as the baseline).
+  *unc-31*: 18 animals (paper; D3).
+- *Neuron set:* 155 neurons from the 80 training animals (released models: 154;
+  D4). Coverage: connectome edge 125, EleganSign 155, peptide gene 151, peptide
+  receptor 151, monoamine release 12 (Pereira) / 17 (Wang), monoamine receptor
+  145, CeNGEN 155.
+- *Layers (model set):* mask 2,173 entries incl. diagonal (chemical 1,602,
+  directed gap 632); 418 sign-constrained chemical edges (284 +, 134 −).
+  Peptide short 86 gains / 8,705 entries (density 0.365); mid = long 88 / 12,073
+  (0.506) (D6); monoamine 14 / 787 (0.033); Wang reading 14 / 1,208 (0.051).
+  Free parameters: M0/M1 9,458; M2s 9,544; M2m/M2l 9,546; M3 9,558; MA1 9,472;
+  M3w 9,558. Shuffle acceptance (±5% density): peptides 1.0, monoamine 0.052,
+  Wang 0.036.
+- *Published networks rebuilt exactly:* peptide per-couple sums = aggregates;
+  monoamine aggregate exact with AIM/RIH/VC4/VC5 excluded from serotonin release
+  (D5). Monoamine density: file 0.0315 (2,866 / 302·301) vs paper 0.0236
+  (≈ 2,145 edges): unexplained; no monoamine subset gives 0.0236; the paper's
+  peptide densities match the authors' later 01022024 files (D5).
+- *EleganSign:* 4 pairs differ between S1 and S5 (ADFR→AIYR, ALNR→ADER,
+  IL2L→ADEL, IL2R→ADER: S1 "+", S5 "complex"/"no pred"); S1 kept (decisions.md).
+- *Subsets (frozen, `results/prereg/subsets.json`, SHA-256 35356851…):* ALL 9,987
+  pairs, NOWIRE 5,603 (exploratory NODIRECT 9,092, NOWIRE3 3,639); events per
+  ALL pair median 3 (17.5% single-event pairs).
+- *SESOI (`results/prereg/sesoi.json`, SHA-256 ed150d50…):* r_rep_train ALL 0.2325,
+  NOWIRE 0.2144 → SESOI P1 0.0233, P2 = P3 0.0214, P4 0.10.
+- *Analytic power (`results/prereg/power.json`, SHA-256 03b7f5f6…):* MDE P1 0.096,
+  P2/P3 0.113 (S = 20 and 50 almost equal: SD_boot dominates) = 4.1× and 5.3×
+  SESOI; analytic power at the SESOI 0.07 (P1) and 0.05 (P2, P3). **P1–P3 are
+  analytically underpowered** (pre-agreed rule: options (a) k-fold CV or (b)
+  accept, to the user before any fit). P4: no analytic MDE (needs *unc-31*).
+- *Job (a):* no steady-state filter (missing-value pattern changes at almost every
+  step; decisions.md). Exact batched E-step passes the equivalence rule on real
+  data (largest relative LL difference ~1e-15, parameters ≤ ~6e-12).
+  Timing in this development container (4 cores, 15 GB; not Kaggle): seconds per
+  EM iteration on the 80 training animals — unmodified Creamer `em_step`, one
+  process, 4 BLAS threads, 1,606 s (measured on 8 animals, 2 iterations,
+  extrapolated by time points); our batched E-step on CPU 318 s (second
+  iteration; first 352 s including the input-moment cache), 5.0× faster, peak RSS
+  6.4 GB. MPI-4 original and GPU not measured here (no mpiexec, no GPU).
+  Preregistered plan (Section 8) in EM iterations: M0 200; real + null fits
+  (7 + 8·S)·K; simulations R_total·(3 + 20)·K. At K = 200 with the measured CPU
+  speed: M0 18 h; S = 20 fits 2,952 h; S = 50 7,195 h; R = 20+20 16,264 h;
+  R = 50+50 40,659 h (K = 50: one quarter of the fit and simulation hours).
+
+**Open questions (need the user before any fit)**
+1. Power: P1–P3 analytically underpowered → (a) k-fold CV or (b) accept.
+2. Compute: the preregistered plan (Section 8) is far beyond a Kaggle budget even
+   with the fast E-step; by the preregistered rule, work stops before changing
+   S, K, R, the model list or the design.
+3. Job (a) on Kaggle (GPU P100) to replace the GPU estimate and time the
+   original code with MPI.
+
+**Next step:** user merges this branch to `main` and runs the fixed Kaggle
+notebook once with accelerator **GPU P100** (job (a) in `kaggle/jobs.toml`); then
+decisions on power and compute.

@@ -461,3 +461,11 @@ Format: date — decision — reason — alternatives considered.
   difference 1.3e-15; largest scaled parameter difference 5.7e-12 (input
   weights), A 1.3e-13, Q 1.6e-13, R 2.2e-13, offsets / initial means /
   initial covariances ≤ 5.5e-15 — far inside the stated tolerances (1e-8, 1e-6).
+- **2026-12-10 — Job (a): local recorded benchmark (CPU only).** Run
+  `20261210T202832Z_bench_estep_seed0_4c1fcce` in this development container
+  (4 cores): equivalence passed (as in the pre-check); unmodified `em_step` in one
+  process 1,606 s per EM iteration on 80 animals (extrapolated from 8); batched
+  E-step on CPU 318 s (5.0×). The Kaggle job adds the 4-rank MPI timing of the
+  original code and the GPU timing. The first attempt of the 80-animal CPU run
+  ran out of memory because returned arrays were NumPy views of a batch's whole
+  covariance storage; fixed (copies, tested) before this run.

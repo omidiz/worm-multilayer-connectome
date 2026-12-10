@@ -1,0 +1,780 @@
+{
+ "tolerances": {
+  "ll_rtol": 1e-08,
+  "param_rtol": 1e-06
+ },
+ "stages": {
+  "equivalence": {
+   "animals": [
+    "pumpprobe_20221010_173036",
+    "pumpprobe_20230215_150553",
+    "pumpprobe_20230228_151210"
+   ],
+   "T": [
+    709,
+    1677,
+    2934
+   ],
+   "iters": 3,
+   "original_seconds": 109.80719004600041,
+   "devices": {
+    "cpu": {
+     "ll_ref": [
+      -5763156.038074855,
+      -5684503.687281742,
+      -5617670.272942885
+     ],
+     "ll_got": [
+      -5763156.038074862,
+      -5684503.687281745,
+      -5617670.2729428895
+     ],
+     "ll_max_rel_diff": 1.292795223259762e-15,
+     "dynamics_weights_max_scaled_diff": 5.192085680217046e-14,
+     "dynamics_input_weights_max_scaled_diff": 4.249822715962637e-12,
+     "dynamics_cov_max_scaled_diff": 1.6142642778049776e-13,
+     "emissions_cov_max_scaled_diff": 2.2464420885418595e-13,
+     "offsets_max_scaled_diff": 1.4231671396913725e-14,
+     "init_means_max_scaled_diff": 4.282801202276926e-15,
+     "init_covs_max_scaled_diff": 2.886579864025407e-15,
+     "pass": true
+    }
+   }
+  },
+  "original": {
+   "skipped": "mpiexec not found (set install_mpi = true in kaggle/jobs.toml)"
+  },
+  "original_single": {
+   "animals": [
+    "pumpprobe_20211022_140822",
+    "pumpprobe_20220331_142924",
+    "pumpprobe_20221010_173036",
+    "pumpprobe_20230215_150553",
+    "pumpprobe_20230228_151210",
+    "pumpprobe_20230302_151318",
+    "pumpprobe_20230314_164209",
+    "pumpprobe_20230319_091815"
+   ],
+   "T_subset": 25245,
+   "T_all": 248903,
+   "blas_threads": 4,
+   "iter_seconds_subset": [
+    161.1799522289998,
+    162.93308100800004
+   ],
+   "lls": [
+    -28132651.54096605,
+    -27890953.31581165
+   ],
+   "iter_seconds_80_extrapolated": 1606.4382120076941
+  },
+  "fast_cpu": {
+   "device": "cpu",
+   "torch": "2.15.0+cpu",
+   "iter_seconds": [
+    351.78179464499954,
+    318.15516128999934
+   ],
+   "lls": [
+    -284799272.7705852,
+    -283070706.0933113
+   ],
+   "first_iter_includes_cache_build": true,
+   "iter_seconds_steady": 318.15516128999934,
+   "peak_rss_gb_process": 6.220268
+  }
+ },
+ "seconds_per_em_iteration_80_animals": {
+  "original_single_process": 1606.4382120076941,
+  "fast_cpu": 318.15516128999934
+ },
+ "used_for_estimates": "fast_cpu",
+ "estimates": {
+  "original_single_process": [
+   {
+    "K": 25,
+    "S": 20,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 175,
+     "null": 4000,
+     "simulations": 23000,
+     "total": 27375
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 78.09074641704069,
+     "null": 1784.9313466752158,
+     "simulations": 10263.355243382492,
+     "total": 12215.623903808506
+    },
+    "sessions_12h": 1063
+   },
+   {
+    "K": 25,
+    "S": 20,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 175,
+     "null": 4000,
+     "simulations": 57500,
+     "total": 61875
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 78.09074641704069,
+     "null": 1784.9313466752158,
+     "simulations": 25658.388108456227,
+     "total": 27610.65676888224
+    },
+    "sessions_12h": 2401
+   },
+   {
+    "K": 25,
+    "S": 50,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 175,
+     "null": 10000,
+     "simulations": 23000,
+     "total": 33375
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 78.09074641704069,
+     "null": 4462.328366688039,
+     "simulations": 10263.355243382492,
+     "total": 14893.02092382133
+    },
+    "sessions_12h": 1296
+   },
+   {
+    "K": 25,
+    "S": 50,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 175,
+     "null": 10000,
+     "simulations": 57500,
+     "total": 67875
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 78.09074641704069,
+     "null": 4462.328366688039,
+     "simulations": 25658.388108456227,
+     "total": 30288.053788895064
+    },
+    "sessions_12h": 2634
+   },
+   {
+    "K": 50,
+    "S": 20,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 350,
+     "null": 8000,
+     "simulations": 46000,
+     "total": 54550
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 156.18149283408138,
+     "null": 3569.8626933504315,
+     "simulations": 20526.710486764983,
+     "total": 24342.001240283254
+    },
+    "sessions_12h": 2117
+   },
+   {
+    "K": 50,
+    "S": 20,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 350,
+     "null": 8000,
+     "simulations": 115000,
+     "total": 123550
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 156.18149283408138,
+     "null": 3569.8626933504315,
+     "simulations": 51316.776216912454,
+     "total": 55132.06697043073
+    },
+    "sessions_12h": 4795
+   },
+   {
+    "K": 50,
+    "S": 50,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 350,
+     "null": 20000,
+     "simulations": 46000,
+     "total": 66550
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 156.18149283408138,
+     "null": 8924.656733376078,
+     "simulations": 20526.710486764983,
+     "total": 29696.795280308903
+    },
+    "sessions_12h": 2583
+   },
+   {
+    "K": 50,
+    "S": 50,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 350,
+     "null": 20000,
+     "simulations": 115000,
+     "total": 135550
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 156.18149283408138,
+     "null": 8924.656733376078,
+     "simulations": 51316.776216912454,
+     "total": 60486.86101045638
+    },
+    "sessions_12h": 5260
+   },
+   {
+    "K": 100,
+    "S": 20,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 700,
+     "null": 16000,
+     "simulations": 92000,
+     "total": 108900
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 312.36298566816276,
+     "null": 7139.725386700863,
+     "simulations": 41053.42097352997,
+     "total": 48594.755913232744
+    },
+    "sessions_12h": 4226
+   },
+   {
+    "K": 100,
+    "S": 20,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 700,
+     "null": 16000,
+     "simulations": 230000,
+     "total": 246900
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 312.36298566816276,
+     "null": 7139.725386700863,
+     "simulations": 102633.55243382491,
+     "total": 110174.88737352769
+    },
+    "sessions_12h": 9581
+   },
+   {
+    "K": 100,
+    "S": 50,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 700,
+     "null": 40000,
+     "simulations": 92000,
+     "total": 132900
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 312.36298566816276,
+     "null": 17849.313466752155,
+     "simulations": 41053.42097352997,
+     "total": 59304.34399328404
+    },
+    "sessions_12h": 5157
+   },
+   {
+    "K": 100,
+    "S": 50,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 700,
+     "null": 40000,
+     "simulations": 230000,
+     "total": 270900
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 312.36298566816276,
+     "null": 17849.313466752155,
+     "simulations": 102633.55243382491,
+     "total": 120884.47545357898
+    },
+    "sessions_12h": 10512
+   },
+   {
+    "K": 200,
+    "S": 20,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 1400,
+     "null": 32000,
+     "simulations": 184000,
+     "total": 217600
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 624.7259713363255,
+     "null": 14279.450773401726,
+     "simulations": 82106.84194705993,
+     "total": 97100.26525913175
+    },
+    "sessions_12h": 8444
+   },
+   {
+    "K": 200,
+    "S": 20,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 1400,
+     "null": 32000,
+     "simulations": 460000,
+     "total": 493600
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 624.7259713363255,
+     "null": 14279.450773401726,
+     "simulations": 205267.10486764982,
+     "total": 220260.5281797216
+    },
+    "sessions_12h": 19154
+   },
+   {
+    "K": 200,
+    "S": 50,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 1400,
+     "null": 80000,
+     "simulations": 184000,
+     "total": 265600
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 624.7259713363255,
+     "null": 35698.62693350431,
+     "simulations": 82106.84194705993,
+     "total": 118519.44141923432
+    },
+    "sessions_12h": 10307
+   },
+   {
+    "K": 200,
+    "S": 50,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 1400,
+     "null": 80000,
+     "simulations": 460000,
+     "total": 541600
+    },
+    "hours": {
+     "M0": 89.2465673337608,
+     "real": 624.7259713363255,
+     "null": 35698.62693350431,
+     "simulations": 205267.10486764982,
+     "total": 241679.7043398242
+    },
+    "sessions_12h": 21016
+   }
+  ],
+  "fast_cpu": [
+   {
+    "K": 25,
+    "S": 20,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 175,
+     "null": 4000,
+     "simulations": 23000,
+     "total": 27375
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 15.465875896041634,
+     "null": 353.5057347666659,
+     "simulations": 2032.6579749083292,
+     "total": 2419.30487230937
+    },
+    "sessions_12h": 211
+   },
+   {
+    "K": 25,
+    "S": 20,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 175,
+     "null": 4000,
+     "simulations": 57500,
+     "total": 61875
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 15.465875896041634,
+     "null": 353.5057347666659,
+     "simulations": 5081.644937270823,
+     "total": 5468.291834671863
+    },
+    "sessions_12h": 476
+   },
+   {
+    "K": 25,
+    "S": 50,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 175,
+     "null": 10000,
+     "simulations": 23000,
+     "total": 33375
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 15.465875896041634,
+     "null": 883.7643369166649,
+     "simulations": 2032.6579749083292,
+     "total": 2949.5634744593685
+    },
+    "sessions_12h": 257
+   },
+   {
+    "K": 25,
+    "S": 50,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 175,
+     "null": 10000,
+     "simulations": 57500,
+     "total": 67875
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 15.465875896041634,
+     "null": 883.7643369166649,
+     "simulations": 5081.644937270823,
+     "total": 5998.550436821863
+    },
+    "sessions_12h": 522
+   },
+   {
+    "K": 50,
+    "S": 20,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 350,
+     "null": 8000,
+     "simulations": 46000,
+     "total": 54550
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 30.93175179208327,
+     "null": 707.0114695333318,
+     "simulations": 4065.3159498166583,
+     "total": 4820.934457880407
+    },
+    "sessions_12h": 420
+   },
+   {
+    "K": 50,
+    "S": 20,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 350,
+     "null": 8000,
+     "simulations": 115000,
+     "total": 123550
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 30.93175179208327,
+     "null": 707.0114695333318,
+     "simulations": 10163.289874541646,
+     "total": 10918.908382605396
+    },
+    "sessions_12h": 950
+   },
+   {
+    "K": 50,
+    "S": 50,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 350,
+     "null": 20000,
+     "simulations": 46000,
+     "total": 66550
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 30.93175179208327,
+     "null": 1767.5286738333298,
+     "simulations": 4065.3159498166583,
+     "total": 5881.451662180404
+    },
+    "sessions_12h": 512
+   },
+   {
+    "K": 50,
+    "S": 50,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 350,
+     "null": 20000,
+     "simulations": 115000,
+     "total": 135550
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 30.93175179208327,
+     "null": 1767.5286738333298,
+     "simulations": 10163.289874541646,
+     "total": 11979.425586905392
+    },
+    "sessions_12h": 1042
+   },
+   {
+    "K": 100,
+    "S": 20,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 700,
+     "null": 16000,
+     "simulations": 92000,
+     "total": 108900
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 61.86350358416654,
+     "null": 1414.0229390666636,
+     "simulations": 8130.631899633317,
+     "total": 9624.19362902248
+    },
+    "sessions_12h": 837
+   },
+   {
+    "K": 100,
+    "S": 20,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 700,
+     "null": 16000,
+     "simulations": 230000,
+     "total": 246900
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 61.86350358416654,
+     "null": 1414.0229390666636,
+     "simulations": 20326.579749083292,
+     "total": 21820.141478472455
+    },
+    "sessions_12h": 1898
+   },
+   {
+    "K": 100,
+    "S": 50,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 700,
+     "null": 40000,
+     "simulations": 92000,
+     "total": 132900
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 61.86350358416654,
+     "null": 3535.0573476666596,
+     "simulations": 8130.631899633317,
+     "total": 11745.228037622475
+    },
+    "sessions_12h": 1022
+   },
+   {
+    "K": 100,
+    "S": 50,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 700,
+     "null": 40000,
+     "simulations": 230000,
+     "total": 270900
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 61.86350358416654,
+     "null": 3535.0573476666596,
+     "simulations": 20326.579749083292,
+     "total": 23941.17588707245
+    },
+    "sessions_12h": 2082
+   },
+   {
+    "K": 200,
+    "S": 20,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 1400,
+     "null": 32000,
+     "simulations": 184000,
+     "total": 217600
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 123.72700716833307,
+     "null": 2828.0458781333273,
+     "simulations": 16261.263799266633,
+     "total": 19230.711971306628
+    },
+    "sessions_12h": 1673
+   },
+   {
+    "K": 200,
+    "S": 20,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 1400,
+     "null": 32000,
+     "simulations": 460000,
+     "total": 493600
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 123.72700716833307,
+     "null": 2828.0458781333273,
+     "simulations": 40653.159498166584,
+     "total": 43622.60767020658
+    },
+    "sessions_12h": 3794
+   },
+   {
+    "K": 200,
+    "S": 50,
+    "R_total": 40,
+    "iterations": {
+     "M0": 200,
+     "real": 1400,
+     "null": 80000,
+     "simulations": 184000,
+     "total": 265600
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 123.72700716833307,
+     "null": 7070.114695333319,
+     "simulations": 16261.263799266633,
+     "total": 23472.780788506618
+    },
+    "sessions_12h": 2042
+   },
+   {
+    "K": 200,
+    "S": 50,
+    "R_total": 100,
+    "iterations": {
+     "M0": 200,
+     "real": 1400,
+     "null": 80000,
+     "simulations": 460000,
+     "total": 541600
+    },
+    "hours": {
+     "M0": 17.6752867383333,
+     "real": 123.72700716833307,
+     "null": 7070.114695333319,
+     "simulations": 40653.159498166584,
+     "total": 47864.67648740657
+    },
+    "sessions_12h": 4163
+   }
+  ]
+ },
+ "hardware": {
+  "available_cpus": 4,
+  "os_cpu_count": 4,
+  "cgroup_cpu_limit": null,
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "mem_total_gb": 15.71,
+  "gpus": [],
+  "blas": [
+   {
+    "internal_api": "openblas",
+    "num_threads": 4,
+    "version": "0.3.31.188.0",
+    "threading_layer": "pthreads",
+    "architecture": "SkylakeX"
+   },
+   {
+    "internal_api": "openblas",
+    "num_threads": 4,
+    "version": "0.3.30",
+    "threading_layer": "pthreads",
+    "architecture": "SkylakeX"
+   },
+   {
+    "internal_api": "openmp",
+    "num_threads": 4,
+    "version": null,
+    "threading_layer": null,
+    "architecture": null
+   }
+  ],
+  "thread_env": {
+   "OMP_NUM_THREADS": "4",
+   "OPENBLAS_NUM_THREADS": "4",
+   "MKL_NUM_THREADS": "4",
+   "BLIS_NUM_THREADS": "4",
+   "VECLIB_MAXIMUM_THREADS": "4",
+   "NUMEXPR_NUM_THREADS": "4"
+  },
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "kaggle": false
+ }
+}

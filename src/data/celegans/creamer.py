@@ -272,3 +272,38 @@ def anatomy(cell_ids: list[str], comb_style: str = "or") -> dict[str, np.ndarray
     cm = creamer_modules()
     with in_code_dir():
         return cm.au.load_anatomical_data(list(cell_ids), comb_style)
+
+
+# --------------------------------------------------------------------------- cache
+DERIVED_DIR = DATA_DIR / "celegans" / "derived"
+
+
+def training_data_cached() -> dict:
+    """``training_data()`` for the preregistered training split, cached under data/celegans/derived/.
+
+    The cache key covers the Creamer commit, the preprocessing constants and the
+    training recording names; the cache is a local convenience (gitignored,
+    re-created on demand), never a source of data.
+    """
+    import hashlib
+    import pickle
+
+    train = train_test_names()[0]
+    key = hashlib.sha256(repr((CREAMER_COMMIT, START_INDEX, FILTER_SIZE, CORRECT_PHOTOBLEACH, NEURON_FREQ,
+                               BLACK_LIST, tuple(train))).encode()).hexdigest()[:16]
+    path = DERIVED_DIR / f"training_data_{key}.pkl"
+    if path.exists():
+        with open(path, "rb") as fh:
+            return pickle.load(fh)
+    data = training_data(train)
+    DERIVED_DIR.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    with open(tmp, "wb") as fh:
+        pickle.dump(data, fh, protocol=pickle.HIGHEST_PROTOCOL)
+    tmp.replace(path)
+    return data
+
+
+def training_neurons() -> list[str]:
+    """The model's neuron set (exact, from the preregistered training animals), standard names."""
+    return [str(c) for c in training_data_cached()["cell_ids"]]

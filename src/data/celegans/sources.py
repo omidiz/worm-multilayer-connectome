@@ -66,8 +66,18 @@ RIPOLL_FILES = [
     "Scripts & data/26012022_num_neuronID.txt",
     "Scripts & data/30072020_CENGEN_threshold4_expression_NPP_NPR_MR_LGC_allneurons.csv",
     "Scripts & data/Run_all_analysis_from_paper.m",
+    # later aggregate version (2024); used only to explain the densities quoted in the paper
+    "Adjacency matrices for networks/01022024_neuropeptide_connectome_short_range_model.csv",
+    "Adjacency matrices for networks/01022024_neuropeptide_connectome_mid_range_model.csv",
+    "Adjacency matrices for networks/01022024_neuropeptide_connectome_long_range_model.csv",
 ]
 RIPOLL_SHA256: dict[str, str] = {
+    "Adjacency matrices for networks/01022024_neuropeptide_connectome_short_range_model.csv":
+        "ee630f66dbb78a49d1818bd5209f1f9a0ee46400c061126e30d0d0a4b9d2e44d",
+    "Adjacency matrices for networks/01022024_neuropeptide_connectome_mid_range_model.csv":
+        "97569885d58d947c2526e6ecc26c8b191b074d1b065f4da224102298203ad141",
+    "Adjacency matrices for networks/01022024_neuropeptide_connectome_long_range_model.csv":
+        "57ebc0919860bafcb866e63f5ae06b8b5d59427897d8bd230b4461bfa833f6fe",
     "LICENSE":
         "b7c0c4a1c0553dd9da3e4d7d6571b3c70bc2dbc5c66b69bf8bbd3d262c101229",
     "Adjacency matrices for networks/08062023_monoamine_connectome.csv":

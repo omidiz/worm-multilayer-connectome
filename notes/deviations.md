@@ -198,8 +198,9 @@ run `results/runs/20261210T194055Z_data_checks_seed0_356c0ea`). The per-couple
 matrices of M3 are built with this reading, which is the only one tried besides
 "all 5HT neurons", and passes the preregistered exact-sum check. AIM and RIH are
 serotonin-uptake neurons without synthesis (Wang et al. 2024 Supp. File 2,
-"5-HT (uptake)"); VC4/VC5 synthesize 5-HTP but not 5-HT (Wang et al.: "tph-1
-… but not bas-1"). Senders: 5-HT: ADFL/R, HSNL/R, I5, NSML/R; DA: ADEL/R,
+"5-HT (uptake)"); for VC4 Wang et al. write that it "is capable of
+synthesizing 5-HTP (based on dim and varaible tph-1 expression) but not 5-HT
+(based on lack of bas-1 expressoin)" (sic; VC5 has the same entry). Senders: 5-HT: ADFL/R, HSNL/R, I5, NSML/R; DA: ADEL/R,
 CEPDL/DR/VL/VR, PDEL/R; octopamine: RICL/R; tyramine: RIML/R.
 
 **Clarification (M3w, secondary).** "Neurons with synthesis **or** uptake" is read

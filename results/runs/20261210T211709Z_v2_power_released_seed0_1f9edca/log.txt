@@ -1,0 +1,1306 @@
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:161: RuntimeWarning: divide by zero encountered in divide
+  time_by_neurons_corrected = time_by_neurons / exponential_approx
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:161: RuntimeWarning: divide by zero encountered in divide
+  time_by_neurons_corrected = time_by_neurons / exponential_approx
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:161: RuntimeWarning: invalid value encountered in divide
+  time_by_neurons_corrected = time_by_neurons / exponential_approx
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:215: UserWarning: Photobleach correction problems found in neurons [59 94] setting to nan
+  warnings.warn('Photobleach correction problems found in neurons ' + str(bad_fits_1xp) + ' setting to nan')
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:215: UserWarning: Photobleach correction problems found in neurons [ 6 80] setting to nan
+  warnings.warn('Photobleach correction problems found in neurons ' + str(bad_fits_1xp) + ' setting to nan')
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:215: UserWarning: Photobleach correction problems found in neurons [75] setting to nan
+  warnings.warn('Photobleach correction problems found in neurons ' + str(bad_fits_1xp) + ' setting to nan')
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:161: RuntimeWarning: divide by zero encountered in divide
+  time_by_neurons_corrected = time_by_neurons / exponential_approx
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:161: RuntimeWarning: invalid value encountered in divide
+  time_by_neurons_corrected = time_by_neurons / exponential_approx
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:161: RuntimeWarning: divide by zero encountered in divide
+  time_by_neurons_corrected = time_by_neurons / exponential_approx
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:161: RuntimeWarning: invalid value encountered in divide
+  time_by_neurons_corrected = time_by_neurons / exponential_approx
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:148: RuntimeWarning: overflow encountered in square
+  squared_error = ((exponential_approx - time_by_neurons) ** 2)
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:215: UserWarning: Photobleach correction problems found in neurons [37] setting to nan
+  warnings.warn('Photobleach correction problems found in neurons ' + str(bad_fits_1xp) + ' setting to nan')
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:148: RuntimeWarning: overflow encountered in square
+  squared_error = ((exponential_approx - time_by_neurons) ** 2)
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:148: RuntimeWarning: overflow encountered in square
+  squared_error = ((exponential_approx - time_by_neurons) ** 2)
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:148: RuntimeWarning: overflow encountered in square
+  squared_error = ((exponential_approx - time_by_neurons) ** 2)
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:215: UserWarning: Photobleach correction problems found in neurons [101] setting to nan
+  warnings.warn('Photobleach correction problems found in neurons ' + str(bad_fits_1xp) + ' setting to nan')
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:148: RuntimeWarning: overflow encountered in square
+  squared_error = ((exponential_approx - time_by_neurons) ** 2)
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:148: RuntimeWarning: overflow encountered in square
+  squared_error = ((exponential_approx - time_by_neurons) ** 2)
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:161: RuntimeWarning: divide by zero encountered in divide
+  time_by_neurons_corrected = time_by_neurons / exponential_approx
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:161: RuntimeWarning: invalid value encountered in divide
+  time_by_neurons_corrected = time_by_neurons / exponential_approx
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:215: UserWarning: Photobleach correction problems found in neurons [ 6 65] setting to nan
+  warnings.warn('Photobleach correction problems found in neurons ' + str(bad_fits_1xp) + ' setting to nan')
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:148: RuntimeWarning: overflow encountered in square
+  squared_error = ((exponential_approx - time_by_neurons) ** 2)
+/home/user/worm-multilayer-connectome/.venv/lib/python3.13/site-packages/scipy/optimize/_numdiff.py:686: RuntimeWarning: invalid value encountered in subtract
+  df = [f_eval - f0 for f_eval in f_evals]
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:215: UserWarning: Photobleach correction problems found in neurons [26] setting to nan
+  warnings.warn('Photobleach correction problems found in neurons ' + str(bad_fits_1xp) + ' setting to nan')
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:148: RuntimeWarning: overflow encountered in square
+  squared_error = ((exponential_approx - time_by_neurons) ** 2)
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:215: UserWarning: Photobleach correction problems found in neurons [56] setting to nan
+  warnings.warn('Photobleach correction problems found in neurons ' + str(bad_fits_1xp) + ' setting to nan')
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:161: RuntimeWarning: divide by zero encountered in divide
+  time_by_neurons_corrected = time_by_neurons / exponential_approx
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:215: UserWarning: Photobleach correction problems found in neurons [57] setting to nan
+  warnings.warn('Photobleach correction problems found in neurons ' + str(bad_fits_1xp) + ' setting to nan')
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:148: RuntimeWarning: overflow encountered in square
+  squared_error = ((exponential_approx - time_by_neurons) ** 2)
+/home/user/worm-multilayer-connectome/.venv/lib/python3.13/site-packages/scipy/optimize/_numdiff.py:686: RuntimeWarning: invalid value encountered in subtract
+  df = [f_eval - f0 for f_eval in f_evals]
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:161: RuntimeWarning: divide by zero encountered in divide
+  time_by_neurons_corrected = time_by_neurons / exponential_approx
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:161: RuntimeWarning: invalid value encountered in divide
+  time_by_neurons_corrected = time_by_neurons / exponential_approx
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:148: RuntimeWarning: overflow encountered in square
+  squared_error = ((exponential_approx - time_by_neurons) ** 2)
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:215: UserWarning: Photobleach correction problems found in neurons [10] setting to nan
+  warnings.warn('Photobleach correction problems found in neurons ' + str(bad_fits_1xp) + ' setting to nan')
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:150: RuntimeWarning: invalid value encountered in multiply
+  squared_error = squared_error * mask
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/.venv/lib/python3.13/site-packages/scipy/optimize/_linesearch.py:89: RuntimeWarning: overflow encountered in dot
+  return np.dot(gval[0], pk)
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:131: RuntimeWarning: overflow encountered in exp
+  tau = np.exp(p[:num_exp])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: overflow encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:133: RuntimeWarning: overflow encountered in exp
+  amp = np.exp(p[amp_ind_start:])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: divide by zero encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in divide
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+/home/user/worm-multilayer-connectome/data/celegans/creamer2025_code/loading_utilities.py:138: RuntimeWarning: invalid value encountered in multiply
+  exponential = exponential + amp[ex] * np.exp(-t[:, None] / tau[ex])
+[v2-power] 80 training animals aligned to the released 154 neurons; device cpu
+[v2-power] connectome_constrained: mean LL per observed value 0.64697
+[v2-power] shuffled_constrained: mean LL per observed value 0.64409
+[v2-power] fully_connected: mean LL per observed value 0.67635
+# v2 draft planning analysis: predictive LL of released models on the 80 training animals
+
+In-sample for the released models (D4); no fit; no test or unc-31 data.
+
+Burn-in 60 samples; nats per observed value; 80 animals; 11855851 observed values.
+
+| model | mean LL per observed value |
+|---|---|
+| connectome_constrained | 0.64697 |
+| shuffled_constrained | 0.64409 |
+| fully_connected | 0.67635 |
+
+| difference | mean | SD (animals) | frac > 0 | mean/SD | SD_boot (30 animals) | MDE (S = inf) |
+|---|---|---|---|---|---|---|
+| wire | 0.00287 | 0.00556 | 0.800 | 0.52 | 0.00100 | 0.00310 |
+| full | 0.02938 | 0.07185 | 0.950 | 0.41 | 0.01309 | 0.04034 |
+
+Provisional SESOI = 0.1 x mean(wire) = 0.000287
+
+| noise assumption | MDE / SESOI | power at SESOI |
+|---|---|---|
+| A_constant_noise_wire | 10.78 | 0.025 |
+| A2_constant_noise_full | 140.49 | 0.013 |
+| B_proportional_noise | 1.08 | 0.732 |
+
+| released model | EM steps | iter to 90 % | 99 % | 99.9 % | gain last 10 iters per obs. value |
+|---|---|---|---|---|---|
+| connectome_constrained | 200 | 30 | 80 | 159 | 4.03e-04 |
+| shuffled_constrained | 200 | 31 | 81 | 160 | 4.00e-04 |
+| fully_connected | 200 | 32 | 93 | 169 | 6.07e-04 |

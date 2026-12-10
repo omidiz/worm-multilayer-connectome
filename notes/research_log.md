@@ -749,3 +749,91 @@ in code, `src/data/celegans/lock.py`). No model of ours has been fitted.
 **Next step:** user merges this branch to `main` and runs the fixed Kaggle
 notebook once with accelerator **GPU P100** (job (a) in `kaggle/jobs.toml`); then
 decisions on power and compute.
+
+---
+
+## Phase 2 close-out — v1 stop rule triggered; v2 drafted; alternative route assessed (2026-12-10)
+
+**Decision (user): the preregistered v1 design is NOT run.** Outcome of the stop
+rules of `notes/preregistration.md` Section 6 (underpowered: MDE > 2 × SESOI) and
+Section 8 (compute: S = 20 infeasible → stop and report). Full record with the
+power and compute tables: `notes/decisions.md`, "Outcome of the preregistered stop
+rule". **No model of ours fitted; no WT test response and no *unc-31* data read;
+test set and *unc-31* stay locked.**
+
+**Power (v1, `results/prereg/power.json`, training animals only)**
+
+| Test | SESOI | MDE (S = 20) | MDE (S = 50) | MDE / SESOI | Power at SESOI |
+|---|---|---|---|---|---|
+| P1 (ALL) | 0.0233 | 0.096 | 0.096 | 4.1 | 0.07 |
+| P2, P3 (NOWIRE) | 0.0214 | 0.113 | 0.113 | 5.3 | 0.05 |
+
+**Compute (CPU benchmark, 318 s per EM iteration):** K = 200, S = 20,
+R = 20 + 20 → ≈ 19,231 h (1,673 sessions of 11.5 h); K = 50 → ≈ 4,821 h; ~84% of
+it is the simulated controls. Kaggle GPU and MPI timings pending (job (a)).
+
+**Done**
+- Job (a) is ready on `main` (`kaggle/jobs.toml`: `scripts/phase2/bench_estep.py
+  --seed 0 --iters 2`; downloads `creamer2025_data`, `creamer2025_code`;
+  `install_mpi = true`; `extra_pip = ["torch"]`), unchanged since commit 14c27f7
+  (merged in PR https://github.com/omidiz/worm-multilayer-connectome/pull/7).
+- `notes/prereg_v2_draft.md`: preregistration v2 **proposal, not frozen**
+  (written after seeing the training-data-only power and compute analyses):
+  primary estimand = held-out one-step-ahead predictive log-likelihood (observed
+  entries, nats per observed value, paired animal bootstrap vs shuffled layers);
+  model set M0, M1, M2s, M3 with S = 20 shuffles each; SESOI_LL = 0.1 × gain of
+  the real wiring over a shuffled wiring (training animals); fixed K; cheapest
+  controls (leave-one-shuffle-out negative control, 10-replicate planted-layer
+  positive control); stage-B Kaggle pilot to estimate power; decision rule if
+  still underpowered.
+- New code (our own): `src/evaluation/predictive_ll.py` (exact observed-entry
+  predictive LL from Creamer's filter recursion), `tests/test_predictive_ll.py`,
+  `scripts/phase2/v2_power_released.py`.
+- Stage A planning analysis (exploratory for v2; training animals only; released
+  models, in sample (D4); no fit).
+
+**Results (stage A, run `20261210T211709Z_v2_power_released_seed0_1f9edca`)**
+- 80 training animals on the released 154 neurons; 11,855,851 observed values after
+  a 60-sample burn-in. Mean ℓ (nats per observed value): connectome-constrained
+  0.64697, shuffled mask 0.64409, fully connected 0.67635.
+- Wiring contrast (constrained − shuffled mask): mean 0.00287, SD over animals
+  0.00556, positive in 80% of animals, mean / SD 0.52, SD_boot (30 animals)
+  0.00100, MDE 0.0031. Fully connected − constrained: mean 0.0294, SD 0.0718.
+- Provisional SESOI_LL = 0.000287. Power at SESOI: 0.025 (noise as wiring
+  contrast), 0.013 (noise as dense contrast), 0.73 (noise proportional to effect):
+  **stage A cannot show v2 is adequately powered**; stage B (fitted layers) needed.
+- Released fits' convergence: 99% of the 200-iteration LL gain at iterations 80–93,
+  99.9% at 159–169; last 10 iterations still gain 4.0–6.1 × 10⁻⁴ per observed value
+  (> provisional SESOI_LL) → v2 uses a fixed K, not a tolerance rule.
+- Unit tests: 37 passed, 2 skipped (`pytest -q`; the 2 need Ripoll-Sánchez data, not downloaded in this container).
+
+**Alternative route (spontaneous NeuroPAL whole-brain data), metadata only**
+(sources read 2026-12-10: wormwideweb.org/about/datasets, Zenodo records 8185377,
+19388374, 19414639, 7830052, WormWideWeb-data manifests on GitHub; publisher pages
+for all three papers blocked: www.sciencedirect.com HTTP 403, www.nature.com login
+redirect, pubmed.ncbi.nlm.nih.gov browser check):
+- Atanas et al. 2023: 68 datasets (one animal each; 40 with NeuroPAL labels;
+  types: baseline 14 + 21 NeuroPAL, heat 11 + 19 NeuroPAL, gfp 3), freely moving,
+  processed HDF5 traces (568.8 MB bundle) + label files, Zenodo v2 licence CC BY 3.0
+  US (current v4 page shows no licence).
+- Dag et al. 2023: 15 datasets (8 NeuroPAL), food-patch / re-feeding events,
+  processed HDF5 (74.6 MB); no licence on the data record (code record MIT).
+- Kramer et al. 2026: no data location, animal numbers or licence could be
+  verified (article behind a login).
+- Not verified for any: recording length, volume rate, neurons per animal,
+  genotypes (e.g. *tph-1*).
+
+**Commands**
+```bash
+pytest -q
+python scripts/run_job.py -- scripts/phase2/v2_power_released.py --seed 0
+```
+
+**Open questions (user)**
+- v2 [DECIDE] items (H3 as LL-based secondary or dropped; SESOI source; evoked-window
+  LL secondary or co-primary; K).
+- v2 vs alternative route.
+
+**Next step:** user merges this branch to `main` and runs job (a) on Kaggle with
+GPU P100; then decide on the v2 draft and, if kept, write and run the stage-B pilot
+on Kaggle.

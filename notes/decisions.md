@@ -469,3 +469,52 @@ Format: date — decision — reason — alternatives considered.
   original code and the GPU timing. The first attempt of the 80-animal CPU run
   ran out of memory because returned arrays were NumPy views of a batch's whole
   covariance storage; fixed (copies, tested) before this run.
+
+### Outcome of the preregistered stop rule (2026-12-10)
+
+- **2026-12-10 — The preregistered v1 design is NOT run (user decision).**
+  Outcome of the stop rules in `notes/preregistration.md` Section 6 ("Pre-agreed
+  consequences": MDE > 2 × SESOI → underpowered, options put to the user before
+  any real fit) and Section 8 ("If S = 20 does not fit, work stops and is reported
+  to the user before anything is changed"). **No model of ours has been fitted;
+  no WT test-animal response and no *unc-31* data have been read; the test set and
+  *unc-31* stay locked** (`src/data/celegans/lock.py`, no `results/prereg/unlock.json`).
+  *Reason (user):* P1–P3 are analytically underpowered (power ≈ 0.05–0.07 at the
+  SESOI) and more shuffles do not help (the animal-bootstrap term dominates), so
+  hundreds of GPU hours would almost certainly end in "inconclusive".
+  *Evidence 1 — analytic power* (`results/prereg/power.json`, run
+  `20261210T195032Z_sesoi_power_seed0_f7824d3`, training animals only, D7, D9;
+  power at the SESOI = Φ(SESOI / σ − z₀.₉₈₇₅) with σ = MDE / 3.083, computed
+  from that file):
+
+  | Test | Subset | SESOI | SD_boot | SD_shuf | MDE (S = 20) | MDE (S = 50) | MDE / SESOI | Power at SESOI (S = 20) |
+  |---|---|---|---|---|---|---|---|---|
+  | P1 (H1) | ALL | 0.0233 | 0.0309 | 0.0187 | 0.096 | 0.096 | 4.1 | 0.07 |
+  | P2 (H2a) | NOWIRE | 0.0214 | 0.0364 | 0.0244 | 0.113 | 0.113 | 5.3 | 0.05 |
+  | P3 (H2b) | NOWIRE | 0.0214 | 0.0364 | 0.0244 | 0.113 | 0.113 | 5.3 | 0.05 |
+  | P4 (H3) | UNCDIFF | 0.10 | — | — | not computable before unlock | | | |
+
+  *Evidence 2 — compute* (run `20261210T202832Z_bench_estep_seed0_4c1fcce`,
+  development container, 4 CPU cores; Kaggle GPU / MPI timings pending, job (a)):
+  unmodified Creamer `em_step`, one process: 1,606 s per EM iteration (80 animals,
+  extrapolated from 8); our exact batched E-step on CPU: 318 s (5.0×). Section 8
+  plan: M0 200 iterations + K × (7 + 8 S) fits + R_total × (3 + 20) × K simulation
+  iterations; at 318 s per iteration (11.5 h sessions):
+
+  | K | S | R_total | M0 h | total h | 11.5-h sessions |
+  |---|---|---|---|---|---|
+  | 25 | 20 | 40 | 17.7 | 2,419 | 211 |
+  | 50 | 20 | 40 | 17.7 | 4,821 | 420 |
+  | 50 | 50 | 100 | 17.7 | 11,979 | 1,042 |
+  | 100 | 20 | 40 | 17.7 | 9,624 | 837 |
+  | 200 | 20 | 40 | 17.7 | 19,231 | 1,673 |
+  | 200 | 50 | 100 | 17.7 | 47,865 | 4,163 |
+
+  About 84% of the K = 200, S = 20, R = 20 + 20 total is the simulated controls.
+  *Next:* a preregistration v2 is drafted (`notes/prereg_v2_draft.md`, NOT
+  frozen), written after seeing these training-data-only power and compute
+  analyses; job (a) on Kaggle GPU P100 gives the real GPU and MPI timings.
+  *Alternatives considered:* (a) k-fold cross-validation over all 110 WT animals
+  (k × the compute; by a rough 1/√n scaling, not computed by a script, the MDE
+  would still exceed 2 × SESOI); (b) run v1 and report as underpowered (rejected:
+  expected outcome "inconclusive" at very high cost).

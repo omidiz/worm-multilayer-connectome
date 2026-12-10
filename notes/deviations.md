@@ -119,3 +119,58 @@ holds a different number of usable *unc-31* recordings, the difference is
 reported; the simulations are not rerun. ALLBOTH eligibility (which needs
 *unc-31* event counts and, for "valid events", the missing-data pattern of the
 response traces) is computed at unlock only.
+
+## D4 — 2026-12-09T19:51Z — Deviation: Creamer's released models were not fitted on our training split
+
+**Data seen:** response traces of the 80 preregistered WT **training** animals
+(split `hold_out_start = 0.9`), preprocessed with Creamer's own code to obtain
+the exact training neuron set; missing-data masks (`nan_mask.txt`, metadata) of
+all 110 recordings; the three released model files. No response trace of a WT
+test animal was read; the *unc-31* archive is untouched (checksummed only).
+
+**Finding** (`scripts/phase2/check_released_models.py`, run
+`results/runs/20261209T194333Z_check_released_models_seed0_35639bf/released_models.json`):
+the released models store no animal list, only the neuron set, which Creamer's
+loader derives from the training animals. Our exact training set has **155
+neurons**; all three released models have **154**. Only ours: AIBL, IL2R, RIFL,
+SABVL; only released: AVBR, IL2L, RMGL. So the released models were **not**
+fitted on our 80 training animals. The neuron set computed from the missing-data
+masks alone equals the exact set on our split (no difference), and none of the
+110 contiguous 80/30 splits that Creamer's `load_data` can produce with these
+110 recordings gives the released set by that approximation (closest: 4
+differences, e.g. RID and RIS are in the released set and in almost no
+candidate). The released models were therefore most likely fitted on another
+version of the data (other recordings or identifications), not on a split of the
+OSF qxhjd data.
+
+**Preregistered rules affected:**
+
+1. **6a(ii)** assumes the released model was "trained on all 80 training
+   animals". Change: the noise of the paired difference (`SD_boot`) and the
+   shuffle-draw spread (`SD_shuf`) are computed with predictor (i) (STAMs of the
+   50 pseudo-training animals; permutations of its STAMs within subset) as the
+   **primary** input. Predictor (ii) (released model, mapped to our neurons; the
+   4 neurons it lacks are excluded for it) is computed as a **sensitivity**
+   analysis. The MDE used in the pre-agreed decision rules is the **larger** of
+   the two (conservative).
+2. **6b simulator** is "Creamer's released connectome-constrained model (trained
+   on the same 80 training animals)". Change: the simulator is **our own M0**,
+   fitted on the 80 training animals with Creamer's code and settings (200 EM
+   steps, as Section 5 already prescribes for M0). M0 uses no test data, so the
+   test-set lock is unchanged; the only change is that M0's fit precedes the
+   simulated controls (Section 6 order: "simulated controls → report → real
+   fits" becomes "M0 fit → simulated controls → report → all other fits").
+   M0's held-out evaluation still waits for unlock, except for the Section 7
+   reproduction check, which the preregistration already exempts.
+3. **Section 7** requires the released `connectome_constrained.pkl` to give
+   Creamer's published numbers through our evaluation code (difference < 0.005).
+   This remains a check of our evaluation code (same model, Creamer's evaluation
+   vs ours), but because its training animals are unknown, some of our test
+   animals may have been in its training set; its absolute held-out numbers on
+   our split are reported with that caveat. M0's own criterion (0.15 ± 0.02 and
+   0.92 ± 0.05 on ALL) is unchanged; if it fails, the data-version difference is
+   reported as a candidate explanation, and the preregistered "stop and report"
+   rule still applies.
+
+**Released models as warm start:** not used (decision recorded in
+`notes/decisions.md`).

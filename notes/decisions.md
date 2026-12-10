@@ -341,3 +341,27 @@ Format: date — decision — reason — alternatives considered.
 - **2026-12-09 — Deviations and clarifications of the frozen preregistration go
   to `notes/deviations.md`** (timestamp, type, reason, data seen). Engineering
   changes that leave every preregistered analysis unchanged stay in this file.
+- **2026-12-09 — Creamer's preprocessed recordings are converted with his own,
+  commented-out preprocessing step.** The OSF qxhjd archive holds raw traces per
+  recording (`neural_data.txt`, `nan_mask.txt`, `cell_ids.txt`, stimulation
+  files); Creamer's `load_data` expects `funcon_preprocessed_data.pkl`, whose
+  creation is commented out in `create_data_set.py` (commit bba43302d50a). We
+  apply exactly that step (`loading_utilities.preprocess_data`, start index 120,
+  photobleach correction, filter size 2, stimulation codes −1/−2/−3 dropped) by
+  importing his unmodified module (`src/data/celegans/creamer.py`). *Reason:*
+  same preprocessing as the paper without editing third-party code.
+  *Alternative:* re-implementing the step (risk of silent differences).
+- **2026-12-09 — No released Creamer model is used as warm start M0.** Checked
+  as the user asked (`scripts/phase2/check_released_models.py`, run
+  `20261209T194333Z_check_released_models_seed0_35639bf`): the released models
+  have 154 neurons, our exact training neuron set has 155, 7 neurons differ, and
+  no 80/30 split of the 110 OSF recordings reproduces the released set. They were
+  not fitted on our 80 training animals, so a warm start from them would carry
+  information from unknown animals (possibly our test animals). M0 is fitted from
+  Creamer's initialization on our training animals (200 EM steps); job (a)
+  estimates its cost. The released models are read only for the Section 7
+  evaluation-code check and the 6a sensitivity analysis. Effects on preregistered
+  rules: deviation D4 in `notes/deviations.md`. The Phase 4 check "M0 reproduces
+  Creamer's reported training-set behaviour" therefore applies to our own M0
+  (training log-likelihood trajectory and Section 7 numbers), not to a released
+  model.

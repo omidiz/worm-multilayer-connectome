@@ -63,6 +63,7 @@ Z = norm.ppf(1 - 0.0125) + norm.ppf(0.80)  # one-sided worst-case Holm level of 
 
 
 def load_model(name):
+    creamer.creamer_modules()  # Creamer's classes must be importable to unpickle
     with open(creamer.CODE_DIR / "models" / f"{name}.pkl", "rb") as fh:
         return pickle.load(fh)
 

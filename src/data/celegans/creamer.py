@@ -307,3 +307,47 @@ def training_data_cached() -> dict:
 def training_neurons() -> list[str]:
     """The model's neuron set (exact, from the preregistered training animals), standard names."""
     return [str(c) for c in training_data_cached()["cell_ids"]]
+
+
+# --------------------------------------------------------------------------- metadata-only STAM validity
+def _stim_inputs(meta: RecordingMeta, shape) -> np.ndarray:
+    inputs = np.zeros(shape)
+    ok = (meta.stim_cells != -1) & (meta.stim_cells != -2) & (meta.stim_cells != -3)
+    inputs[meta.stim_frames[ok], meta.stim_cells[ok]] = 1
+    return inputs
+
+
+def surrogate_aligned(name: str, neurons: list[str]) -> tuple[np.ndarray, np.ndarray]:
+    """Missing-data pattern of a recording after Creamer's preprocessing, from metadata only.
+
+    A surrogate trace (0 where recorded, NaN where ``nan_mask.txt`` marks missing)
+    goes through the NaN-relevant steps of ``loading_utilities.preprocess_data``:
+    start-index cut, interpolation over each stimulation (-2..+2 samples), and
+    the size-2 ``nan_convolve`` filter (Creamer's own function). The
+    data-dependent steps that can add NaNs (failed photobleach fit -> whole
+    neuron NaN; values > 5 -> NaN) cannot be reproduced without the responses
+    and are skipped. Then AWCL/AWCR are removed and columns are aligned to
+    ``neurons`` with Creamer's ``align_data_cell_ids``. Returns (emissions, inputs).
+    Reads no response values, so it is allowed for test animals.
+    """
+    cm = creamer_modules()
+    meta = metadata(name)
+    mask = np.loadtxt(DATA_ROOT / name / "nan_mask.txt", delimiter=",").astype(bool)
+    em = np.where(mask, np.nan, 0.0)
+    inputs = _stim_inputs(meta, em.shape)
+    em, inputs = em[START_INDEX:], inputs[START_INDEX:]
+    window = np.array((-2, 3))
+    for c in range(em.shape[1]):
+        for s in np.where(inputs[:, c])[0]:
+            data_x = window + s
+            interp_x = np.arange(data_x[0], data_x[1])
+            em[interp_x, c] = np.interp(interp_x, data_x, em[data_x, c])
+    filt = np.ones(FILTER_SIZE) / FILTER_SIZE
+    out = np.zeros((em.shape[0] - FILTER_SIZE + 1, em.shape[1]))
+    for c in range(em.shape[1]):
+        out[:, c] = cm.au.nan_convolve(em[:, c].copy(), filt)
+    inputs = inputs[:out.shape[0]]
+    d = remove_black_list({"emissions": out, "inputs": inputs, "cell_ids": list(meta.cell_ids)})
+    e, i, _ = cm.lu.align_data_cell_ids([d["emissions"]], [d["inputs"]], [d["cell_ids"]], cell_ids_unique=list(neurons))
+    return e[0], i[0]
+

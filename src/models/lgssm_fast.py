@@ -118,21 +118,45 @@ def smooth_batch(
                                 [init_covs[i] for i in batch], epsilon, device, symmetrize)
         for i, r in zip(batch, res):
             out[i] = r
+        del res
     return out  # type: ignore[return-value]
 
 
-def default_max_bytes(device: str) -> float:
-    """Memory budget for stored covariances: 60% of free GPU memory, or 40% of available RAM."""
-    if device.startswith("cuda"):
-        free, _total = torch.cuda.mem_get_info(torch.device(device))
-        return 0.6 * free
-    try:
-        import os
+def _ram_available() -> float:
+    """Available RAM in bytes, respecting a cgroup (container) limit where one is readable."""
+    import os
 
-        avail = os.sysconf("SC_AVPHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+    try:
+        avail = float(os.sysconf("SC_AVPHYS_PAGES") * os.sysconf("SC_PAGE_SIZE"))
     except (ValueError, OSError, AttributeError):  # pragma: no cover
         avail = 8e9
-    return 0.4 * avail
+    for limit_f, usage_f in (("/sys/fs/cgroup/memory.max", "/sys/fs/cgroup/memory.current"),
+                             ("/sys/fs/cgroup/memory/memory.limit_in_bytes",
+                              "/sys/fs/cgroup/memory/memory.usage_in_bytes")):
+        try:
+            limit = open(limit_f).read().strip()
+            usage = float(open(usage_f).read().strip())
+        except (OSError, ValueError):
+            continue
+        if limit != "max" and float(limit) < 1e18:
+            avail = min(avail, float(limit) - usage)
+    return max(avail, 1e9)
+
+
+def default_max_bytes(device: str) -> float:
+    """Memory budget for the stored covariances of one batch.
+
+    ``WORM_ESTEP_MAX_GB`` overrides it; otherwise 50% of free GPU memory, or 30% of
+    available RAM (cgroup limit respected).
+    """
+    import os
+
+    if os.environ.get("WORM_ESTEP_MAX_GB"):
+        return float(os.environ["WORM_ESTEP_MAX_GB"]) * 1e9
+    if device.startswith("cuda"):
+        free, _total = torch.cuda.mem_get_info(torch.device(device))
+        return 0.5 * free
+    return 0.3 * _ram_available()
 
 
 def _smooth_one_batch(A, Q, r_diag, emissions, drives, offsets, init_means, init_covs, epsilon, device,
@@ -232,21 +256,24 @@ def _smooth_one_batch(A, Q, r_diag, emissions, drives, offsets, init_means, init
         if t == 0:
             first_cov = torch.where(a3, Sm, first_cov)
 
+    def host(x):  # independent host copy (a view would keep the whole batch storage alive)
+        return x.detach().cpu().numpy().copy()
+
     out = []
     for b, e in enumerate(emissions):
         T = e.shape[0]
         out.append(SmootherResult(
             ll=float(ll[b]),
-            smoothed_means=sm_means[b, :T].cpu().numpy(),
+            smoothed_means=host(sm_means[b, :T]),
             suff_stats={
-                "smoothed_covs_sum": covs_sum[b].cpu().numpy(),
-                "smoothed_crosses_sum": cross_sum[b].cpu().numpy(),
-                "first_cov": first_cov[b].cpu().numpy(),
-                "last_cov": F_store[b, T - 1].cpu().numpy(),
-                "my_correction": my_corr[b].cpu().numpy(),
-                "mzy_correction": mzy_corr[b].cpu().numpy(),
+                "smoothed_covs_sum": host(covs_sum[b]),
+                "smoothed_crosses_sum": host(cross_sum[b]),
+                "first_cov": host(first_cov[b]),
+                "last_cov": host(F_store[b, T - 1]),
+                "my_correction": host(my_corr[b]),
+                "mzy_correction": host(mzy_corr[b]),
             },
-            filtered_means=f_store[b, :T].cpu().numpy(),
+            filtered_means=host(f_store[b, :T]),
         ))
     return out
 

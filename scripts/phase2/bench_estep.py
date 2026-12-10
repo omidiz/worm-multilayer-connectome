@@ -224,6 +224,9 @@ def stage_fast(data, device, iters):
                  "iter_seconds_steady": float(np.mean(res["times"][1:])) if iters > 1 else res["times"][0]})
     if device.startswith("cuda"):
         info["max_memory_allocated_gb"] = torch.cuda.max_memory_allocated() / 1e9
+    import resource
+
+    info["peak_rss_gb_process"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6
     return info
 
 

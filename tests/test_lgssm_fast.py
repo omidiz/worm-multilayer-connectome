@@ -86,6 +86,10 @@ def test_batched_equals_single():
         np.testing.assert_allclose(together[i].smoothed_means, alone.smoothed_means, rtol=1e-12, atol=1e-13)
         assert abs(together[i].ll - alone.ll) <= 1e-12 * abs(alone.ll)
     assert fast is not None
+    # results own their memory (a view would keep the whole batch's covariance storage alive)
+    r = together[0]
+    assert r.smoothed_means.flags["OWNDATA"] and r.filtered_means.flags["OWNDATA"]
+    assert all(v.flags["OWNDATA"] for v in r.suff_stats.values())
 
 
 def _run_em(model, em, inp, steps):

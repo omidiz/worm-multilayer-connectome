@@ -41,6 +41,8 @@ def load_config(path: Path = CONFIG) -> dict:
     cfg.setdefault("session_limit_h", 12.0)
     cfg.setdefault("safety_margin_h", 0.5)
     cfg.setdefault("allow_platform_python", False)
+    cfg.setdefault("install_mpi", False)  # install Open MPI + mpi4py without launching jobs under mpiexec
+    cfg.setdefault("extra_pip", [])  # unpinned extras for this session only (e.g. "torch"); versions recorded per run
     for job in cfg["jobs"]:
         script = shlex.split(job)[0]
         if not (REPO_ROOT / script).is_file():
@@ -155,7 +157,10 @@ def setup_python(cfg: dict, dry: bool) -> tuple[str, dict | None]:
         )
     if sh(py, "-m", "pip", "install", "-q", "-r", "requirements.txt", dry=dry, env=env) != 0:
         raise SystemExit("[runner] pip install -r requirements.txt failed")
-    if cfg["mpi_ranks"]:
+    for pkg in cfg.get("extra_pip", []):
+        if sh(py, "-m", "pip", "install", "-q", pkg, dry=dry, env=env) != 0:
+            raise SystemExit(f"[runner] pip install {pkg} failed")
+    if cfg["mpi_ranks"] or cfg.get("install_mpi", False):
         sh("bash", "-c", "command -v mpiexec || (apt-get -qq update && apt-get -qq install -y openmpi-bin libopenmpi-dev)", dry=dry)
         sh(py, "-m", "pip", "install", "-q", "mpi4py", dry=dry, env=env)  # version pinned in Phase 4
     return py, env

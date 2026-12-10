@@ -6,15 +6,17 @@
 # results/runs/<run_id>/ folder to `main`. To change what runs, edit this file
 # (and the scripts) in the repository; the notebook in Kaggle never changes.
 
-run_note = "Platform check: clean venv without ensurepip"
+run_note = "Job (a): E-step equivalence test + EM timing (original code, MPI 4 ranks / batched E-step on CPU / on GPU). Accelerator: GPU P100."
 
 # One entry per job: a script in scripts/ and its arguments (always a --seed).
 jobs = [
-    "scripts/check_env.py --seed 0",
+    "scripts/phase2/bench_estep.py --seed 0 --iters 2",
 ]
 
-download = []          # source keys for scripts/download_data.py --only ([] = none)
+download = ["creamer2025_data", "creamer2025_code"]  # source keys for scripts/download_data.py --only ([] = none)
 mpi_ranks = 0          # > 0: run jobs with mpiexec -n mpi_ranks
+install_mpi = true     # install Open MPI + mpi4py without mpiexec-launching the jobs (the benchmark starts its own ranks)
+extra_pip = ["torch"]  # unpinned, this session only (the clean venv hides the platform PyTorch)
 push = true            # push results/runs/<run_id>/ after each job
 session_limit_h = 12.0 # Kaggle session limit
 safety_margin_h = 0.5  # kept free at the end for pushing

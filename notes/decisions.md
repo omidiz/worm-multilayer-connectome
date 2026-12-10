@@ -407,3 +407,48 @@ Format: date — decision — reason — alternatives considered.
 - **2026-12-10 — Real layer arrays are not committed.** `layers_real.npz` stays
   in the run's `large/` folder; every script rebuilds the layers
   deterministically from the downloaded data (`src/data/celegans/layers.py`).
+- **2026-12-10 — Job (a): no steady-state (converged-gain) Kalman filter.**
+  A steady-state filter reuses the gain once the covariance recursion has
+  converged, which needs long runs of time steps with the same missing-value
+  pattern. In the 80 training animals (missing-value masks only, after Creamer's
+  preprocessing) the pattern changes at almost every step: median 3,219 changes
+  per animal for a median length of 3,220.5 steps; per step, a median of 12
+  neurons switch between recorded and missing (10% / 90% quantiles 6 / 20). A
+  median of 89.5 of the 155 neurons are never recorded in an animal; the
+  remaining ones are tracked with frequent gaps. The gain therefore never
+  converges and a steady-state filter would reuse it at no step (no speed-up
+  even if exact). Not implemented; the exact optimisations below are used
+  instead.
+- **2026-12-10 — Job (a): exact batched E-step in our own module.**
+  `src/models/lgssm_fast.py` (our code; Creamer's code is unmodified) computes
+  the same filter/smoother as Creamer's `lgssm_filter` / `lgssm_smoother`, for
+  Creamer's configuration only (one dynamics lag, C = I, D = 0, diagonal R;
+  checked at run time): (1) covariance form with one Cholesky factorisation of
+  `P_t + R_t` per step instead of five inversions/solves (algebraically equal to
+  Creamer's information form; missing entries get variance 1e8 exactly as in his
+  code); (2) animals batched (sorted by length, padded) in PyTorch, float64, on
+  GPU if present, else CPU; (3) the lagged-input moment `Mu1` (6930 × 6930), which
+  does not change across EM iterations, is computed once from sparse lagged
+  inputs (integer counts for 0/1 inputs, so the sum is exact). The M-step is
+  Creamer's own `em_step` code, called through a subclass (`make_fast_class`).
+  **Equivalence rule (stated before the real-data run):** an implementation is used
+  only if, over 3 EM iterations from Creamer's initialisation on 3 real training
+  animals, every log-likelihood agrees with the unmodified code within relative
+  1e-8, and every parameter (A, B, Q, R, emission offsets, initial means and
+  covariances) within 1e-6 × max(1, max|θ|). The same check on tiny synthetic
+  problems is a unit test (`tests/test_lgssm_fast.py`). Float64 only: Kaggle's
+  P100 GPU (not the T4, whose float64 rate is 1/32 of float32) is the GPU to use.
+- **2026-12-10 — Job (a): the original code is timed on 8 animals and
+  extrapolated.** Creamer's `em_step` keeps one 6930 × 6930 float64 input moment
+  per animal until the gather (0.38 GB each; 80 animals ≈ 31 GB, computed from the
+  array sizes, not measured), which exceeds the RAM of a Kaggle session, so the
+  4-rank MPI timing uses 8 training animals at evenly spaced length quantiles and
+  scales seconds per iteration by total time points (E-step linear in T; the
+  M-step's share is small and not scaled separately — stated as an approximation).
+  Our implementation is timed on all 80 animals.
+- **2026-12-10 — Runner options `install_mpi` and `extra_pip`.**
+  `kaggle/jobs.toml` can install Open MPI + mpi4py without launching the job
+  under mpiexec (the benchmark launches its own 4-rank subprocess for the
+  original code), and install unpinned extras such as PyTorch in the clean venv
+  for one session (the venv hides the platform's PyTorch; PyTorch stays unpinned,
+  CLAUDE.md; its version is recorded in each run's `run.json`).

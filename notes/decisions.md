@@ -452,3 +452,12 @@ Format: date — decision — reason — alternatives considered.
   original code), and install unpinned extras such as PyTorch in the clean venv
   for one session (the venv hides the platform's PyTorch; PyTorch stays unpinned,
   CLAUDE.md; its version is recorded in each run's `run.json`).
+- **2026-12-10 — Job (a): local pre-check of the equivalence stage (passed).**
+  `python scripts/phase2/bench_estep.py --seed 0 --stages equivalence` run in this
+  development container (CPU, PyTorch CPU build; not a recorded run — the Kaggle
+  job repeats it): 3 training animals (pumpprobe_20221010_173036,
+  pumpprobe_20230215_150553, pumpprobe_20230228_151210; T = 709, 1677, 2934),
+  3 EM iterations from Creamer's initialisation. Largest relative log-likelihood
+  difference 1.3e-15; largest scaled parameter difference 5.7e-12 (input
+  weights), A 1.3e-13, Q 1.6e-13, R 2.2e-13, offsets / initial means /
+  initial covariances ≤ 5.5e-15 — far inside the stated tolerances (1e-8, 1e-6).

@@ -240,3 +240,58 @@ M2l-shuf are the same draws. Each is fitted once and its result is reported unde
 both names, stating that they coincide on this neuron set. No preregistered test
 or decision rule changes; the secondary BH family keeps both entries (identical
 p-values).
+
+## D7 — 2026-12-10T20:10Z — Clarification of D4 item 1: which predictors enter the analytic power calculation (6a)
+
+**Data seen:** response traces of the 80 WT training animals (as in D4); the
+released model files. No WT test response, no *unc-31* data.
+
+D4 item 1 called predictor (i) the "primary" input to `SD_boot` and predictor
+(ii) a "sensitivity" analysis. A paired difference `Δr = r(A) − r(B)` needs two
+predictors, so the wording is made precise here; the implementation
+(`scripts/phase2/sesoi_power.py`) was written to this text:
+
+1. **Preregistered pair (6a as written):** A = predictor (i) (STAMs of the 50
+   pseudo-training animals), B = predictor (ii) (Creamer's released
+   connectome-constrained model, mapped to our neurons; pairs involving the 4
+   neurons it lacks are excluded). `SD_shuf` from 20 permutations of the released
+   model's predicted STAMs within subset (as written).
+2. **Released-model-free pair (D4):** A, B = STAMs of two disjoint random halves
+   (25 + 25) of the 50 pseudo-training animals; `SD_shuf` from 20 permutations of
+   predictor (i)'s STAMs within subset.
+3. Both pairs use the same 100 splits (seed 0), B = 1,000 bootstrap resamples of
+   the 30 pseudo-test animals per split (6a does not state B), and correlations
+   over the pairs where the pseudo-test STAM and every predictor are defined;
+   SDs are pooled over splits as root mean squares.
+4. **The MDE used by the pre-agreed decision rules is the larger of the two**
+   (conservative), as D4 already states. Both are reported.
+
+No decision rule changes.
+
+## D8 — 2026-12-10T20:10Z — Clarification: ALL and NOWIRE computed from metadata only, with Creamer's NaN-relevant preprocessing
+
+**Data seen:** as D7; for the 30 WT test animals, metadata only (stimulation
+times and targets, neuron identities, `nan_mask.txt`); no test response values.
+
+Section 5 requires ALL and NOWIRE to "use stimulation metadata only". A pair is
+"measured" when its STAM is defined (Creamer's `get_impulse_response_functions`,
+window 15 s / 30 s), which depends on where the preprocessed traces are missing.
+We reproduce the missing-data pattern from metadata by passing a surrogate trace
+(0 where recorded, NaN where `nan_mask.txt` marks missing) through the
+NaN-relevant steps of Creamer's preprocessing (start-index cut, interpolation
+around each stimulation, his `nan_convolve` filter, AWCL/AWCR removal, alignment
+to the model's neurons) (`src/data/celegans/creamer.py: surrogate_aligned`). Two
+data-dependent steps that can add missing values cannot be reproduced without the
+responses and are skipped: a failed photobleach fit (whole neuron missing) and
+values > 5. **Check on the 80 training animals:** the surrogate gives 17,780
+defined pairs, the real preprocessed data 17,778 (2 surrogate-only pairs, 0
+real-only). At unlock, pairs in ALL / NOWIRE whose real test STAM is undefined
+simply drop out of the correlation (as for any undefined STAM); the frozen sets
+are not changed.
+
+Frozen file: `results/prereg/subsets.json`, SHA-256
+`35356851ef09b2c0507e3e14ecbf6367b4eda772ba802db5fbdd1192c8352d16`
+(run `results/runs/20261210T195021Z_subsets_seed0_f7824d3`). Sizes: ALL 9,987
+ordered pairs, NOWIRE 5,603; exploratory NODIRECT 9,092, NOWIRE3 3,639. 137 of
+the 155 model neurons are stimulated in the test animals; events per ALL pair:
+median 3, mean 4.30, 17.5% of pairs with a single event.

@@ -365,3 +365,25 @@ Format: date — decision — reason — alternatives considered.
   Creamer's reported training-set behaviour" therefore applies to our own M0
   (training log-likelihood trajectory and Section 7 numbers), not to a released
   model.
+- **2026-12-10 — One neuron-name standard: Creamer et al.'s.** Upper case,
+  motor-neuron numbers without zero padding (AS1, VC4); `DB1/3` → DB1 and
+  `DB3/1` → DB3 (Pereira Table 2, both cholinergic, so no layer depends on it);
+  labels with "?" or class-level labels count as unidentified
+  (`src/data/celegans/names.py`). *Reason:* the model's neuron set and its data
+  come from Creamer's files; every other source is converted to it.
+- **2026-12-10 — EleganSign: pairs present in S1 and S5 keep the S1
+  prediction.** Four pairs differ between S1 (WormWiring) and S5 (Varshney):
+  ADFR→AIYR, ALNR→ADER, IL2L→ADEL, IL2R→ADER (S1 "+", S5 "complex" / "no pred").
+  The preregistration uses S5 only for pairs absent from S1; among S5 sheets,
+  Cook 2019 is used before Varshney 2011 (more recent reconstruction).
+- **2026-12-10 — The peptide couple order is confirmed against CeNGEN gene
+  ids.** For the 77 of 92 couples whose gene names map to WormBase ids in the
+  cengen.org table, the peptide and receptor vectors recovered from the figshare
+  long-range matrices equal the authors' CeNGEN threshold-4 rows exactly; the
+  other 15 use gene names not present in that table (renamed or newer genes).
+  So figshare network *k* = row *k* of the 500 nM couple list.
+- **2026-12-10 — The Beets et al. 2023 machine-readable couple table is not
+  downloaded.** The journal supplement on `www.cell.com` returns HTTP 403 from
+  this environment; the author-manuscript supplement (Europe PMC) holds Table S1
+  (PDF) and Data S1 (trees, sequences) only. Nothing preregistered depends on it
+  (the couples are Ripoll-Sánchez's 92, derived from Beets 2023).

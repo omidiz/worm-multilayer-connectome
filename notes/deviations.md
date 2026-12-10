@@ -174,3 +174,50 @@ OSF qxhjd data.
 
 **Released models as warm start:** not used (decision recorded in
 `notes/decisions.md`).
+
+## D5 — 2026-12-10T19:41Z — Clarification: reading the monoamine source tables (M3, M3w)
+
+**Data seen:** static layer files only (Ripoll-Sánchez networks and inputs,
+Pereira 2015 Table 2, Wang 2024 Supp. File 2, CeNGEN) and the model's neuron set
+(from the 80 training animals, D4). No activity data were used for this.
+
+**Preregistered rule (Section 4):** monoamine per-couple matrices are rebuilt from
+the couple list and the authors' CeNGEN threshold-4 receptor expression, "with
+each source neuron's monoamine identity taken from the source the authors used
+(Pereira et al. 2015)", and accepted only if they sum exactly to the published
+aggregate. The authors' own table
+(`20230605_Neurotransmitters_Expression_(L.Pereira et al. 2015 Hobert lab).csv`,
+read by their script) is **not** in their repository.
+
+**Clarification (M3, primary).** Read from Pereira 2015 Table 2 (article XML):
+serotonin = entries containing "5HT", dopamine = "DA", octopamine = "Octopamine",
+tyramine = "Tyramine". With every "5HT" neuron counted, the rebuild differs from
+the published aggregate in 665 entries; **excluding AIM (L/R), RIH, VC4 and VC5
+as serotonin senders reproduces the aggregate exactly** (all 302 × 302 entries;
+run `results/runs/20261210T194055Z_data_checks_seed0_356c0ea`). The per-couple
+matrices of M3 are built with this reading, which is the only one tried besides
+"all 5HT neurons", and passes the preregistered exact-sum check. AIM and RIH are
+serotonin-uptake neurons without synthesis (Wang et al. 2024 Supp. File 2,
+"5-HT (uptake)"); VC4/VC5 synthesize 5-HTP but not 5-HT (Wang et al.: "tph-1
+… but not bas-1"). Senders: 5-HT: ADFL/R, HSNL/R, I5, NSML/R; DA: ADEL/R,
+CEPDL/DR/VL/VR, PDEL/R; octopamine: RICL/R; tyramine: RIML/R.
+
+**Clarification (M3w, secondary).** "Neurons with synthesis **or** uptake" is read
+from Wang et al.'s three neurotransmitter columns: a monoamine counts if it is
+named in any of them, including "uptake", "alternative synthesis/uptake
+mechanism" and entries marked "*" (dim/variable); entries starting with "male"
+are ignored; "5-HTP" and "unknown monoamine" do not count. Result: 5-HT adds
+AIML/R, RIH, VC4, VC5, URXL/R to the M3 senders; DA, octopamine and tyramine
+senders are the same as in M3.
+
+**Monoamine density (paper 0.0236 vs file 0.0315).** Not a property of our
+reading: the published aggregate itself has 2,866 non-zero off-diagonal entries
+(BCT `density_dir` = 2,866 / (302·301) = 0.0315; 0.0317 with the 15 diagonal
+entries). No subset of the four monoamines gives 0.0236 (all subsets listed in
+the data-check report). The peptide densities quoted in the same sentence of the
+paper (short 0.3437, mid 0.4429) match the authors' later `01022024` aggregates
+(0.3437, 0.4428), not the `08062023` version (0.3444, 0.4439), so the paper's
+densities were most likely computed on a later network version for which no
+monoamine file is published. The preregistered layer is the published
+`08062023` monoamine file (Section 4), which our per-couple matrices reproduce
+exactly; the paper's 0.0236 is reported as unexplained and is not used.
